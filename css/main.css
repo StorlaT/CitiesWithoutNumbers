@@ -1,0 +1,64 @@
+/* Global foundation styles. */
+:root {
+  color-scheme: dark;
+  --color-ink: #090d14;
+  --color-panel: #101722;
+  --color-text: #f4f1e8;
+  --color-muted: #b8bfcb;
+  --color-cyan: #34d8ff;
+  --color-magenta: #ff3dbb;
+  --color-amber: #ffc46b;
+  --color-yellow: #f4cf52;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+img { max-width: 100%; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  padding: 0.75rem 1rem;
+  background: var(--color-text);
+  color: var(--color-ink);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

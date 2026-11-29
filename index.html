@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="A campaign interface for Vespor's apartment.">
+  <title>Vespor's Room — Cities Without Numbers</title>
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/room.css">
+  <link rel="stylesheet" href="./css/scrapbook.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content">
+    <section class="room" aria-labelledby="room-title">
+      <h1 id="room-title" class="sr-only">Vespor's apartment</h1>
+
+      <figure class="room__frame">
+        <img
+          class="room__background"
+          src="./assets/backgrounds/vespor-room.png"
+          alt="Vespor's apartment overlooking a dense neon cityscape"
+          width="1536"
+          height="1024">
+      </figure>
+
+      <nav class="room__navigation" aria-label="Campaign navigation">
+        <h2>Campaign archive</h2>
+        <p>No interactive objects are available during the foundation phase.</p>
+        <ul>
+          <li><a href="#archive-status">Project status</a></li>
+        </ul>
+      </nav>
+
+      <noscript>
+        <p class="room__notice">This page is currently a static foundation. Enable JavaScript for future interactive features.</p>
+      </noscript>
+
+      <section id="archive-status" class="room__status" aria-labelledby="status-title">
+        <h2 id="status-title">Foundation in progress</h2>
+        <p>Campaign content will be added in later phases.</p>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

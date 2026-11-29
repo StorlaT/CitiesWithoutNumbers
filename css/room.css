@@ -1,0 +1,75 @@
+/* Apartment landing-page foundation styles. */
+.room {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+.room__frame {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.room__background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.room__navigation,
+.room__status,
+.room__notice {
+  background: rgb(9 13 20 / 92%);
+  border: 1px solid rgb(52 216 255 / 35%);
+  box-shadow: 0 0 24px rgb(255 61 187 / 10%);
+}
+
+.room__navigation {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  max-width: min(22rem, calc(100% - 2.5rem));
+  padding: 1rem;
+}
+
+.room__navigation h2,
+.room__status h2 { margin-top: 0; }
+
+.room__navigation ul { margin-bottom: 0; }
+
+.room__navigation a { color: var(--color-cyan); }
+
+.room__status {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  max-width: min(22rem, calc(100% - 2.5rem));
+  padding: 1rem;
+}
+
+.room__notice {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  width: min(36rem, calc(100% - 2.5rem));
+  padding: 1rem;
+}
+
+@media (max-width: 700px) {
+  .room { min-height: 100svh; }
+
+  .room__navigation,
+  .room__status {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 2rem);
+    max-width: none;
+    margin: 1rem;
+  }
+
+  .room__frame { position: relative; height: 62svh; }
+}
