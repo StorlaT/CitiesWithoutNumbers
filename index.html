@@ -16,39 +16,56 @@
 
   <main id="main-content">
     <section class="room" aria-labelledby="room-title" data-interaction-mode="desktop">
-      <h1 id="room-title" class="sr-only">Vespor's apartment</h1>
+        <h1 id="room-title" class="sr-only">Vespor's apartment</h1>
 
-      <header class="mobile-header" aria-label="Mobile apartment header">
-        <button class="mobile-header__menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation">
-          <span class="sr-only">Open apartment navigation</span>
-          <span aria-hidden="true">☰</span>
-        </button>
-        <span class="mobile-header__title">Vespor's Room</span>
-      </header>
+        <div class="room__viewport">
+            <div class="room__canvas">
 
-      <nav id="mobile-navigation" class="mobile-navigation" aria-label="Campaign object navigation" hidden>
-        <h2>Explore Vespor's room</h2>
-        <ul data-mobile-navigation-list></ul>
-      </nav>
+            <img
+                class="room__background"
+                src="./assets/backgrounds/vespor-room.png"
+                alt="Vespor's apartment overlooking a dense neon cityscape"
+                width="1672"
+                height="941">
 
-      <div class="room__viewport">
-        <div class="room__canvas">
-          <img
-            class="room__background"
-            src="./assets/backgrounds/vespor-room.png"
-            alt="Vespor's apartment overlooking a dense neon cityscape"
-            width="1536"
-            height="1024">
-          <div class="room__hotspots" aria-label="Interactive apartment objects"></div>
+            <div class="room__hotspots" aria-label="Interactive apartment objects"></div>
+
+            <!-- Shared desktop and mobile navigation -->
+            <header class="mobile-header" aria-label="Apartment navigation header">
+                <button
+                class="mobile-header__menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-navigation">
+                <span class="sr-only">Open apartment navigation</span>
+                <span aria-hidden="true">☰</span>
+                </button>
+                <span class="mobile-header__title">Vespor's Room</span>
+            </header>
+
+            <nav
+                id="mobile-navigation"
+                class="mobile-navigation"
+                aria-label="Campaign object navigation"
+                hidden>
+                <h2>Explore Vespor's room</h2>
+                <ul data-mobile-navigation-list></ul>
+            </nav>
+
+            </div>
         </div>
-      </div>
 
-      <p class="room__loading sr-only" role="status" data-room-loading>Loading apartment objects…</p>
-      <p class="room__coordinates" data-room-coordinates hidden aria-live="polite"></p>
+        <p class="room__loading sr-only" role="status" data-room-loading>
+            Loading apartment objects…
+        </p>
 
-      <noscript>
-        <p class="room__notice">Interactive room objects require JavaScript. The apartment artwork is available.</p>
-      </noscript>
+        <p class="room__coordinates" data-room-coordinates hidden aria-live="polite"></p>
+
+        <noscript>
+            <p class="room__notice">
+            Interactive room objects require JavaScript. The apartment artwork is available.
+            </p>
+        </noscript>
     </section>
 
     <dialog class="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-description">

@@ -68,9 +68,9 @@ export async function initializeRoom() {
       button.className = 'mobile-navigation__button';
       button.textContent = hotspot.label;
       button.addEventListener('click', () => {
-        closeMobileMenu();
-        openHotspot(hotspot, button);
-      });
+        closeMobileMenu({ restoreFocus: true });
+        openHotspot(hotspot, menuToggle);
+    });
       item.append(button);
       mobileList.append(item);
     });
@@ -141,8 +141,6 @@ export async function initializeRoom() {
         button.hidden = nextMode !== 'desktop';
       }
     });
-
-    if (nextMode === 'desktop') closeMobileMenu();
   }
 
   applyResponsiveMode();
