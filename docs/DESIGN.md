@@ -35,6 +35,12 @@ Transitions should be smooth and brief. Do not move information without purpose.
 ## Responsive design
 The room is the primary desktop navigation. On smaller screens, content and an alternative navigation area may stack or adapt rather than forcing tiny hotspots. Preserve aspect ratio and avoid modifying artwork.
 
+## Phase 3 responsive model
+- Desktop mode begins at 1024×600 CSS pixels. It preserves the native 3:2 artwork and contains the room in the viewport.
+- Mobile mode uses all smaller viewport combinations. It presents a decorative artwork header and accessible hamburger navigation.
+- The breakpoint constants are centralized in `js/room.js` for future visual refinement.
+- Only Computer, Scrapbook and Datapad appear in normal navigation. Reserved destinations remain debug-only.
+
 ## Accessibility
 - Semantic structure and landmarks.
 - Visible keyboard focus.

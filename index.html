@@ -15,8 +15,21 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <main id="main-content">
-    <section class="room" aria-labelledby="room-title">
+    <section class="room" aria-labelledby="room-title" data-interaction-mode="desktop">
       <h1 id="room-title" class="sr-only">Vespor's apartment</h1>
+
+      <header class="mobile-header" aria-label="Mobile apartment header">
+        <button class="mobile-header__menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation">
+          <span class="sr-only">Open apartment navigation</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <span class="mobile-header__title">Vespor's Room</span>
+      </header>
+
+      <nav id="mobile-navigation" class="mobile-navigation" aria-label="Campaign object navigation" hidden>
+        <h2>Explore Vespor's room</h2>
+        <ul data-mobile-navigation-list></ul>
+      </nav>
 
       <div class="room__viewport">
         <div class="room__canvas">
@@ -26,22 +39,15 @@
             alt="Vespor's apartment overlooking a dense neon cityscape"
             width="1536"
             height="1024">
-          <div class="room__hotspots" aria-label="Interactive objects"></div>
+          <div class="room__hotspots" aria-label="Interactive apartment objects"></div>
         </div>
       </div>
 
-      <p class="room__loading" role="status" data-room-loading>Loading apartment objects…</p>
-
-      <nav class="room__navigation" aria-label="Campaign object navigation">
-        <h2>Explore Vespor's room</h2>
-        <p data-navigation-description>Room objects are loading.</p>
-        <ul data-room-navigation-list></ul>
-      </nav>
-
+      <p class="room__loading sr-only" role="status" data-room-loading>Loading apartment objects…</p>
       <p class="room__coordinates" data-room-coordinates hidden aria-live="polite"></p>
 
       <noscript>
-        <p class="room__notice">Interactive room objects require JavaScript. The apartment artwork is available, but hotspot navigation cannot be generated.</p>
+        <p class="room__notice">Interactive room objects require JavaScript. The apartment artwork is available.</p>
       </noscript>
     </section>
 

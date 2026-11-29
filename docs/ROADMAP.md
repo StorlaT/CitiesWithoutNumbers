@@ -1,17 +1,24 @@
 # Roadmap
 
-1. **Project foundation** — Structure, documentation, static entry point, empty data, and validation.
-2. **Interactive apartment landing page** — Establish the authoritative room composition and accessible room shell.
-3. **Object hotspots and navigation** — Add confirmed hotspots and text alternatives.
-4. **Object transitions and animations** — Add restrained state transitions and reduced-motion behavior.
-5. **Interactive scrapbook** — Photograph, memory, and keepsake presentation.
-6. **Character profiles and collectible cards** — Confirmed character information and profiles.
-7. **Campaign journal** — Session logs and reflections.
-8. **Computer terminal and campaign database** — Missions, factions, intelligence, contacts, and locations.
-9. **Responsive design refinement** — Viewport and touch validation across target devices.
-10. **GitHub Pages deployment** — Deployment verification and project-path checks.
-11. **Accessibility, performance and QA validation** — Audit, regression, and browser testing.
-12. **Future collaborative editing and authentication** — Separate architecture only after explicit requirements and a backend decision.
+1. **Website foundation** — Static structure, documentation and empty campaign data.
+2. **Core interaction engine** — Room rendering, normalized hotspots and shared object viewer.
+3. **Apartment experience, responsive navigation and quality engineering** — Desktop/mobile modes and automated testing foundation.
+4. **Datapad — Character card collection** — Confirmed character cards, biographies and statistics.
+5. **Scrapbook — Campaign memories** — Page-turning scrapbook and confirmed photographs or keepsakes.
+6. **Computer — Mission logs and archives** — Mission, contract, intelligence, contacts and faction views.
+7. **City view — Advertisements and world-building** — Confirmed fictional locations and environmental records.
+8. **Bed — Purpose to be determined** — Reserved for future confirmed use.
+9. **Visual polish, comprehensive regression and exploratory testing** — Refined presentation and QA.
 
-## Current implementation status
-The reusable room engine for Phases 1–3 foundations is now present: the 3:2 artwork canvas, normalized hotspot data, accessible object navigation, reusable modal viewer, loading/error/empty states, and `?debug=true` coordinate tooling. Detailed artwork-specific hotspot refinement and complete scrapbook or database features remain future work.
+Automated testing accompanies every development phase. Phase 9 does not defer test implementation until the end of development.
+
+## Definition of Done
+- Acceptance criteria implemented and requirements documented.
+- Applicable unit, functional, integration, accessibility and responsive tests added or updated.
+- Existing regression suites executed and failures investigated.
+- Desktop and mobile behavior validated.
+- No unintended console errors or unhandled exceptions.
+- Requirements traceability maintained.
+- Documentation and assumptions updated.
+- Visual changes reviewed by a human before approval.
+- Human review and commit approval remain explicit external actions.

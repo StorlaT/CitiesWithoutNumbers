@@ -72,3 +72,31 @@ Interactive hotspots, the scrapbook, animations, campaign databases, and charact
 - Never invent lore or publish credentials or private information.
 - Validate HTML, CSS, JavaScript, JSON, asset references, local HTTP serving, and GitHub Pages compatibility.
 - Stop at the scope of the active phase.
+
+## Experience modes
+
+Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete 3:2 apartment artwork, enabled point-and-click hotspots and no persistent navigation panel.
+
+All other dimensions use mobile mode. The artwork is decorative, hotspots are inactive, and an accessible hamburger menu provides enabled navigation destinations.
+
+## Hotspot configuration
+
+`data/hotspots.json` is the interaction source of truth. Coordinates use normalized image-relative values from 0 to 1. Computer, Scrapbook and Datapad are enabled. City View, Bed and Kitsune Sculpture are reserved and disabled. Framed Photographs is decorative and has no independent hotspot.
+
+## Testing
+
+Node.js 22 LTS is required for test tooling.
+
+```powershell
+npm ci
+npm run test:unit
+npm run test:functional
+npm run test:integration
+npm run test:a11y
+npm run test:responsive
+npm run test:visual
+npm test
+npx playwright install --with-deps chromium firefox webkit
+```
+
+Visual regression baselines require human approval. Testing dependencies are development-only; GitHub Pages remains directly deployable without a build step.

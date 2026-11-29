@@ -1,10 +1,10 @@
 const placeholders = {
   scrapbook: { title: 'Scrapbook', source: './data/scrapbook.json', key: 'scrapbookEntries' },
   contacts: { title: 'Datapad', source: './data/contacts.json', key: 'contacts' },
-  terminal: { title: 'Computer terminal', source: './data/missions.json', key: 'missions' },
-  character: { title: 'Vespor', source: './data/characters.json', key: 'characters' },
-  characters: { title: 'Framed photographs', source: './data/characters.json', key: 'characters' },
-  locations: { title: 'City window', source: './data/locations.json', key: 'locations' }
+  terminal: { title: 'Computer', source: './data/missions.json', key: 'missions' },
+  character: { title: 'Datapad', source: './data/characters.json', key: 'characters' },
+  locations: { title: 'City View', source: './data/locations.json', key: 'locations' },
+  bed: { title: 'Bed', source: null, key: null }
 };
 
 export class ObjectViewer {
@@ -21,8 +21,8 @@ export class ObjectViewer {
     });
   }
 
-  async open(hotspot) {
-    this.previousFocus = document.activeElement;
+  async open(hotspot, activator) {
+    this.previousFocus = activator instanceof HTMLElement ? activator : document.activeElement;
     const config = placeholders[hotspot.contentView] || {
       title: hotspot.label,
       source: null,
@@ -96,6 +96,13 @@ export class ObjectViewer {
     else this.dialog.removeAttribute('open');
 
     if (this.onClose) this.onClose();
-    if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus();
+
+    if (this.previousFocus instanceof HTMLElement && !this.previousFocus.hidden && this.previousFocus.isConnected && this.previousFocus.tabIndex !== -1) {
+      this.previousFocus.focus();
+    } else {
+      const fallback = document.querySelector('.mobile-header__menu-toggle');
+      if (fallback && getComputedStyle(fallback).display !== 'none') fallback.focus();
+      else document.querySelector('.room__hotspot:not([disabled])')?.focus();
+    }
   }
 }

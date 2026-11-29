@@ -35,6 +35,53 @@ Serve at a project-style `/CitiesWithoutNumbers/` path and verify assets and mod
 ## Performance and regression
 Check image payload, module count, and layout stability. Re-run prior acceptance checks after later feature changes.
 
+## Test architecture
+- Node.js 22 native runner for unit tests.
+- Playwright for browser, integration and responsive testing.
+- Axe-core for automated accessibility rule checks.
+- Playwright visual snapshots for future approved-baseline comparisons.
+- GitHub Actions executes unit and applicable browser suites for pushes and pull requests targeting `main`.
+
+## Test directories
+`tests/unit`, `tests/functional`, `tests/integration`, `tests/accessibility`, `tests/visual` and `tests/fixtures` isolate each test concern.
+
+## Execution
+```powershell
+npm ci
+npm run test:unit
+npm run test:functional
+npm run test:integration
+npm run test:a11y
+npm run test:responsive
+npm run test:visual
+npm test
+npx playwright install --with-deps chromium firefox webkit
+```
+
+The Playwright configuration starts Python's lightweight static HTTP server on port 4173 and stops or reuses it automatically.
+
+## Responsive coverage
+Desktop Chromium validates 1280×720, 1366×768, 1920×1080, 2560×1440, 3440×1440, 1024×768, 768×1024, 390×844 and 844×390. Boundary tests cover 1023×599, 1024×600 and 1024×599 behavior.
+
+## Browser coverage
+Desktop Chromium, Desktop Firefox and Desktop WebKit plus Mobile Chromium and Mobile WebKit emulation are configured. Run Microsoft Edge explicitly with `npx playwright test --project='Desktop Chromium' --channel=msedge` where Edge is installed. Emulation and browser engines do not replace actual Safari or physical-device validation.
+
+## Visual regression
+Visual baselines require a human-reviewed, stable reference environment. Windows baselines must not be compared with Linux baselines. Existing baselines may not be automatically regenerated. Initial visual tests report pending baseline approval unless approved snapshots are present.
+
+## Requirements traceability
+Automated test names reference stable requirement identifiers. Current coverage is concentrated on responsive modes, hotspot validation, enabled destinations, viewer behavior, debug mode, accessibility and subpath loading. Manual inspection is still needed for exact artwork calibration, Safari behavior, physical touch behavior and complete WCAG conformance.
+
+## Risk-based acceptance
+- **REQ-DESKTOP:** artwork containment, native ratio and no desktop scrolling.
+- **REQ-MOBILE:** hamburger state, enabled destinations and viewer behavior.
+- **REQ-HOTSPOT:** normalized coordinates, unique IDs and enabled states.
+- **REQ-VIEWER:** close/Escape, loading/empty/error states and focus fallback.
+- **REQ-DATA:** valid and failed JSON handling.
+- **REQ-DEBUG:** visible-only debug diagnostics and reserved-state reporting.
+- **REQ-A11Y:** automated Axe checks plus manual keyboard and screen-reader review.
+- **REQ-DEPLOY:** GitHub Pages-style subpath loading.
+
 ## Gherkin acceptance examples
 ```gherkin
 Feature: Static project foundation

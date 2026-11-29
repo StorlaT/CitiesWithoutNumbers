@@ -19,13 +19,27 @@ export function validateHotspots(payload) {
         throw new Error(`Hotspot ${hotspot.id} has invalid ${key}.`);
       }
     });
+
+    if (hotspot.x + hotspot.width > 1 || hotspot.y + hotspot.height > 1) {
+      throw new Error(`Hotspot ${hotspot.id} extends outside the normalized artwork.`);
+    }
+
+    if (typeof hotspot.enabled !== 'boolean') {
+      throw new Error(`Hotspot ${hotspot.id} must declare an enabled boolean.`);
+    }
   });
 
   return payload.hotspots;
 }
 
 export async function fetchJson(url, validate) {
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
+  let response;
+
+  try {
+    response = await fetch(url, { headers: { Accept: 'application/json' } });
+  } catch (error) {
+    throw new Error(`Could not load ${url}: ${error instanceof Error ? error.message : 'Request failed.'}`);
+  }
 
   if (!response.ok) {
     throw new Error(`Could not load ${url} (${response.status}).`);

@@ -28,3 +28,24 @@
 - **PF-006:** Kitsune and character areas shall display Vespor's profile.
 - **PF-007:** The window shall expose city locations and districts.
 - **PF-008:** Character cards shall present biographies and statistics after real campaign data exists.
+
+## Phase 3 stable requirements
+- **REQ-DESKTOP-001:** Desktop viewport widths and heights shall contain the complete apartment without normal page scrolling.
+- **REQ-DESKTOP-002:** The desktop artwork shall preserve its 3:2 aspect ratio and native resolution limit.
+- **REQ-MOBILE-001:** Mobile viewports shall use a decorative artwork header and accessible hamburger navigation.
+- **REQ-MOBILE-002:** Mobile navigation shall include only enabled hotspots and shall close after selection.
+- **REQ-RESPONSIVE-001:** Desktop mode begins at 1024 CSS pixels wide and 600 CSS pixels tall; all other dimensions use mobile mode.
+- **REQ-RESPONSIVE-002:** Interaction mode shall reevaluate after resize without closing active content.
+- **REQ-HOTSPOT-001:** Hotspot identifiers, labels, descriptions, mappings, normalized boundaries and enabled states shall be validated.
+- **REQ-HOTSPOT-002:** Computer, Scrapbook and Datapad shall be the only enabled destinations.
+- **REQ-VIEWER-001:** Desktop and mobile activation shall share one accessible modal viewer with loading, empty and error states.
+- **REQ-VIEWER-002:** Escape and close controls shall dismiss the viewer and restore appropriate focus.
+- **REQ-DATA-001:** Campaign and hotspot records shall load through relative JSON requests with validation and safe text rendering.
+- **REQ-DEBUG-001:** `?debug=true` shall expose boundaries, states and normalized pointer coordinates only in debug mode.
+- **REQ-A11Y-001:** Desktop and mobile interactions shall support keyboard, touch and WCAG 2.2 AA-oriented semantics.
+- **REQ-DEPLOY-001:** Production behavior shall remain directly deployable with relative paths and no build step.
+
+## Verified/confirmed additions
+- Bed and Kitsune Sculpture are reserved and disabled.
+- City View is reserved and disabled.
+- Framed Photographs are not an independent hotspot.

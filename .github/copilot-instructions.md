@@ -27,3 +27,12 @@
 - Validate HTML, CSS, JavaScript, JSON, local serving, and relative references after changes.
 - Report known limitations, assumptions, and unresolved issues.
 - Document significant architectural decisions.
+
+## Testing and Definition of Done
+- Automated testing accompanies each implementation phase.
+- Add or update unit, functional, integration, responsive and accessibility tests for applicable behavior.
+- Do not regenerate or accept visual baselines without human approval.
+- Acceptance criteria and requirement identifiers must be documented.
+- Applicable tests must execute successfully or failures must be explicitly reported.
+- Desktop and mobile behavior, keyboard focus and accessibility require validation.
+- Human approval is required before visual baseline acceptance or commit/push actions.

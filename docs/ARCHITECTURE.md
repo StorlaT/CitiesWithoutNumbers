@@ -40,3 +40,11 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `js/object-viewer.js` provides a reusable modal viewer with loading, empty, error, and close behavior.
 - `js/debug.js` enables normalized coordinate diagnostics only when `?debug=true` is present.
 - Hotspots use normalized coordinates on the 3:2 room canvas and are independent of browser viewport dimensions.
+
+## Phase 3 architecture
+- `RESPONSIVE_MODE` in `js/room.js` centralizes the 1024×600 desktop threshold.
+- `selectInteractionMode()` is reusable and unit-testable without DOM dependencies.
+- Desktop hotspots and mobile hamburger entries derive from the same enabled entries in `data/hotspots.json`.
+- Disabled hotspots are not rendered in normal desktop or mobile navigation. Reserved boundaries remain available only for debug calibration.
+- The shared `<dialog>` viewer owns modal focus, Escape dismissal, loading/empty/error rendering and activation restoration.
+- The production site remains a static ES module application. Testing dependencies are development-only and excluded from deployment behavior.
