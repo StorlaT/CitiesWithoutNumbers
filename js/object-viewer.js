@@ -1,0 +1,101 @@
+const placeholders = {
+  scrapbook: { title: 'Scrapbook', source: './data/scrapbook.json', key: 'scrapbookEntries' },
+  contacts: { title: 'Datapad', source: './data/contacts.json', key: 'contacts' },
+  terminal: { title: 'Computer terminal', source: './data/missions.json', key: 'missions' },
+  character: { title: 'Vespor', source: './data/characters.json', key: 'characters' },
+  characters: { title: 'Framed photographs', source: './data/characters.json', key: 'characters' },
+  locations: { title: 'City window', source: './data/locations.json', key: 'locations' }
+};
+
+export class ObjectViewer {
+  constructor(dialog, onClose) {
+    this.dialog = dialog;
+    this.onClose = onClose;
+    this.previousFocus = null;
+    this.loading = false;
+
+    this.dialog.querySelector('[data-viewer-close]').addEventListener('click', () => this.close());
+    this.dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      this.close();
+    });
+  }
+
+  async open(hotspot) {
+    this.previousFocus = document.activeElement;
+    const config = placeholders[hotspot.contentView] || {
+      title: hotspot.label,
+      source: null,
+      key: null
+    };
+
+    this.dialog.querySelector('[data-viewer-title]').textContent = config.title;
+    this.dialog.querySelector('[data-viewer-description]').textContent = hotspot.description;
+    this.dialog.querySelector('[data-viewer-content]').innerHTML = '<p class="viewer__state">Loading placeholder data…</p>';
+
+    if (typeof this.dialog.showModal === 'function') {
+      this.dialog.showModal();
+    } else {
+      this.dialog.setAttribute('open', '');
+    }
+
+    this.dialog.querySelector('[data-viewer-close]').focus();
+
+    if (!config.source) {
+      this.renderEmpty('Placeholder content is not configured yet.');
+      return;
+    }
+
+    await this.loadData(config);
+  }
+
+  async loadData(config) {
+    this.loading = true;
+
+    try {
+      const response = await fetch(config.source, { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`Data unavailable (${response.status}).`);
+
+      const payload = await response.json();
+      const items = Array.isArray(payload[config.key]) ? payload[config.key] : null;
+
+      if (!Array.isArray(items)) {
+        throw new Error('The campaign data format was not recognized.');
+      }
+
+      if (items.length === 0) {
+        this.renderEmpty('No campaign records have been added yet. This is an intentionally empty placeholder.');
+      } else {
+        const list = document.createElement('ul');
+        items.forEach((item) => {
+          const entry = document.createElement('li');
+          entry.textContent = typeof item === 'string' ? item : JSON.stringify(item);
+          list.append(entry);
+        });
+        this.dialog.querySelector('[data-viewer-content]').replaceChildren(list);
+      }
+    } catch (error) {
+      const state = document.createElement('p');
+      state.className = 'viewer__state viewer__state--error';
+      state.textContent = `Could not load placeholder data. ${error instanceof Error ? error.message : 'Unknown error.'}`;
+      this.dialog.querySelector('[data-viewer-content]').replaceChildren(state);
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  renderEmpty(message) {
+    const state = document.createElement('p');
+    state.className = 'viewer__state';
+    state.textContent = message;
+    this.dialog.querySelector('[data-viewer-content]').replaceChildren(state);
+  }
+
+  close() {
+    if (this.dialog.open) this.dialog.close();
+    else this.dialog.removeAttribute('open');
+
+    if (this.onClose) this.onClose();
+    if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus();
+  }
+}

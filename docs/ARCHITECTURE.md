@@ -32,3 +32,11 @@ Later features should add modules and CSS selectively rather than moving into mo
 
 ## Security and privacy
 No authentication or secrets are implemented. All data deployed to GitHub Pages is public. Future remote or collaborative features require a separate security design. Render JSON content as text and avoid unsafe HTML injection.
+
+## Phase 2 implementation additions
+- `data/hotspots.json` is the single source of truth for room interaction boundaries and content views.
+- `js/room.js` validates and renders hotspots, creates an accessible text-navigation list, and keeps boundaries aligned to the artwork.
+- `js/data-loader.js` provides JSON loading and basic schema validation utilities.
+- `js/object-viewer.js` provides a reusable modal viewer with loading, empty, error, and close behavior.
+- `js/debug.js` enables normalized coordinate diagnostics only when `?debug=true` is present.
+- Hotspots use normalized coordinates on the 3:2 room canvas and are independent of browser viewport dimensions.

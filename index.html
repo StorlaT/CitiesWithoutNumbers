@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d14">
+  <link rel="icon" href="data:,">
   <meta name="description" content="A campaign interface for Vespor's apartment.">
   <title>Vespor's Room — Cities Without Numbers</title>
   <link rel="stylesheet" href="./css/main.css">
@@ -17,32 +18,44 @@
     <section class="room" aria-labelledby="room-title">
       <h1 id="room-title" class="sr-only">Vespor's apartment</h1>
 
-      <figure class="room__frame">
-        <img
-          class="room__background"
-          src="./assets/backgrounds/vespor-room.png"
-          alt="Vespor's apartment overlooking a dense neon cityscape"
-          width="1536"
-          height="1024">
-      </figure>
+      <div class="room__viewport">
+        <div class="room__canvas">
+          <img
+            class="room__background"
+            src="./assets/backgrounds/vespor-room.png"
+            alt="Vespor's apartment overlooking a dense neon cityscape"
+            width="1536"
+            height="1024">
+          <div class="room__hotspots" aria-label="Interactive objects"></div>
+        </div>
+      </div>
 
-      <nav class="room__navigation" aria-label="Campaign navigation">
-        <h2>Campaign archive</h2>
-        <p>No interactive objects are available during the foundation phase.</p>
-        <ul>
-          <li><a href="#archive-status">Project status</a></li>
-        </ul>
+      <p class="room__loading" role="status" data-room-loading>Loading apartment objects…</p>
+
+      <nav class="room__navigation" aria-label="Campaign object navigation">
+        <h2>Explore Vespor's room</h2>
+        <p data-navigation-description>Room objects are loading.</p>
+        <ul data-room-navigation-list></ul>
       </nav>
 
-      <noscript>
-        <p class="room__notice">This page is currently a static foundation. Enable JavaScript for future interactive features.</p>
-      </noscript>
+      <p class="room__coordinates" data-room-coordinates hidden aria-live="polite"></p>
 
-      <section id="archive-status" class="room__status" aria-labelledby="status-title">
-        <h2 id="status-title">Foundation in progress</h2>
-        <p>Campaign content will be added in later phases.</p>
-      </section>
+      <noscript>
+        <p class="room__notice">Interactive room objects require JavaScript. The apartment artwork is available, but hotspot navigation cannot be generated.</p>
+      </noscript>
     </section>
+
+    <dialog class="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-description">
+      <div class="viewer__header">
+        <div>
+          <p class="viewer__eyebrow">Vespor's room</p>
+          <h2 id="viewer-title" data-viewer-title>Object</h2>
+        </div>
+        <button class="viewer__close" type="button" data-viewer-close aria-label="Close object viewer">Close</button>
+      </div>
+      <p id="viewer-description" class="viewer__description" data-viewer-description></p>
+      <div class="viewer__content" data-viewer-content></div>
+    </dialog>
   </main>
 
   <script type="module" src="./js/main.js"></script>
