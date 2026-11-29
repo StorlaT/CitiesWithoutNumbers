@@ -311,3 +311,63 @@
 body:has(.viewer[open]) {
   overflow: hidden;
 }
+
+/* Cyberpunk ambient backdrop */
+
+.room {
+  background-color: #070a12;
+
+  background-image:
+    linear-gradient(
+      rgba(52, 216, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(52, 216, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      ellipse at 0% 40%,
+      rgba(255, 0, 110, 0.22) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 100% 35%,
+      rgba(0, 180, 255, 0.22) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(255, 150, 30, 0.10) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #080b14 0%,
+      #04060b 100%
+    );
+
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+}
+
+/* Desktop apartment neon frame */
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  .room__canvas {
+    box-shadow:
+      -3px 0 0 rgb(255 0 110 / 95%),
+       3px 0 0 rgb(52 216 255 / 95%),
+       0 -3px 0 rgb(52 216 255 / 65%),
+       0 3px 0 rgb(255 0 110 / 65%),
+      -8px 0 30px rgb(255 0 110 / 40%),
+       8px 0 30px rgb(52 216 255 / 40%),
+       0 0 40px rgb(0 0 0 / 50%);
+  }
+}
