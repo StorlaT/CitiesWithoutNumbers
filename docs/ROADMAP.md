@@ -22,3 +22,10 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Documentation and assumptions updated.
 - Visual changes reviewed by a human before approval.
 - Human review and commit approval remain explicit external actions.
+
+## Phase 4 structure
+- 4.0 Scrapbook asset preparation — completed by the campaign owner.
+- 4.1 Core scrapbook engine — completed.
+- 4.2 Physical scrapbook presentation — outer cover, rings, spine and physical material effects.
+- 4.3 Animations and interactive enhancements — page turns, opening/closing motion and swipe gestures.
+- 4.4 Final validation and documentation — comprehensive review and approved release readiness.

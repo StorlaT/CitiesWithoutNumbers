@@ -1,5 +1,6 @@
+import { ScrapbookEngine } from './scrapbook.js';
+
 const placeholders = {
-  scrapbook: { title: 'Scrapbook', source: './data/scrapbook.json', key: 'scrapbookEntries' },
   contacts: { title: 'Datapad', source: './data/contacts.json', key: 'contacts' },
   terminal: { title: 'Computer', source: './data/missions.json', key: 'missions' },
   character: { title: 'Datapad', source: './data/characters.json', key: 'characters' },
@@ -13,11 +14,16 @@ export class ObjectViewer {
     this.onClose = onClose;
     this.previousFocus = null;
     this.loading = false;
+    this.scrapbook = null;
 
     this.dialog.querySelector('[data-viewer-close]').addEventListener('click', () => this.close());
     this.dialog.addEventListener('cancel', (event) => {
       event.preventDefault();
-      this.close();
+      if (this.scrapbook?.photoViewer) {
+        this.scrapbook.closePhotoViewer();
+      } else {
+        this.close();
+      }
     });
 
     this.addTabFocusListener();
@@ -42,6 +48,18 @@ export class ObjectViewer {
     }
 
     this.dialog.querySelector('[data-viewer-close]').focus();
+
+    if (hotspot.contentView === 'scrapbook') {
+      this.dialog.classList.add('viewer--scrapbook');
+
+      if (!this.scrapbook) {
+        const content = this.dialog.querySelector('[data-viewer-content]');
+        this.scrapbook = new ScrapbookEngine(content);
+        window.addEventListener('resize', () => this.scrapbook?.handleResize());
+      }
+      await this.scrapbook.open();
+      return;
+    }
 
     if (!config.source) {
       this.renderEmpty('Placeholder content is not configured yet.');
@@ -94,6 +112,12 @@ export class ObjectViewer {
   }
 
   close() {
+    if (this.scrapbook) {
+      this.scrapbook.close();
+      this.scrapbook.closePhotoViewer();
+    }
+    this.dialog.classList.remove('viewer--scrapbook');
+
     if (this.dialog.open) this.dialog.close();
     else this.dialog.removeAttribute('open');
 

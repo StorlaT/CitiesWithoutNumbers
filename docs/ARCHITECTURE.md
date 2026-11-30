@@ -53,3 +53,25 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The approved apartment artwork uses the native 1672×941 dimensions. Hotspots use normalized coordinates on that artwork canvas and remain independent of browser viewport dimensions.
 - Mobile uses full viewport height with centered proportional artwork and permitted horizontal crop.
 - Desktop and mobile share hamburger navigation generated from enabled hotspot configuration.
+
+## Scrapbook architecture — Phase 4.1
+- `data/scrapbook.json` is the publication source for title, presentation assets and ordered memories.
+- `js/scrapbook.js` owns configuration validation, spread calculations, mobile views, navigation state and rendering.
+- `js/object-viewer.js` retains modal lifecycle ownership and lazily initializes the scrapbook engine only when opened.
+- Desktop spreads pair enabled memories sequentially and insert an unnumbered blank facing page for odd collections.
+- Mobile views contain the title page and enabled memories only.
+- Reading-position mapping is independent of rendered controls and recalculated on mode changes.
+
+## Scrapbook physical presentation — Phase 4.2
+- Physical book structure is rendered by CSS components in `css/scrapbook.css`.
+- `scrapbook-inside-cover.webp` is reused only as the decorative fabric lining and inside-cover image surface.
+- The DOM separates cover, lining, parchment stack, pages, spine, rings and page corners.
+- No physical components are baked into memory images.
+- Page-corner controls are semantic buttons and preserve arrow-key navigation.
+- Page-turn animations, swipe gestures and physical flipping are intentionally excluded.
+
+## Scrapbook photograph viewer — Phase 4.2.1
+- Memory entries may include optional `fullImage` WebP paths beneath `assets/scrapbook/photos/`.
+- The photograph viewer is a nested modal layer owned by `ScrapbookEngine`, not a competing object viewer.
+- Escape closes the photograph first, then closes the scrapbook on a subsequent Escape.
+- Missing originals fall back to the configured decorated memory image.

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateHotspots, fetchJson } from '../../js/data-loader.js';
 import { getNormalizedArtworkPoint } from '../../js/debug.js';
+import { validateScrapbookConfig, getEnabledMemories, getDesktopSpreads, getMobileViews, mapDesktopSpreadToMobile, mapMobileViewToDesktop } from '../../js/scrapbook.js';
 
 const validPayload = {
   hotspots: [{
@@ -83,4 +84,106 @@ test('REQ-DEBUG-002 calculates normalized artwork pointer coordinates', () => {
   const rect = { left: 100, top: 50, right: 900, bottom: 500, width: 800, height: 450 };
   assert.deepEqual(getNormalizedArtworkPoint(rect, 500, 275), { x: 0.5, y: 0.5 });
   assert.equal(getNormalizedArtworkPoint(rect, 50, 275), null);
+});
+
+test('REQ-SCRAPBOOK-001 validates and enumerates the seven initial memories', async () => {
+  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
+  const config = validateScrapbookConfig(JSON.parse(text));
+  const memories = getEnabledMemories(config);
+  assert.equal(memories.length, 7);
+  assert.deepEqual(memories.map((memory) => memory.memoryNumber), [1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(getDesktopSpreads(config).length, 6);
+  assert.equal(getMobileViews(config).length, 8);
+});
+
+test('REQ-SCRAPBOOK-002 generates odd-final blank and opening/closing spreads', async () => {
+  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
+  const config = validateScrapbookConfig(JSON.parse(text));
+  const spreads = getDesktopSpreads(config);
+  assert.equal(spreads[3].right.type, 'memory');
+  assert.equal(spreads[4].right.type, 'blank');
+  assert.equal(spreads[0].type, 'opening');
+  assert.equal(spreads[5].type, 'closing');
+});
+
+test('REQ-SCRAPBOOK-003 preserves empty collection opening and closing views', () => {
+  const config = {
+    version: 1,
+    title: 'Empty',
+    presentation: {
+      insideCover: 'assets/scrapbook/scrapbook-inside-cover.webp',
+      titlePage: 'assets/scrapbook/scrapbook-title-page.webp',
+      blankPage: 'assets/scrapbook/scrapbook-blank-page.webp'
+    },
+    pages: []
+  };
+  assert.equal(getDesktopSpreads(config).length, 2);
+  assert.equal(getMobileViews(config).length, 1);
+});
+
+test('REQ-SCRAPBOOK-004 rejects duplicate memory identifiers', () => {
+  const base = {
+    version: 1,
+    title: 'Duplicate',
+    presentation: {
+      insideCover: 'assets/scrapbook/scrapbook-inside-cover.webp',
+      titlePage: 'assets/scrapbook/scrapbook-title-page.webp',
+      blankPage: 'assets/scrapbook/scrapbook-blank-page.webp'
+    },
+    pages: [
+      { id: 'same', title: 'One', image: 'assets/scrapbook/same.webp', description: 'One.', enabled: true },
+      { id: 'same', title: 'Two', image: 'assets/scrapbook/two.webp', description: 'Two.', enabled: true }
+    ]
+  };
+  assert.throws(() => validateScrapbookConfig(base), /Duplicate scrapbook memory id/);
+});
+
+test('REQ-SCRAPBOOK-005 maps desktop and mobile reading positions', () => {
+  const config = {
+    version: 1,
+    title: 'Reading',
+    presentation: {
+      insideCover: 'assets/scrapbook/scrapbook-inside-cover.webp',
+      titlePage: 'assets/scrapbook/scrapbook-title-page.webp',
+      blankPage: 'assets/scrapbook/scrapbook-blank-page.webp'
+    },
+    pages: [
+      { id: 'one', title: 'One', image: 'assets/scrapbook/one.webp', description: 'One.', enabled: true },
+      { id: 'two', title: 'Two', image: 'assets/scrapbook/two.webp', description: 'Two.', enabled: true }
+    ]
+  };
+  const desktop = getDesktopSpreads(config);
+  const mobile = getMobileViews(config);
+  assert.equal(mapDesktopSpreadToMobile(2, desktop, mobile), 2);
+  assert.equal(mapMobileViewToDesktop(2, desktop), 1);
+});
+
+test('REQ-SCRAPBOOK-006 eighth and ninth memories update spreads dynamically', async () => {
+  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
+  const base = validateScrapbookConfig(JSON.parse(text));
+
+  const eighth = { id: 'eighth', title: 'Eighth', image: 'assets/scrapbook/eighth.webp', description: 'An eighth memory.', enabled: true };
+  const withEight = { ...base, pages: [...base.pages, eighth] };
+  assert.equal(getDesktopSpreads(withEight).length, 6);
+  assert.equal(getDesktopSpreads(withEight)[4].right.memory.id, 'eighth');
+
+  const ninth = { id: 'ninth', title: 'Ninth', image: 'assets/scrapbook/ninth.webp', description: 'A ninth memory.', enabled: true };
+  const withNine = { ...base, pages: [...base.pages, eighth, ninth] };
+  assert.equal(getDesktopSpreads(withNine).length, 7);
+  assert.equal(getDesktopSpreads(withNine)[5].left.memory.id, 'ninth');
+  assert.equal(getDesktopSpreads(withNine)[5].right.type, 'blank');
+});
+
+test('REQ-SCRAPBOOK-007 maps all seven original photographs', async () => {
+  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
+  const config = validateScrapbookConfig(JSON.parse(text));
+  const expected = {
+    'aura-quiet-moment': 'aura-original.webp', 'vex-rust-and-circuit': 'vex-original.webp',
+    'via-quality-time': 'via-original.webp', 'viper-ramen-run': 'viper-original.webp',
+    'dickard-prank': 'dickard-original.webp', 'nikolai-priceless': 'nikolai-original.webp',
+    'crew-getaway': 'getaway-original.webp'
+  };
+  getEnabledMemories(config).forEach((memory) => {
+    assert.equal(memory.fullImage?.endsWith(expected[memory.id]), true);
+  });
 });

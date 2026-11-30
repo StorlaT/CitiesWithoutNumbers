@@ -47,3 +47,19 @@
 
 ## Verified/confirmed additions
 - All six approved hotspots are enabled; Framed Photographs remain decorative.
+
+## Phase 4.1 confirmed scrapbook requirements
+- **REQ-SCRAPBOOK-001:** The scrapbook configuration shall be valid, versioned JSON with presentation assets and ordered memories.
+- **REQ-SCRAPBOOK-002:** Only enabled memories shall receive page numbers or navigate in published spreads.
+- **REQ-SCRAPBOOK-003:** Desktop shall render opening, paired memory and closing spreads.
+- **REQ-SCRAPBOOK-004:** Odd desktop memories shall receive an automatic unnumbered blank facing page.
+- **REQ-SCRAPBOOK-005:** Mobile shall render the title page and enabled memories without covers or blank faces.
+- **REQ-SCRAPBOOK-006:** Scrapbook state shall remain independent from room hotspot state.
+- **REQ-SCRAPBOOK-007:** Missing files and malformed configuration shall produce accessible fallback states.
+
+## Phase 4.2.1 confirmed requirements
+- **REQ-SCRAPBOOK-PHOTO-001:** Memory pages may reference an optional fullImage asset.
+- **REQ-SCRAPBOOK-PHOTO-002:** Memory selection shall open a full-viewport photograph viewer.
+- **REQ-SCRAPBOOK-PHOTO-003:** Photograph Escape dismissal shall restore scrapbook focus and preserve the reading position.
+- **REQ-SCRAPBOOK-PHOTO-004:** Missing fullImage assets shall fall back to decorated memory artwork.
+- **REQ-SCRAPBOOK-IMMERSIVE-001:** The scrapbook shall hide generic object-viewer chrome and use the physical book as the popup surface.

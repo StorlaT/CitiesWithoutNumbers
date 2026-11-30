@@ -1,3 +1,67 @@
 {
-  "scrapbookEntries": []
+  "version": 1,
+  "title": "Vespor's Scrapbook",
+  "presentation": {
+    "insideCover": "assets/scrapbook/scrapbook-inside-cover.webp",
+    "titlePage": "assets/scrapbook/scrapbook-title-page.webp",
+    "blankPage": "assets/scrapbook/scrapbook-blank-page.webp"
+  },
+  "pages": [
+    {
+      "id": "aura-quiet-moment",
+      "title": "A Rare Quiet Moment",
+      "image": "assets/scrapbook/scrapbook-aura-quiet-moment.webp",
+      "fullImage": "assets/scrapbook/photos/aura-original.webp",
+      "description": "Vespor and Aura share a quiet moment together.",
+      "enabled": true
+    },
+    {
+      "id": "vex-rust-and-circuit",
+      "title": "The Rust & Circuit",
+      "image": "assets/scrapbook/scrapbook-vex-rust-and-circuit.webp",
+      "fullImage": "assets/scrapbook/photos/vex-original.webp",
+      "description": "Vespor and crew gather at the Rust & Circuit.",
+      "enabled": true
+    },
+    {
+      "id": "via-quality-time",
+      "title": "Quality Time with Via",
+      "image": "assets/scrapbook/scrapbook-via-quality-time.webp",
+      "fullImage": "assets/scrapbook/photos/via-original.webp",
+      "description": "Vespor spends quality time with Via.",
+      "enabled": true
+    },
+    {
+      "id": "viper-ramen-run",
+      "title": "Ramen Run with Viper",
+      "image": "assets/scrapbook/scrapbook-viper-ramen-run.webp",
+      "fullImage": "assets/scrapbook/photos/viper-original.webp",
+      "description": "Vespor and Viper share a ramen run.",
+      "enabled": true
+    },
+    {
+      "id": "dickard-prank",
+      "title": "Dickard's Work Trips",
+      "image": "assets/scrapbook/scrapebook-dickard-prank.webp",
+      "fullImage": "assets/scrapbook/photos/dickard-original.webp",
+      "description": "A photograph commemorating Dickard's work trips.",
+      "enabled": true
+    },
+    {
+      "id": "nikolai-priceless",
+      "title": "Everything Has a Price",
+      "image": "assets/scrapbook/scrapebook-nikolai-priceless.webp",
+      "fullImage": "assets/scrapbook/photos/nikolai-original.webp",
+      "description": "A photograph of Lil'Nikki with a priceless keepsake.",
+      "enabled": true
+    },
+    {
+      "id": "crew-getaway",
+      "title": "The Getaway",
+      "image": "assets/scrapbook/scrapbook-crew-getaway.webp",
+      "fullImage": "assets/scrapbook/photos/getaway-original.webp",
+      "description": "Vespor and the crew take a getaway together.",
+      "enabled": true
+    }
+  ]
 }

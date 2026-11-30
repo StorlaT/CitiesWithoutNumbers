@@ -48,3 +48,84 @@ test('visual candidate: desktop debug mode', async ({ page }, testInfo) => {
   await page.goto('/?debug=true');
   await page.screenshot({ path: `${output}/desktop-debug-mode.png`, fullPage: true });
 });
+
+test('visual candidate: standard desktop opening spread', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Desktop Chromium', 'Candidate uses Desktop Chromium');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.locator('.scrapbook').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/scrapbook-opening-desktop.png', fullPage: true });
+});
+
+test('visual candidate: standard desktop memory spread', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Desktop Chromium', 'Candidate uses Desktop Chromium');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.locator('.scrapbook').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Next scrapbook spread or page' }).click();
+  await page.screenshot({ path: 'visual-candidates/scrapbook-memory-desktop.png', fullPage: true });
+});
+
+test('visual candidate: mobile portrait title page', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Mobile Chromium', 'Candidate uses Mobile Chromium');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Scrapbook' }).click();
+  await page.locator('.scrapbook').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/scrapbook-title-mobile-portrait.png', fullPage: true });
+});
+
+test('visual candidate: physical desktop opening spread', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Desktop Chromium', 'Candidate uses Desktop Chromium');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.locator('.scrapbook__book').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/phase42-opening-desktop.png', fullPage: true });
+});
+
+test('visual candidate: physical desktop memory spread', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Desktop Chromium', 'Candidate uses Desktop Chromium');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.locator('.scrapbook__book').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+  await page.screenshot({ path: 'visual-candidates/phase42-memory-desktop.png', fullPage: true });
+});
+
+test('visual candidate: physical mobile title page', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Mobile Chromium', 'Candidate uses Mobile Chromium');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Scrapbook' }).click();
+  await page.locator('.scrapbook__book').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/phase42-title-mobile.png', fullPage: true });
+});
+
+test('visual candidate: Phase 4.2.1 desktop enlarged photograph', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Desktop Chromium', 'Candidate uses Desktop Chromium');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.locator('.scrapbook__book').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+  await page.getByRole('button', { name: 'Enlarge photograph: A Rare Quiet Moment' }).click();
+  await page.locator('.scrapbook-photo-viewer').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/phase421-desktop-enlarged-photo.png', fullPage: true });
+});
+
+test('visual candidate: Phase 4.2.1 mobile memory photograph', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'Mobile Chromium', 'Candidate uses Mobile Chromium');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Scrapbook' }).click();
+  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+  await page.locator('.scrapbook__book').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'visual-candidates/phase421-mobile-memory.png', fullPage: true });
+});
