@@ -109,3 +109,11 @@ Feature: Static project foundation
     When its contents are viewed
     Then it contains an empty valid collection
 ```
+
+## Intentional skipped tests
+- Desktop-only tests skip Mobile Chromium and Mobile WebKit projects.
+- Mobile tests run only in applicable mobile projects or Desktop Chromium for deterministic emulation; unrelated desktop-engine copies are skipped.
+- The complete responsive matrix runs once in Desktop Chromium; Firefox and WebKit use representative responsive coverage.
+- Existing visual baseline tests skip all projects except their documented reference project until human-approved baselines exist.
+- Visual candidate tests run only in the representative Chromium or Mobile Chromium project identified by candidate type.
+- Microsoft Edge uses a local channel project and is not installed or executed by GitHub Actions Linux runners.

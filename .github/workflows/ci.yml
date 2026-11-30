@@ -27,12 +27,13 @@ jobs:
       - run: npm run test:integration
       - run: npm run test:a11y
       - run: npm run test:visual
-      - name: Upload test reports
-        if: failure()
+      - name: Upload test reports and visual candidates
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-artifacts
+          name: test-and-visual-artifacts
           path: |
             playwright-report/
             test-results/
+            visual-candidates/
           if-no-files-found: ignore

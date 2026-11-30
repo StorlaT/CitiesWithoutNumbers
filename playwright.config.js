@@ -4,6 +4,7 @@ export default defineConfig({
   testDir: './tests',
   outputDir: 'test-results',
   fullyParallel: false,
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [['html', { open: 'never' }], ['list']],

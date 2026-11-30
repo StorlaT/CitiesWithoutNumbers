@@ -4,7 +4,7 @@ test('REQ-MOBILE-001 hamburger navigation uses enabled destinations', async ({ p
   test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Mobile scenario');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.room')).toHaveAttribute('data-initialized', 'true');
+  await expect(page.locator('#mobile-navigation .mobile-navigation__button')).toHaveCount(6, { timeout: 10_000 });
 
   const toggle = page.locator('.mobile-header__menu-toggle');
   await expect(toggle).toHaveAccessibleName('Open apartment navigation');
@@ -26,7 +26,7 @@ test('REQ-MOBILE-001 hamburger navigation uses enabled destinations', async ({ p
 test('REQ-MOBILE-002 Escape closes open mobile menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('.room')).toHaveAttribute('data-initialized', 'true');
+  await expect(page.locator('#mobile-navigation .mobile-navigation__button')).toHaveCount(6, { timeout: 10_000 });
   const toggle = page.locator('.mobile-header__menu-toggle');
   await toggle.click();
   await page.keyboard.press('Escape');

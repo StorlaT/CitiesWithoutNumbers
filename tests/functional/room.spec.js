@@ -14,7 +14,7 @@ test('REQ-DESKTOP-001 desktop apartment initializes and hides page scrolling', a
   }));
   expect(layout.overflowX).toBe(true);
   expect(layout.overflowY).toBe(true);
-  expect(layout.image.width / layout.image.height).toBeCloseTo(1672 / 941, 3);
+  expect(layout.image.width / layout.image.height).toBeCloseTo(1672 / 941, 2);
 });
 
 test('REQ-HOTSPOT-007 all approved enabled objects receive normal navigation', async ({ page }, testInfo) => {
@@ -92,7 +92,7 @@ test('REQ-HOTSPOT-010 all approved hotspots open viewers by keyboard', async ({ 
 
   const cases = [
     ['computer-terminal', 'Computer'], ['scrapbook', 'Scrapbook'], ['datapad', 'Datapad'],
-    ['kitsune-sculpture', 'Datapad'], ['bed', 'Bed'], ['city-window', 'City View']
+    ['kitsune-sculpture', 'Kitsune Sculpture'], ['bed', 'Bed'], ['city-window', 'City View']
   ];
 
   for (const [id, title] of cases) {

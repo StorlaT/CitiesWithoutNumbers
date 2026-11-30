@@ -27,7 +27,7 @@ export async function initializeRoom() {
 
   if (!room || !image || !canvas || !hotspotsContainer || !mobileList || !dialog) return;
 
-  room.dataset.initialized = 'true';
+  room.dataset.initialized = 'false';
   const viewer = new ObjectViewer(dialog, () => {
     room.classList.remove('room--viewer-open');
   });
@@ -90,6 +90,7 @@ export async function initializeRoom() {
     });
 
     loadingStatus.hidden = true;
+    room.dataset.initialized = 'true';
   } catch (error) {
     loadingStatus.textContent = 'Room objects could not be loaded.';
     loadingStatus.classList.remove('sr-only');
