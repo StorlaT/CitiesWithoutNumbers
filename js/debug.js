@@ -1,3 +1,14 @@
+export function getNormalizedArtworkPoint(imageRect, clientX, clientY) {
+  if (clientX < imageRect.left || clientX > imageRect.right || clientY < imageRect.top || clientY > imageRect.bottom) {
+    return null;
+  }
+
+  return {
+    x: (clientX - imageRect.left) / imageRect.width,
+    y: (clientY - imageRect.top) / imageRect.height
+  };
+}
+
 export class HotspotDebugMode {
   constructor(root, image, coordinateOutput) {
     this.root = root;
@@ -31,14 +42,6 @@ export class HotspotDebugMode {
   }
 
   getNormalizedPoint(event) {
-    const rect = this.image.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      return null;
-    }
-
-    return {
-      x: (event.clientX - rect.left) / rect.width,
-      y: (event.clientY - rect.top) / rect.height
-    };
+    return getNormalizedArtworkPoint(this.image.getBoundingClientRect(), event.clientX, event.clientY);
   }
 }

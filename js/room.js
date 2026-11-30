@@ -102,10 +102,11 @@ export async function initializeRoom() {
 
   function closeMobileMenu({ restoreFocus = false } = {}) {
     if (!mobileNavigation || !menuToggle) return;
+
+    if (restoreFocus) menuToggle.focus();
     mobileNavigation.hidden = true;
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Open apartment navigation');
-    if (restoreFocus) menuToggle.focus();
   }
 
   if (menuToggle && mobileNavigation) {

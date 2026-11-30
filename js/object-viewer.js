@@ -19,6 +19,8 @@ export class ObjectViewer {
       event.preventDefault();
       this.close();
     });
+
+    this.addTabFocusListener();
   }
 
   async open(hotspot, activator) {
@@ -104,5 +106,32 @@ export class ObjectViewer {
       if (fallback && getComputedStyle(fallback).display !== 'none') fallback.focus();
       else document.querySelector('.room__hotspot:not([disabled])')?.focus();
     }
+  }
+
+  // Implement explicit dialog Tab containment for consistent keyboard focus containment
+  addTabFocusListener() {
+    this.dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+
+      const controls = Array.from(this.dialog.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
+        .filter((element) => !element.hidden && element.getClientRects().length > 0);
+
+      if (controls.length === 0) {
+        event.preventDefault();
+        this.dialog.querySelector('[data-viewer-close]')?.focus();
+        return;
+      }
+
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 }

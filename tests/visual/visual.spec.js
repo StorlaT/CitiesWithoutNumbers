@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Visual baselines pending human approval', () => {
+test.describe('Visual candidates pending human approval', () => {
   test('REQ-DESKTOP-002 desktop apartment baseline', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'Desktop Chromium', 'Pending approved reference environment');
     await page.goto('/');

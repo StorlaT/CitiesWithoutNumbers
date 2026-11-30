@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { validateHotspots, fetchJson } from '../../js/data-loader.js';
+import { getNormalizedArtworkPoint } from '../../js/debug.js';
 
 const validPayload = {
   hotspots: [{
@@ -66,4 +67,20 @@ test('REQ-RESPONSIVE-001 validates the desktop breakpoint calculation', async ()
 
 test('REQ-DATA-003 reports failed HTTP requests', async () => {
   await assert.rejects(fetchJson('data://missing', null), /Failed to fetch|Could not load|unsupported protocol/i);
+});
+
+test('REQ-HOTSPOT-008 validates approved calibrated enabled destinations', async () => {
+  const text = await readFile(new URL('../../data/hotspots.json', import.meta.url), 'utf8');
+  const payload = JSON.parse(text);
+  const hotspots = validateHotspots(payload);
+  assert.deepEqual(hotspots.filter((item) => item.enabled).map((item) => item.id), [
+    'computer-terminal', 'scrapbook', 'datapad', 'city-window', 'bed', 'kitsune-sculpture'
+  ]);
+  assert.deepEqual(hotspots.filter((item) => item.enabled).length, 6);
+});
+
+test('REQ-DEBUG-002 calculates normalized artwork pointer coordinates', () => {
+  const rect = { left: 100, top: 50, right: 900, bottom: 500, width: 800, height: 450 };
+  assert.deepEqual(getNormalizedArtworkPoint(rect, 500, 275), { x: 0.5, y: 0.5 });
+  assert.equal(getNormalizedArtworkPoint(rect, 50, 275), null);
 });

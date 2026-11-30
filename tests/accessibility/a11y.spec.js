@@ -17,6 +17,7 @@ test('REQ-A11Y-001 desktop landing has no automatically detectable axe violation
 test('REQ-A11Y-002 mobile navigation exposes accurate accessible state', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await expect(page.locator('.room')).toHaveAttribute('data-initialized', 'true');
   const toggle = page.locator('.mobile-header__menu-toggle');
   await expect(toggle).toHaveAccessibleName('Open apartment navigation');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -25,4 +26,28 @@ test('REQ-A11Y-002 mobile navigation exposes accurate accessible state', async (
   await expect(toggle).toHaveAccessibleName('Close apartment navigation');
   const results = await runAxe(page);
   expect(results.violations).toEqual([]);
+});
+
+test('REQ-A11Y-003 open object viewer is named and has no Axe violations', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Viewer accessibility desktop scenario');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+
+  const dialog = page.getByRole('dialog', { name: 'Scrapbook' });
+  await expect(dialog).toBeVisible();
+  await expect(page.locator('[data-viewer-close]')).toBeFocused();
+
+  const results = await runAxe(page);
+  expect(results.violations).toEqual([]);
+
+  for (let index = 0; index < 5; index += 1) {
+    await page.keyboard.press('Tab');
+    const contained = await page.evaluate(() => Boolean(document.activeElement?.closest('.viewer')));
+    expect(contained).toBe(true);
+  }
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(page.locator('[data-hotspot-id="scrapbook"]')).toBeFocused();
 });

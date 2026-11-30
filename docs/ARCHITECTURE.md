@@ -48,3 +48,8 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Disabled hotspots are not rendered in normal desktop or mobile navigation. Reserved boundaries remain available only for debug calibration.
 - The shared `<dialog>` viewer owns modal focus, Escape dismissal, loading/empty/error rendering and activation restoration.
 - The production site remains a static ES module application. Testing dependencies are development-only and excluded from deployment behavior.
+
+## Phase 3.1 stabilization
+- The approved apartment artwork uses the native 1672×941 dimensions. Hotspots use normalized coordinates on that artwork canvas and remain independent of browser viewport dimensions.
+- Mobile uses full viewport height with centered proportional artwork and permitted horizontal crop.
+- Desktop and mobile share hamburger navigation generated from enabled hotspot configuration.

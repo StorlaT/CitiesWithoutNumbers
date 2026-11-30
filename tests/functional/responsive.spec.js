@@ -15,19 +15,20 @@ for (const [width, height, mode] of viewports) {
 
     const image = page.locator('.room__background');
     await expect(image).toBeVisible();
-    const ratio = await image.evaluate((element) => element.getBoundingClientRect().width / element.getBoundingClientRect().height);
-    expect(ratio).toBeCloseTo(1.5, 2);
 
     if (mode === 'desktop') {
+      const ratio = await image.evaluate((element) => element.getBoundingClientRect().width / element.getBoundingClientRect().height);
+      expect(ratio).toBeCloseTo(1672 / 941, 3);
+
       const scroll = await page.evaluate(() => ({
         x: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
         y: document.documentElement.scrollHeight <= document.documentElement.clientHeight
       }));
       expect(scroll.x).toBe(true);
       expect(scroll.y).toBe(true);
-      await expect(page.locator('.mobile-header')).toBeHidden();
     } else {
       await expect(page.locator('.mobile-header')).toBeVisible();
+      await expect(page.locator('.mobile-header__menu-toggle')).toBeInViewport();
       await expect(page.locator('.room__hotspots')).toBeHidden();
     }
   });

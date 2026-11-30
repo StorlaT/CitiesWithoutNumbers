@@ -19,6 +19,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'Desktop Chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } } },
+    { name: 'Microsoft Edge', use: { ...devices['Desktop Chrome'], channel: 'msedge', viewport: { width: 1280, height: 720 } } },
     { name: 'Desktop Firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 720 } } },
     { name: 'Desktop WebKit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 720 } } },
     { name: 'Mobile Chromium', use: { ...devices['Pixel 5'] } },

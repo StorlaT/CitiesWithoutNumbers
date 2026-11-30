@@ -75,13 +75,13 @@ Interactive hotspots, the scrapbook, animations, campaign databases, and charact
 
 ## Experience modes
 
-Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete 3:2 apartment artwork, enabled point-and-click hotspots and no persistent navigation panel.
+Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete native 1672×941 apartment artwork, enabled point-and-click hotspots and collapsed hamburger navigation anchored over the apartment canvas.
 
 All other dimensions use mobile mode. The artwork is decorative, hotspots are inactive, and an accessible hamburger menu provides enabled navigation destinations.
 
 ## Hotspot configuration
 
-`data/hotspots.json` is the interaction source of truth. Coordinates use normalized image-relative values from 0 to 1. Computer, Scrapbook and Datapad are enabled. City View, Bed and Kitsune Sculpture are reserved and disabled. Framed Photographs is decorative and has no independent hotspot.
+`data/hotspots.json` is the interaction source of truth. Computer, Scrapbook, Datapad, Kitsune Sculpture, Bed and City View are enabled. Calibrated normalized coordinates remain unchanged. Framed Photographs has no independent hotspot.
 
 ## Testing
 

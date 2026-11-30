@@ -69,6 +69,13 @@ Desktop Chromium, Desktop Firefox and Desktop WebKit plus Mobile Chromium and Mo
 ## Visual regression
 Visual baselines require a human-reviewed, stable reference environment. Windows baselines must not be compared with Linux baselines. Existing baselines may not be automatically regenerated. Initial visual tests report pending baseline approval unless approved snapshots are present.
 
+## Phase 3.1 stabilization coverage
+- Desktop ratio assertions use 1672 / 941, not 3:2.
+- Mobile assertions validate full-height artwork and permitted horizontal cropping.
+- Shared hamburger regression validates canvas dimensions remain unchanged when navigation expands.
+- Approved calibrated coordinates are checked against the six enabled destinations: Computer, Scrapbook, Datapad, Kitsune Sculpture, Bed and City View.
+- Visual candidates are captured for human review without automated baseline approval.
+
 ## Requirements traceability
 Automated test names reference stable requirement identifiers. Current coverage is concentrated on responsive modes, hotspot validation, enabled destinations, viewer behavior, debug mode, accessibility and subpath loading. Manual inspection is still needed for exact artwork calibration, Safari behavior, physical touch behavior and complete WCAG conformance.
 
@@ -95,7 +102,7 @@ Feature: Static project foundation
   Scenario: The room artwork is available
     Given the page is opened through project-level hosting
     When the room section is rendered
-    Then vespor-room.png loads through a relative path
+    Then vespor-room.webp loads through a relative path
 
   Scenario: Future data is absent rather than fabricated
     Given a campaign JSON file has no confirmed records

@@ -4,7 +4,7 @@
 The interface combines Cyberpunk 2077 visual energy with refined Neo-Japanese noir interior design: dark leather, black lacquer, walnut, brass, cyan and magenta light, warm amber accents, restrained cyberpunk yellow, Japanese artwork, kitsune motifs, and a dense cityscape.
 
 ## Authoritative artwork
-`assets/backgrounds/vespor-room.png` is the visual authority. It must be preserved unchanged unless the owner explicitly approves modification.
+`assets/backgrounds/vespor-room.webp` is the visual authority. It must be preserved unchanged unless the owner explicitly approves modification.
 
 ## Colour palette
 - Ink: `#090d14`
@@ -36,10 +36,16 @@ Transitions should be smooth and brief. Do not move information without purpose.
 The room is the primary desktop navigation. On smaller screens, content and an alternative navigation area may stack or adapt rather than forcing tiny hotspots. Preserve aspect ratio and avoid modifying artwork.
 
 ## Phase 3 responsive model
-- Desktop mode begins at 1024×600 CSS pixels. It preserves the native 3:2 artwork and contains the room in the viewport.
+- Desktop mode begins at 1024×600 CSS pixels. It preserves the native 1672×941 artwork, contains the room in the viewport and permits proportional upscaling.
 - Mobile mode uses all smaller viewport combinations. It presents a decorative artwork header and accessible hamburger navigation.
 - The breakpoint constants are centralized in `js/room.js` for future visual refinement.
-- Only Computer, Scrapbook and Datapad appear in normal navigation. Reserved destinations remain debug-only.
+- All six approved destinations—Computer, Scrapbook, Datapad, Kitsune Sculpture, Bed and City View—appear in normal navigation.
+
+## Phase 3.1 approved rendering
+- Desktop artwork is 1672×941 and may upscale proportionally to fill the available viewport. It remains complete and uncropped.
+- Mobile artwork fills available viewport height and may crop horizontally at the centered 1672×941 composition.
+- The shared hamburger is top-left within the apartment canvas, overlays the artwork, and expands downward and to the right without changing canvas dimensions.
+- The desktop neon frame and cyberpunk ambient backdrop are CSS-only and remain excluded on mobile.
 
 ## Accessibility
 - Semantic structure and landmarks.
