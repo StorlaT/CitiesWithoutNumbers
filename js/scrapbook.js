@@ -354,6 +354,12 @@ if (this.mode === 'desktop') {
     const page = document.createElement('figure');
     page.className = `scrapbook__page scrapbook__page--${position}`;
 
+    // Independent parchment surface beneath navigation curls.
+    const paper = document.createElement('div');
+    paper.className = 'scrapbook__paper';
+
+    page.append(paper);
+
     let src = null;
     let alt = '';
     let pageNumber = null;
@@ -391,12 +397,12 @@ if (this.mode === 'desktop') {
       fallback.hidden = false;
     });
 
-    page.append(image, fallback);
+    paper.append(image, fallback);
     if (pageNumber !== null) {
       const pageNumberEl = document.createElement('span');
       pageNumberEl.className = 'scrapbook__page-number';
       pageNumberEl.textContent = String(pageNumber).padStart(2, '0');
-      page.append(pageNumberEl);
+      paper.append(pageNumberEl);
     }
 
     if (surface.type === 'memory') {

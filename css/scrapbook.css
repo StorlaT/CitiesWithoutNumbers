@@ -12,12 +12,31 @@
 .scrapbook__spread--desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; max-height: calc(100svh - 14rem); }
 .scrapbook__spread--mobile { grid-template-columns: minmax(0, 1fr); }
 .scrapbook__page {
+  --scrapbook-curl-size: clamp(3.25rem, 8%, 4.5rem);
+
   position: relative;
   box-sizing: border-box;
   aspect-ratio: 1;
   width: 100%;
   max-height: calc(100svh - 14rem);
   margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background-color: #d5af78;
+  background-image:
+    linear-gradient(rgb(104 70 42 / 28%), rgb(104 70 42 / 28%)),
+    url("../assets/scrapbook/scrapbook-blank-page.webp");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Current parchment sheet. */
+.scrapbook__paper {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
   padding: 2.5%;
   overflow: hidden;
 
@@ -28,9 +47,9 @@
   background-position: center;
 
   box-shadow:
-    inset 0 0 0.5rem rgb(104 70 42 / 15%),
-    0 0.15rem 0.25rem rgb(0 0 0 / 25%);
+    inset 0 0 0.5rem rgb(104 70 42 / 15%);
 }
+
 .scrapbook__spread--mobile .scrapbook__page { max-width: min(72svh, 100%); max-height: calc(100svh - 12rem); margin-inline: auto; }
 .scrapbook__image {
   display: block;
@@ -281,7 +300,7 @@
   z-index: 20;
   top: 0;
 
-  width: clamp(3.25rem, 8%, 4.5rem);
+  width: var(--scrapbook-curl-size);
   aspect-ratio: 1;
 
   padding: 0;
@@ -295,6 +314,9 @@
   background-repeat: no-repeat;
 
   cursor: pointer;
+  filter:
+  drop-shadow(0 1px 1px rgb(74 45 20 / 35%))
+  drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
 }
 
 .scrapbook__corner--previous {
@@ -308,7 +330,10 @@
 }
 .scrapbook__corner:hover,
 .scrapbook__corner:focus-visible {
-  filter: brightness(1.12);
+  filter:
+    brightness(1.12)
+    drop-shadow(0 1px 1px rgb(74 45 20 / 35%))
+    drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
 }
 .scrapbook__corner:disabled { visibility: hidden; }
 
@@ -333,6 +358,10 @@
   border: 0;
   background: transparent;
   box-shadow: none;
+}
+
+.scrapbook__page--cover .scrapbook__paper {
+  visibility: hidden;
 }
 
 .scrapbook__page--cover .scrapbook__image {
@@ -484,3 +513,39 @@
   display: none;
 }
 
+/* Reveal the underlying parchment beneath lifted corners. */
+.scrapbook__paper {
+  --curl-cutout: clamp(3.25rem, 8%, 4.5rem);
+  --curl-left-mask: linear-gradient(#000, #000);
+  --curl-right-mask: linear-gradient(#000, #000);
+
+  mask-image:
+    var(--curl-left-mask),
+    var(--curl-right-mask);
+
+  mask-composite: intersect;
+}
+
+/* Upper-left curved parchment cutout. */
+.scrapbook__page:has(.scrapbook__corner--previous:not(:disabled))
+.scrapbook__paper {
+  --curl-left-mask: radial-gradient(
+    ellipse var(--curl-cutout) var(--curl-cutout) at top left,
+    transparent 0%,
+    transparent 65%,
+    rgb(0 0 0 / 50%) 68%,
+    black 71%
+  );
+}
+
+/* Upper-right curved parchment cutout. */
+.scrapbook__page:has(.scrapbook__corner--next:not(:disabled))
+.scrapbook__paper {
+  --curl-right-mask: radial-gradient(
+    ellipse var(--curl-cutout) var(--curl-cutout) at top right,
+    transparent 0%,
+    transparent 65%,
+    rgb(0 0 0 / 50%) 68%,
+    black 71%
+  );
+}
