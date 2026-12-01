@@ -318,14 +318,21 @@ export class ScrapbookEngine {
     next.disabled = currentIndex >= maximum;
     next.addEventListener('click', () => this.next());
 
+    // Anchor navigation folds directly to the parchment pages.
+if (this.mode === 'desktop') {
+    spread.querySelector('.scrapbook__page--left').append(previous);
+    spread.querySelector('.scrapbook__page--right').append(next);
+} else {
+    const page = spread.querySelector('.scrapbook__page--page');
+    page.append(previous, next);
+}
+
     book.append(
         lining,
         pageStack,
         stitching,
         spine,
         rings,
-        previous,
-        next,
         status
     );
     root.append(book);

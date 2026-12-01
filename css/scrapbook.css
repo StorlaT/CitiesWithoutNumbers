@@ -275,35 +275,41 @@
 .scrapbook__ring:nth-child(4) { top: 61%; }
 .scrapbook__ring:nth-child(5) { top: 79%; }
 
+/* Realistic parchment page curl navigation. */
 .scrapbook__corner {
   position: absolute;
   z-index: 20;
-  top: 1.85rem;
+  top: 0;
+
   width: clamp(3.25rem, 8%, 4.5rem);
   aspect-ratio: 1;
+
   padding: 0;
   border: 0;
-  background: transparent;
+
+  appearance: none;
+  background-color: transparent;
+  background-image: url("../assets/scrapbook/scrapbook-page-curl.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
   cursor: pointer;
-  filter: drop-shadow(-0.12rem -0.08rem 0.12rem rgb(74 45 20 / 35%));
 }
-.scrapbook__corner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgb(255 248 220 / 82%) 0 49%, rgb(181 145 92 / 88%) 50%, rgb(238 215 165 / 95%) 51% 100%);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
+
 .scrapbook__corner--previous {
-  left: 2.3;
-  transform: rotate(180deg);
+  left: 0;
+  transform: scaleX(-1);
 }
 
 .scrapbook__corner--next {
-  right: 2.3;
-  transform: rotate(-90deg);
+  right: 0;
+  transform: none;
 }
-.scrapbook__corner:hover, .scrapbook__corner:focus-visible { filter: drop-shadow(-0.12rem -0.08rem 0.22rem rgb(200 155 85 / 55%)); }
+.scrapbook__corner:hover,
+.scrapbook__corner:focus-visible {
+  filter: brightness(1.12);
+}
 .scrapbook__corner:disabled { visibility: hidden; }
 
 @media (max-width: 1023px), (max-height: 599px) {
@@ -316,18 +322,6 @@
   .scrapbook__lining { inset: 0; }
   .scrapbook__page-stack { inset: 1.45rem 1.35rem; }
   .scrapbook__spine, .scrapbook__rings { display: none; }
-}
-
-.scrapbook__corner {
-  top: 1.45rem;
-}
-
-.scrapbook__corner--previous {
-  left: 1.35rem;
-}
-
-.scrapbook__corner--next {
-  right: 1.35rem;
 }
 
 /* Phase 4.2.1 outer-edge and photograph presentation */
@@ -489,3 +483,4 @@
 ) .scrapbook__ring-hole--right {
   display: none;
 }
+
