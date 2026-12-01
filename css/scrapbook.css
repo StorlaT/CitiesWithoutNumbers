@@ -683,26 +683,62 @@
 }
 
 /* =========================================
-   Physical page-turn animation
+   Physical double-sided page-turn animation
    ========================================= */
 
-/* Establish the perspective of the physical book. */
-.scrapbook__spread--desktop .scrapbook__page {
-  perspective: 1600px;
+.scrapbook__turn-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+
+    perspective: 2200px;
+    perspective-origin: center center;
+
+    overflow: visible;
+    pointer-events: none;
 }
 
-/* Enable three-dimensional parchment rotation. */
-.scrapbook__spread--desktop .scrapbook__paper {
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+.scrapbook__turn-sheet {
+    position: absolute;
+
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    pointer-events: none;
 }
 
-/* Left pages pivot along the central binding. */
-.scrapbook__page--left .scrapbook__paper {
-  transform-origin: right center;
+.scrapbook__turn-face {
+    position: absolute;
+    inset: 0;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
-/* Right pages pivot along the central binding. */
-.scrapbook__page--right .scrapbook__paper {
-  transform-origin: left center;
+.scrapbook__turn-face--front {
+    transform: rotateY(0deg);
+}
+
+.scrapbook__turn-face--back {
+    transform: rotateY(180deg);
+}
+
+/* Independent physical sheet surfaces. */
+.scrapbook__turn-face .scrapbook__page {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+
+    margin: 0;
+    box-shadow: none;
+}
+
+/* Remove stationary corner cutouts from moving paper. */
+.scrapbook__turn-face .scrapbook__paper {
+    mask-image: none;
+}
+
+/* Keep navigation curls out of the animation. */
+.scrapbook__book--turning .scrapbook__corner {
+    visibility: hidden;
 }

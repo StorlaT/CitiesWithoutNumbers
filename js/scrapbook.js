@@ -185,7 +185,10 @@ export class ScrapbookEngine {
             this.turnAnimation = null;
         }
 
-        this.isTurning = false;
+        if (this.isTurning) {
+            this.isTurning = false;
+            this.render();
+        }
     }
 
     previous() {
@@ -212,9 +215,10 @@ export class ScrapbookEngine {
             ? this.desktopSpreads.length - 1
             : this.mobileViews.length - 1;
 
-        // Prevent navigation beyond scrapbook boundaries.
-        if (direction === 'previous' && currentIndex <= 0) return;
-        if (direction === 'next' && currentIndex >= maximumIndex) return;
+        const offset = direction === 'next' ? 1 : -1;
+        const targetIndex = currentIndex + offset;
+
+        if (targetIndex < 0 || targetIndex > maximumIndex) return;
 
         const turnId = ++this.turnId;
         this.isTurning = true;
@@ -225,38 +229,9 @@ export class ScrapbookEngine {
             ).matches;
 
             if (this.mode === 'desktop' && !reducedMotion) {
-                const position = direction === 'next' ? 'right' : 'left';
-
-                const page = this.container.querySelector(
-                    `.scrapbook__page--${position}`
-                );
-
-                const paper = page?.querySelector('.scrapbook__paper');
-
-                if (paper) {
-                    const rotation = direction === 'next' ? -90 : 90;
-
-                    this.turnAnimation = paper.animate(
-                        [
-                            {
-                                transform: 'rotateY(0deg)'
-                            },
-                            {
-                                transform: `rotateY(${rotation}deg)`
-                            }
-                        ],
-                        {
-                            duration: 550,
-                            easing: 'ease-in-out',
-                            fill: 'forwards'
-                        }
-                    );
-
-                    await this.turnAnimation.finished;
-                }
+                await this.animateDesktopTurn(direction, targetIndex);
             }
 
-            // Ignore cancelled or superseded page turns.
             if (turnId !== this.turnId) return;
 
             if (direction === 'previous') {
@@ -266,9 +241,9 @@ export class ScrapbookEngine {
             }
 
         } catch (error) {
-            // Cancellation is expected when closing or resizing.
             if (turnId === this.turnId) {
                 console.error('Scrapbook page turn failed:', error);
+                this.render();
             }
 
         } finally {
@@ -278,6 +253,133 @@ export class ScrapbookEngine {
                 this.isTurning = false;
             }
         }
+    }
+
+    async animateDesktopTurn(direction, targetIndex) {
+        const forward = direction === 'next';
+
+        const sourcePosition = forward ? 'right' : 'left';
+        const destinationPosition = forward ? 'left' : 'right';
+
+        const book = this.container.querySelector('.scrapbook__book');
+        const spread = book?.querySelector('.scrapbook__spread--desktop');
+
+        const sourcePage = spread?.querySelector(
+            `.scrapbook__page--${sourcePosition}`
+        );
+
+        const destinationPage = spread?.querySelector(
+            `.scrapbook__page--${destinationPosition}`
+        );
+
+        if (!book || !spread || !sourcePage || !destinationPage) return;
+
+        const current = this.desktopSpreads[this.desktopIndex];
+        const target = this.desktopSpreads[targetIndex];
+
+        const sourceRect = sourcePage.getBoundingClientRect();
+        const destinationRect = destinationPage.getBoundingClientRect();
+        const bookRect = book.getBoundingClientRect();
+
+        // Calculate the physical binding position.
+        const pivot = forward
+            ? (destinationRect.right + sourceRect.left) / 2
+            : (sourceRect.right + destinationRect.left) / 2;
+
+        const sheetWidth = forward
+            ? sourceRect.right - pivot
+            : pivot - sourceRect.left;
+
+        // Independent animation layer above the scrapbook.
+        const layer = document.createElement('div');
+        layer.className = 'scrapbook__turn-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.inert = true;
+
+        const sheet = document.createElement('div');
+        sheet.className = 'scrapbook__turn-sheet';
+
+        sheet.style.width = `${sheetWidth}px`;
+        sheet.style.height = `${sourceRect.height}px`;
+
+        sheet.style.top = `${sourceRect.top - bookRect.top - book.clientTop
+            }px`;
+
+        sheet.style.left = `${(forward ? pivot : sourceRect.left)
+            - bookRect.left - book.clientLeft
+            }px`;
+
+        sheet.style.transformOrigin = forward
+            ? 'left center'
+            : 'right center';
+
+        // Front of the physical sheet.
+        const front = document.createElement('div');
+        front.className =
+            'scrapbook__turn-face scrapbook__turn-face--front';
+
+        const frontPage = this.createSurface(
+            current[sourcePosition],
+            sourcePosition
+        );
+
+        front.append(frontPage);
+
+        // Reverse of the same physical sheet.
+        const back = document.createElement('div');
+        back.className =
+            'scrapbook__turn-face scrapbook__turn-face--back';
+
+        const backPage = this.createSurface(
+            target[destinationPosition],
+            destinationPosition
+        );
+
+        back.append(backPage);
+
+        sheet.append(front, back);
+        layer.append(sheet);
+
+        // Prepare the next page beneath the turning sheet.
+        const revealedPage = this.createSurface(
+            target[sourcePosition],
+            sourcePosition
+        );
+
+        // Decode upcoming artwork before starting the animation.
+        const images = [
+            ...layer.querySelectorAll('img'),
+            ...revealedPage.querySelectorAll('img')
+        ];
+
+        const turnId = this.turnId;
+
+        await Promise.allSettled(
+            images.map(image => image.decode())
+        );
+
+        if (turnId !== this.turnId) return;
+
+        sourcePage.replaceWith(revealedPage);
+
+        book.classList.add('scrapbook__book--turning');
+        book.append(layer);
+
+        const rotation = forward ? -180 : 180;
+
+        this.turnAnimation = sheet.animate(
+            [
+                { transform: 'rotateY(0deg)' },
+                { transform: `rotateY(${rotation}deg)` }
+            ],
+            {
+                duration: 800,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+
+        await this.turnAnimation.finished;
     }
 
     navigatePrevious() {
