@@ -665,7 +665,7 @@
 }
 
 /* Upper-left curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__corner--previous:not(:disabled)) .scrapbook__paper {
+.scrapbook__page:has(.scrapbook__fold--previous) .scrapbook__paper {
     --curl-left-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top left,
             transparent 0%,
             transparent 65%,
@@ -674,7 +674,7 @@
 }
 
 /* Upper-right curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__corner--next:not(:disabled)) .scrapbook__paper {
+.scrapbook__page:has(.scrapbook__fold--next) .scrapbook__paper {
     --curl-right-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top right,
             transparent 0%,
             transparent 65%,
@@ -731,11 +731,6 @@
 
     margin: 0;
     box-shadow: none;
-}
-
-/* Remove stationary corner cutouts from moving paper. */
-.scrapbook__turn-face .scrapbook__paper {
-    mask-image: none;
 }
 
 /* Keep navigation curls out of the animation. */
@@ -878,6 +873,50 @@
     box-shadow: none;
 }
 
-.scrapbook__segment-face .scrapbook__paper {
-    mask-image: none;
+/* Decorative parchment folds. */
+.scrapbook__fold {
+    position: absolute;
+    z-index: 19;
+    top: 0;
+
+    width: var(--scrapbook-curl-size);
+    aspect-ratio: 1;
+
+    background-image: url("../assets/scrapbook/scrapbook-page-curl.webp");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    filter:
+        drop-shadow(0 1px 1px rgb(74 45 20 / 35%)) drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
+
+    pointer-events: none;
+}
+
+.scrapbook__fold--previous {
+    left: 0;
+    transform: scaleX(-1);
+}
+
+.scrapbook__fold--next {
+    right: 0;
+}
+
+/* Transparent interactive navigation hotspots. */
+.scrapbook__corner {
+    background-image: none;
+    filter: none;
+}
+
+.scrapbook__corner:hover,
+.scrapbook__corner:focus-visible {
+    filter: none;
+}
+
+/* Highlight decorative folds when their hotspots are active. */
+.scrapbook__page:has(.scrapbook__corner--previous:hover) .scrapbook__fold--previous,
+.scrapbook__page:has(.scrapbook__corner--previous:focus-visible) .scrapbook__fold--previous,
+.scrapbook__page:has(.scrapbook__corner--next:hover) .scrapbook__fold--next,
+.scrapbook__page:has(.scrapbook__corner--next:focus-visible) .scrapbook__fold--next {
+    filter:
+        brightness(1.12) drop-shadow(0 1px 1px rgb(74 45 20 / 35%)) drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
 }

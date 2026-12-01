@@ -255,6 +255,23 @@ export class ScrapbookEngine {
         }
     }
 
+    attachDecorativeFold(page, direction) {
+        if (!page) return;
+
+        if (page.classList.contains('scrapbook__page--cover')) {
+            return;
+        }
+
+        const fold = document.createElement('span');
+
+        fold.className =
+            `scrapbook__fold scrapbook__fold--${direction}`;
+
+        fold.setAttribute('aria-hidden', 'true');
+
+        page.append(fold);
+    }
+
     createSegmentedSheet(frontPage, backPage, width, height) {
         const segmentCount = 16;
         const segmentWidth = width / segmentCount;
@@ -481,6 +498,16 @@ export class ScrapbookEngine {
 
         back.append(backPage);
 
+        this.attachDecorativeFold(
+            frontPage,
+            forward ? 'next' : 'previous'
+        );
+
+        this.attachDecorativeFold(
+            backPage,
+            forward ? 'previous' : 'next'
+        );
+
         const segments = this.createSegmentedSheet(
             frontPage,
             backPage,
@@ -496,6 +523,17 @@ export class ScrapbookEngine {
             target[sourcePosition],
             sourcePosition
         );
+
+        const revealedHasNavigation = forward
+            ? targetIndex < this.desktopSpreads.length - 1
+            : targetIndex > 0;
+
+        if (revealedHasNavigation) {
+            this.attachDecorativeFold(
+                revealedPage,
+                forward ? 'next' : 'previous'
+            );
+        }
 
         // Decode upcoming artwork before starting the animation.
         const images = [
@@ -733,13 +771,39 @@ export class ScrapbookEngine {
         next.disabled = currentIndex >= maximum;
         next.addEventListener('click', () => this.next());
 
-        // Anchor navigation folds directly to the parchment pages.
+        // Separate decorative folds from interactive navigation.
+        const attachNavigation = (page, button, direction) => {
+            if (!button.disabled) {
+                const fold = document.createElement('span');
+
+                fold.className =
+                    `scrapbook__fold scrapbook__fold--${direction}`;
+
+                fold.setAttribute('aria-hidden', 'true');
+
+                page.append(fold);
+            }
+
+            page.append(button);
+        };
+
         if (this.mode === 'desktop') {
-            spread.querySelector('.scrapbook__page--left').append(previous);
-            spread.querySelector('.scrapbook__page--right').append(next);
+            attachNavigation(
+                spread.querySelector('.scrapbook__page--left'),
+                previous,
+                'previous'
+            );
+
+            attachNavigation(
+                spread.querySelector('.scrapbook__page--right'),
+                next,
+                'next'
+            );
         } else {
             const page = spread.querySelector('.scrapbook__page--page');
-            page.append(previous, next);
+
+            attachNavigation(page, previous, 'previous');
+            attachNavigation(page, next, 'next');
         }
 
         book.append(
