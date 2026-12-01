@@ -319,6 +319,7 @@ export class ScrapbookEngine {
     let pageNumber = null;
 
     if (surface.type === 'inside-cover' || surface.type === 'inside-back-cover') {
+      page.classList.add('scrapbook__page--cover');
       src = this.config.presentation.insideCover;
       alt = 'Inside cover of Vespor’s scrapbook';
     } else if (surface.type === 'title-page') {
