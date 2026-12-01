@@ -689,7 +689,7 @@
 .scrapbook__turn-layer {
     position: absolute;
     inset: 0;
-    z-index: 6;
+    z-index: 9;
 
     perspective: 2200px;
     perspective-origin: center center;
@@ -753,24 +753,20 @@
     inset: 0;
     z-index: 5;
 
-    background: linear-gradient(
-        90deg,
-        rgb(45 25 12 / 35%) 0%,
-        rgb(65 40 20 / 15%) 45%,
-        transparent 100%
-    );
+    background: linear-gradient(90deg,
+            rgb(45 25 12 / 35%) 0%,
+            rgb(65 40 20 / 15%) 45%,
+            transparent 100%);
 
     opacity: 0;
     pointer-events: none;
 }
 
 .scrapbook__turn-face--back::after {
-    background: linear-gradient(
-        270deg,
-        rgb(45 25 12 / 35%) 0%,
-        rgb(65 40 20 / 15%) 45%,
-        transparent 100%
-    );
+    background: linear-gradient(270deg,
+            rgb(45 25 12 / 35%) 0%,
+            rgb(65 40 20 / 15%) 45%,
+            transparent 100%);
 }
 
 .scrapbook__turn-face::after {
@@ -827,4 +823,59 @@
     100% {
         box-shadow: 0 0 0 transparent;
     }
+}
+
+/* =========================================
+   Segmented physical paper surface
+   ========================================= */
+
+.scrapbook__turn-segments {
+    position: absolute;
+    inset: 0;
+
+    transform-style: preserve-3d;
+
+    pointer-events: none;
+}
+
+.scrapbook__turn-segment {
+    position: absolute;
+    top: 0;
+
+    transform-style: preserve-3d;
+    transform-origin: left center;
+
+    pointer-events: none;
+}
+
+.scrapbook__segment-face {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.scrapbook__segment-face--front {
+    transform: rotateY(0deg);
+}
+
+.scrapbook__segment-face--back {
+    transform: rotateY(180deg);
+}
+
+.scrapbook__segment-face .scrapbook__page {
+    position: absolute;
+
+    top: 0;
+    max-height: none;
+
+    margin: 0;
+    box-shadow: none;
+}
+
+.scrapbook__segment-face .scrapbook__paper {
+    mask-image: none;
 }

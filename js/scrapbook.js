@@ -255,6 +255,60 @@ export class ScrapbookEngine {
         }
     }
 
+    createSegmentedSheet(frontPage, backPage, width, height) {
+        const segmentCount = 16;
+        const segmentWidth = width / segmentCount;
+
+        const segments = document.createElement('div');
+        segments.className = 'scrapbook__turn-segments';
+
+        for (let index = 0; index < segmentCount; index++) {
+            const segment = document.createElement('div');
+            segment.className = 'scrapbook__turn-segment';
+
+            segment.style.width = `${segmentWidth}px`;
+            segment.style.height = `${height}px`;
+            segment.style.left = `${index * segmentWidth}px`;
+
+            segment.dataset.segment = String(index);
+
+            // Front-facing artwork.
+            const front = document.createElement('div');
+
+            front.className =
+                'scrapbook__segment-face scrapbook__segment-face--front';
+
+            const frontArtwork = frontPage.cloneNode(true);
+
+            frontArtwork.style.width = `${width}px`;
+            frontArtwork.style.height = `${height}px`;
+            frontArtwork.style.left = `${-index * segmentWidth}px`;
+
+            front.append(frontArtwork);
+
+            // Reverse-facing artwork.
+            const back = document.createElement('div');
+
+            back.className =
+                'scrapbook__segment-face scrapbook__segment-face--back';
+
+            const backArtwork = backPage.cloneNode(true);
+
+            const reverseIndex = segmentCount - 1 - index;
+
+            backArtwork.style.width = `${width}px`;
+            backArtwork.style.height = `${height}px`;
+            backArtwork.style.left = `${-reverseIndex * segmentWidth}px`;
+
+            back.append(backArtwork);
+
+            segment.append(front, back);
+            segments.append(segment);
+        }
+
+        return segments;
+    }
+
     async animateDesktopTurn(direction, targetIndex) {
         const forward = direction === 'next';
 
