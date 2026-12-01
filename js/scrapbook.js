@@ -289,9 +289,17 @@ export class ScrapbookEngine {
     rings.className = 'scrapbook__rings';
     rings.setAttribute('aria-hidden', 'true');
     for (let index = 0; index < 5; index += 1) {
-      const ring = document.createElement('span');
-      ring.className = 'scrapbook__ring';
-      rings.append(ring);
+        const ring = document.createElement('span');
+        ring.className = 'scrapbook__ring';
+
+        const leftHole = document.createElement('span');
+        leftHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--left';
+
+        const rightHole = document.createElement('span');
+        rightHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--right';
+
+        ring.append(leftHole, rightHole);
+        rings.append(ring);
     }
 
     const previous = document.createElement('button');
