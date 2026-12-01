@@ -217,6 +217,22 @@ export class ScrapbookEngine {
     const book = document.createElement('div');
     book.className = 'scrapbook__book';
 
+    // Three-layer SVG leather stitching.
+    const stitching = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        'svg'
+    );
+
+    stitching.setAttribute('class', 'scrapbook__stitching');
+    stitching.setAttribute('aria-hidden', 'true');
+    stitching.setAttribute('focusable', 'false');
+
+    stitching.innerHTML = `
+        <rect class="scrapbook__stitching-shadow" />
+        <rect class="scrapbook__stitching-thread" />
+        <rect class="scrapbook__stitching-highlight" />
+    `;
+
     const lining = document.createElement('div');
     lining.className = 'scrapbook__lining';
     const liningImage = document.createElement('img');
@@ -294,7 +310,16 @@ export class ScrapbookEngine {
     next.disabled = currentIndex >= maximum;
     next.addEventListener('click', () => this.next());
 
-    book.append(lining, pageStack, spine, rings, previous, next, status);
+    book.append(
+        lining,
+        pageStack,
+        stitching,
+        spine,
+        rings,
+        previous,
+        next,
+        status
+    );
     root.append(book);
     this.container.append(root);
 
@@ -430,3 +455,4 @@ export class ScrapbookEngine {
     if (previousFocus instanceof HTMLElement) previousFocus.focus();
   }
 }
+
