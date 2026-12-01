@@ -642,13 +642,13 @@
     right: -0.35rem;
 }
 
-/* Hide binding holes where no parchment exists. */
-.scrapbook__book:has(.scrapbook__page--left.scrapbook__page--cover) .scrapbook__ring-hole--left {
-    display: none;
+/* Hide binding holes where no stationary parchment exists. */
+.scrapbook__book:has(.scrapbook__spread--desktop > .scrapbook__page--left.scrapbook__page--cover) .scrapbook__ring-hole--left {
+    opacity: 0;
 }
 
-.scrapbook__book:has(.scrapbook__page--right.scrapbook__page--cover) .scrapbook__ring-hole--right {
-    display: none;
+.scrapbook__book:has(.scrapbook__spread--desktop > .scrapbook__page--right.scrapbook__page--cover) .scrapbook__ring-hole--right {
+    opacity: 0;
 }
 
 /* Reveal the underlying parchment beneath lifted corners. */
@@ -844,6 +844,8 @@
 
     transform-style: preserve-3d;
     transform-origin: left center;
+
+    will-change: transform;
 
     pointer-events: none;
 }

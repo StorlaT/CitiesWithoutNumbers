@@ -266,9 +266,13 @@ export class ScrapbookEngine {
             const segment = document.createElement('div');
             segment.className = 'scrapbook__turn-segment';
 
-            segment.style.width = `${segmentWidth}px`;
+            const leftOverlap = index > 0 ? 1 : 0;
+            const rightOverlap = index < segmentCount - 1 ? 1 : 0;
+
+            segment.style.width = `${segmentWidth + leftOverlap + rightOverlap}px`;
             segment.style.height = `${height}px`;
-            segment.style.left = `${index * segmentWidth}px`;
+            segment.style.left = `${index * segmentWidth - leftOverlap}px`;
+            segment.style.transformOrigin = `${leftOverlap}px center`;
 
             segment.dataset.segment = String(index);
 
@@ -282,7 +286,7 @@ export class ScrapbookEngine {
 
             frontArtwork.style.width = `${width}px`;
             frontArtwork.style.height = `${height}px`;
-            frontArtwork.style.left = `${-index * segmentWidth}px`;
+            frontArtwork.style.left = `${-index * segmentWidth + leftOverlap}px`;
 
             front.append(frontArtwork);
 
@@ -298,7 +302,7 @@ export class ScrapbookEngine {
 
             backArtwork.style.width = `${width}px`;
             backArtwork.style.height = `${height}px`;
-            backArtwork.style.left = `${-reverseIndex * segmentWidth}px`;
+            backArtwork.style.left = `${-reverseIndex * segmentWidth + rightOverlap}px`;
 
             back.append(backArtwork);
 
@@ -307,6 +311,92 @@ export class ScrapbookEngine {
         }
 
         return segments;
+    }
+
+    updateBindingHoles(book, current, target, progress) {
+        const appearStart = 0.85;
+        const appearEnd = 0.98;
+
+        const disappearStart = 0.02;
+        const disappearEnd = 0.15;
+
+        const isParchment = surface =>
+            surface.type !== 'inside-cover' &&
+            surface.type !== 'inside-back-cover';
+
+        for (const side of ['left', 'right']) {
+            const currentVisible = isParchment(current[side]);
+            const targetVisible = isParchment(target[side]);
+
+            let opacity;
+
+            if (currentVisible === targetVisible) {
+                opacity = currentVisible ? 1 : 0;
+            } else if (targetVisible) {
+                opacity = Math.max(0, Math.min(1,
+                    (progress - appearStart) /
+                    (appearEnd - appearStart)
+                ));
+            } else {
+                opacity = 1 - Math.max(0, Math.min(1,
+                    (progress - disappearStart) /
+                    (disappearEnd - disappearStart)
+                ));
+            }
+
+            book.querySelectorAll(
+                `.scrapbook__ring-hole--${side}`
+            ).forEach(hole => {
+                hole.style.opacity = String(opacity);
+            });
+        }
+    }
+
+    applyPaperCurvature(segments, sheetWidth, progress, forward) {
+        const strips = segments.children;
+        const segmentCount = strips.length;
+        const segmentWidth = sheetWidth / segmentCount;
+
+        const maximumCurvature = 35;
+        const curvature = Math.sin(progress * Math.PI)
+            * maximumCurvature;
+
+        const positions = [];
+
+        let x = 0;
+        let z = 0;
+
+        for (let index = 0; index < segmentCount; index++) {
+            const distance = forward
+                ? index / (segmentCount - 1)
+                : (segmentCount - 1 - index) / (segmentCount - 1);
+
+            const angle = (forward ? -1 : 1)
+                * curvature * distance;
+
+            const radians = angle * Math.PI / 180;
+
+            positions.push({ x, z, angle });
+
+            x += segmentWidth * Math.cos(radians);
+            z -= segmentWidth * Math.sin(radians);
+        }
+
+        const offsetX = forward ? 0 : sheetWidth - x;
+        const offsetZ = forward ? 0 : -z;
+
+        for (let index = 0; index < segmentCount; index++) {
+            const position = positions[index];
+
+            strips[index].style.transform = `
+            translate3d(
+                ${position.x + offsetX - index * segmentWidth}px,
+                0,
+                ${position.z + offsetZ}px
+            )
+            rotateY(${position.angle}deg)
+        `;
+        }
     }
 
     async animateDesktopTurn(direction, targetIndex) {
@@ -391,7 +481,14 @@ export class ScrapbookEngine {
 
         back.append(backPage);
 
-        sheet.append(front, back);
+        const segments = this.createSegmentedSheet(
+            frontPage,
+            backPage,
+            sheetWidth,
+            sourceRect.height
+        );
+
+        sheet.append(segments);
         layer.append(sheet);
 
         // Prepare the next page beneath the turning sheet.
@@ -414,6 +511,8 @@ export class ScrapbookEngine {
 
         if (turnId !== this.turnId) return;
 
+        this.updateBindingHoles(book, current, target, 0);
+
         sourcePage.replaceWith(revealedPage);
 
         book.classList.add('scrapbook__book--turning');
@@ -433,7 +532,43 @@ export class ScrapbookEngine {
             }
         );
 
-        await this.turnAnimation.finished;
+        const animation = this.turnAnimation;
+
+        const updateCurvature = () => {
+            if (this.turnAnimation !== animation) return;
+
+            if (animation.playState !== 'running') return;
+
+            const timing = animation.effect.getComputedTiming();
+            const progress = timing.progress ?? 0;
+
+            this.updateBindingHoles(
+                book,
+                current,
+                target,
+                progress
+            );
+
+            this.applyPaperCurvature(
+                segments,
+                sheetWidth,
+                progress,
+                forward
+            );
+
+            requestAnimationFrame(updateCurvature);
+        };
+
+        requestAnimationFrame(updateCurvature);
+
+        await animation.finished;
+
+        this.applyPaperCurvature(
+            segments,
+            sheetWidth,
+            1,
+            forward
+        );
     }
 
     navigatePrevious() {
