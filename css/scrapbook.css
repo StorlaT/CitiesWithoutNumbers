@@ -213,17 +213,72 @@
 .scrapbook__book .scrapbook__spread { height: 100%; }
 .scrapbook__book .scrapbook__page { max-height: 100%; }
 
+/* Back layer — central leather binding. */
 .scrapbook__spine {
   position: absolute;
   z-index: 10;
   left: 50%;
   top: 1.1rem;
   bottom: 1.1rem;
+
   width: clamp(0.65rem, 1.2vw, 1.15rem);
+
   transform: translateX(-50%);
   border-radius: 0.5rem;
-  background: linear-gradient(90deg, #260711, #641638 45%, #260711);
-  box-shadow: 0 0 0.45rem rgb(0 0 0 / 55%), inset 0.15rem 0 rgb(255 220 160 / 12%);
+
+  background: #280712;
+
+  box-shadow:
+    -3px 0 5px rgb(0 0 0 / 45%),
+    3px 0 5px rgb(0 0 0 / 45%),
+    0 2px 3px rgb(0 0 0 / 60%);
+}
+
+/* Middle layer — rounded leather body. */
+.scrapbook__spine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(74 16 40 / 65%) 15%,
+    rgb(130 40 70 / 85%) 35%,
+    rgb(100 22 56 / 95%) 50%,
+    rgb(74 16 40 / 65%) 75%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Foreground layer — soft leather reflections. */
+.scrapbook__spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(210 120 150 / 15%) 15%,
+      rgb(210 120 150 / 40%) 28%,
+      rgb(190 100 130 / 20%) 42%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(210 120 150 / 25%) 0%,
+      transparent 3%,
+      transparent 97%,
+      rgb(20 3 10 / 65%) 100%
+    );
+
+  pointer-events: none;
 }
 
 .scrapbook__rings {
@@ -376,13 +431,60 @@
   visibility: hidden;
 }
 
-/* Physical page thickness applies only to parchment pages. */
+/* Dynamic physical stack of individual parchment sheets. */
 .scrapbook__page:not(.scrapbook__page--cover) {
+  --stack-direction: 0;
+  --stack-thickness: 1;
+
   box-shadow:
-    inset 0 0 0.5rem rgb(104 70 42 / 15%),
-    0 0.35rem 0.2rem rgb(104 70 42 / 48%),
-    0 0.7rem 0.25rem rgb(70 45 28 / 38%),
-    0 1rem 1.4rem rgb(0 0 0 / 32%);
+    /* First sheet */
+    calc(var(--stack-direction) * var(--stack-thickness) * 0.5px)
+    calc(var(--stack-thickness) * 1px) 0 #a77c47,
+
+    calc(var(--stack-direction) * var(--stack-thickness) * 1px)
+    calc(var(--stack-thickness) * 2px) 0 #e4bd85,
+
+    /* Second sheet */
+    calc(var(--stack-direction) * var(--stack-thickness) * 1.5px)
+    calc(var(--stack-thickness) * 3px) 0 #b38a54,
+
+    calc(var(--stack-direction) * var(--stack-thickness) * 2px)
+    calc(var(--stack-thickness) * 4px) 0 #dfb77e,
+
+    /* Third sheet */
+    calc(var(--stack-direction) * var(--stack-thickness) * 2.5px)
+    calc(var(--stack-thickness) * 5px) 0 #a77c47,
+
+    calc(var(--stack-direction) * var(--stack-thickness) * 3px)
+    calc(var(--stack-thickness) * 6px) 0 #d8ae74,
+
+    /* Fourth sheet */
+    calc(var(--stack-direction) * var(--stack-thickness) * 3.5px)
+    calc(var(--stack-thickness) * 7px) 0 #98703f,
+
+    calc(var(--stack-direction) * var(--stack-thickness) * 4px)
+    calc(var(--stack-thickness) * 8px) 0 #cfa36a,
+
+    /* Contact shadow */
+    calc(var(--stack-direction) * var(--stack-thickness) * 4px)
+    calc(2px + var(--stack-thickness) * 8px)
+    4px rgb(70 45 28 / 45%),
+
+    /* Ambient shadow */
+    0 calc(4px + var(--stack-thickness) * 10px)
+    12px rgb(0 0 0 / 30%);
+}
+
+/* Left parchment stack extends outward. */
+.scrapbook__page--left:not(.scrapbook__page--cover) {
+  --stack-direction: -1;
+  --stack-thickness: var(--stack-left, 1);
+}
+
+/* Right parchment stack extends outward. */
+.scrapbook__page--right:not(.scrapbook__page--cover) {
+  --stack-direction: 1;
+  --stack-thickness: var(--stack-right, 1);
 }
 
 /* Foreground leather layer with feathered inner edges. */

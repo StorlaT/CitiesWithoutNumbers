@@ -217,6 +217,15 @@ export class ScrapbookEngine {
     const book = document.createElement('div');
     book.className = 'scrapbook__book';
 
+    // Calculate physical paper distribution.
+    if (this.mode === 'desktop') {
+        const maximum = Math.max(1, this.desktopSpreads.length - 1);
+        const progress = this.desktopIndex / maximum;
+
+        book.style.setProperty('--stack-left', progress);
+        book.style.setProperty('--stack-right', 1 - progress);
+    }
+
     // Three-layer SVG leather stitching.
     const stitching = document.createElementNS(
         'http://www.w3.org/2000/svg',
