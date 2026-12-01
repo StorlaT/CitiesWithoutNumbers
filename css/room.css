@@ -374,10 +374,17 @@ body:has(.viewer[open]) {
 
 /* Scrapbook uses the physical book as the complete popup. */
 .viewer.viewer--scrapbook {
-  width: min(95vw, calc(90svh * 2.05));
-  height: 90svh;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(94vw, calc(86svh * 2.05));
+  height: auto;
+  max-width: none;
   max-height: 90svh;
+
   overflow: visible;
+  padding: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -420,10 +427,14 @@ body:has(.viewer[open]) {
 }
 
 .viewer.viewer--scrapbook .viewer__content {
+  display: grid;
+  place-items: center;
+
   width: 100%;
-  height: 100%;
+  height: auto;
   max-height: none;
-  overflow: hidden;
+
+  overflow: visible;
   padding: 0;
 }
 
