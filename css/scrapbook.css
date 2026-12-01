@@ -742,3 +742,89 @@
 .scrapbook__book--turning .scrapbook__corner {
     visibility: hidden;
 }
+
+/* =========================================
+   Dynamic page-turn lighting
+   ========================================= */
+
+.scrapbook__turn-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    background: linear-gradient(
+        90deg,
+        rgb(45 25 12 / 35%) 0%,
+        rgb(65 40 20 / 15%) 45%,
+        transparent 100%
+    );
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scrapbook__turn-face--back::after {
+    background: linear-gradient(
+        270deg,
+        rgb(45 25 12 / 35%) 0%,
+        rgb(65 40 20 / 15%) 45%,
+        transparent 100%
+    );
+}
+
+.scrapbook__turn-face::after {
+    animation: scrapbook-page-lighting 800ms ease-in-out both;
+}
+
+@keyframes scrapbook-page-lighting {
+    0% {
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+
+    75% {
+        opacity: 0.45;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   Dynamic page-turn shadows
+   ========================================= */
+
+.scrapbook__turn-face {
+    animation: scrapbook-page-shadow 800ms ease-in-out both;
+}
+
+@keyframes scrapbook-page-shadow {
+    0% {
+        box-shadow: 0 0 0 transparent;
+    }
+
+    25% {
+        box-shadow: 0 6px 14px rgb(25 12 5 / 25%);
+    }
+
+    50% {
+        box-shadow: 0 12px 28px rgb(25 12 5 / 45%);
+    }
+
+    75% {
+        box-shadow: 0 6px 14px rgb(25 12 5 / 25%);
+    }
+
+    100% {
+        box-shadow: 0 0 0 transparent;
+    }
+}
