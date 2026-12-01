@@ -342,10 +342,10 @@
   .scrapbook__control { min-width: 4.75rem; }
   .scrapbook__book {
   width: 100%;
-  aspect-ratio: 1 / 1.08;
+  aspect-ratio: 1 / 1;
 }
   .scrapbook__lining { inset: 0; }
-  .scrapbook__page-stack { inset: 1.45rem 1.35rem; }
+  .scrapbook__page-stack { inset: 0.4rem; }
   .scrapbook__spine, .scrapbook__rings { display: none; }
 }
 
