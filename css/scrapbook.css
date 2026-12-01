@@ -2,660 +2,707 @@
 
 /* Phase 4.1 core scrapbook presentation. */
 .scrapbook {
-  display: grid;
-  place-items: center;
+    display: grid;
+    place-items: center;
 
-  width: 100%;
-  min-height: 0;
+    width: 100%;
+    min-height: 0;
 }
-.scrapbook__spread { display: grid; align-items: center; justify-content: center; width: 100%; min-height: 0; }
-.scrapbook__spread--desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; max-height: calc(100svh - 14rem); }
-.scrapbook__spread--mobile { grid-template-columns: minmax(0, 1fr); }
+
+.scrapbook__spread {
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+}
+
+.scrapbook__spread--desktop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-height: calc(100svh - 14rem);
+}
+
+.scrapbook__spread--mobile {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .scrapbook__page {
-  --scrapbook-curl-size: clamp(3.25rem, 8%, 4.5rem);
+    --scrapbook-curl-size: clamp(3.25rem, 8%, 4.5rem);
 
-  position: relative;
-  box-sizing: border-box;
-  aspect-ratio: 1;
-  width: 100%;
-  max-height: calc(100svh - 14rem);
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    width: 100%;
+    max-height: calc(100svh - 14rem);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
 
-  background-color: #d5af78;
-  background-image:
-    linear-gradient(rgb(104 70 42 / 28%), rgb(104 70 42 / 28%)),
-    url("../assets/scrapbook/scrapbook-blank-page.webp");
+    background-color: #d5af78;
+    background-image:
+        linear-gradient(rgb(104 70 42 / 28%), rgb(104 70 42 / 28%)),
+        url("../assets/scrapbook/scrapbook-blank-page.webp");
 
-  background-size: cover;
-  background-position: center;
+    background-size: cover;
+    background-position: center;
 }
 
 /* Current parchment sheet. */
 .scrapbook__paper {
-  position: absolute;
-  inset: 0;
-  box-sizing: border-box;
-  padding: 2.5%;
-  overflow: hidden;
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 2.5%;
+    overflow: hidden;
 
-  border: 1px solid #c49a63;
-  background-color: #e8c99b;
-  background-image: url("../assets/scrapbook/scrapbook-blank-page.webp");
-  background-size: cover;
-  background-position: center;
+    border: 1px solid #c49a63;
+    background-color: #e8c99b;
+    background-image: url("../assets/scrapbook/scrapbook-blank-page.webp");
+    background-size: cover;
+    background-position: center;
 
-  box-shadow:
-    inset 0 0 0.5rem rgb(104 70 42 / 15%);
+    box-shadow:
+        inset 0 0 0.5rem rgb(104 70 42 / 15%);
 }
 
-.scrapbook__spread--mobile .scrapbook__page { max-width: min(72svh, 100%); max-height: calc(100svh - 12rem); margin-inline: auto; }
+.scrapbook__spread--mobile .scrapbook__page {
+    max-width: min(72svh, 100%);
+    max-height: calc(100svh - 12rem);
+    margin-inline: auto;
+}
+
 .scrapbook__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
 }
 
 /* Feather scrapbook artwork into the underlying parchment. */
 .scrapbook__page:not(.scrapbook__page--cover) .scrapbook__image {
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent 0%,
-      black 4%,
-      black 96%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 4%,
-      black 96%,
-      transparent 100%
-    );
+    mask-image:
+        linear-gradient(to right,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%),
+        linear-gradient(to bottom,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%);
 
-  mask-composite: intersect;
+    mask-composite: intersect;
 }
 
-.scrapbook__page figcaption { display: none; }
+.scrapbook__page figcaption {
+    display: none;
+}
 
 .scrapbook__page-number {
-  position: absolute;
-  z-index: 4;
-  bottom: 0.45rem;
-  left: 0.55rem;
-  min-width: 1.8rem;
-  color: #68482b;
-  font-family: Georgia, serif;
-  font-size: clamp(0.65rem, 1vw, 0.85rem);
-  line-height: 1;
-  text-align: center;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 35%);
+    position: absolute;
+    z-index: 4;
+    bottom: 0.45rem;
+    left: 0.55rem;
+    min-width: 1.8rem;
+    color: #68482b;
+    font-family: Georgia, serif;
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
+    line-height: 1;
+    text-align: center;
+    text-shadow: 0 1px 0 rgb(255 255 255 / 35%);
 }
 
 .scrapbook__page--right .scrapbook__page-number,
 .scrapbook__spread--mobile .scrapbook__page-number {
-  left: auto;
-  right: 0.55rem;
+    left: auto;
+    right: 0.55rem;
 }
 
 .scrapbook__image--interactive {
-  cursor: zoom-in;
+    cursor: zoom-in;
 }
 
 .scrapbook-photo-viewer {
-  position: fixed;
-  z-index: 300;
-  inset: 0;
+    position: fixed;
+    z-index: 300;
+    inset: 0;
 
-  display: grid;
-  grid-template-columns: auto;
-  grid-template-rows: auto auto;
-  place-content: center;
-  justify-items: end;
-  gap: 0.25rem;
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+    place-content: center;
+    justify-items: end;
+    gap: 0.25rem;
 
-  background: rgb(3 5 8 / 92%);
+    background: rgb(3 5 8 / 92%);
 }
 
 .scrapbook-photo-viewer__image {
-  max-width: 95vw;
-  max-height: calc(95svh - 3rem);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  cursor: zoom-out;
-  grid-row: 2;
-  grid-column: 1;
+    max-width: 95vw;
+    max-height: calc(95svh - 3rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
+    grid-row: 2;
+    grid-column: 1;
 }
 
 .scrapbook-photo-viewer__close {
-  position: relative;
-  z-index: 301;
-  grid-row: 1;
-  grid-column: 1;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgb(200 155 85 / 70%);
-  border-radius: 50%;
-  background: rgb(9 13 20 / 92%);
-  color: var(--color-text);
-  font-size: 1.35rem;
-  cursor: pointer;
+    position: relative;
+    z-index: 301;
+    grid-row: 1;
+    grid-column: 1;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(200 155 85 / 70%);
+    border-radius: 50%;
+    background: rgb(9 13 20 / 92%);
+    color: var(--color-text);
+    font-size: 1.35rem;
+    cursor: pointer;
 }
 
 /* Phase 4.2 physical presentation */
 .scrapbook__book {
-  --scrapbook-burgundy: #4a1028;
-  --scrapbook-burgundy-dark: #280712;
-  --scrapbook-gold: #c89b55;
-  --scrapbook-shadow: rgb(7 3 8 / 72%);
+    --scrapbook-burgundy: #4a1028;
+    --scrapbook-burgundy-dark: #280712;
+    --scrapbook-gold: #c89b55;
+    --scrapbook-shadow: rgb(7 3 8 / 72%);
 
-  position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 2.05 / 1;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 2.05 / 1;
 
-  border: clamp(0.7rem, 1.1vw, 1.15rem) solid var(--scrapbook-burgundy);
-  border-radius: clamp(1rem, 2vw, 1.8rem);
+    border: clamp(0.7rem, 1.1vw, 1.15rem) solid var(--scrapbook-burgundy);
+    border-radius: clamp(1rem, 2vw, 1.8rem);
 
-  background: var(--scrapbook-burgundy-dark);
+    background: var(--scrapbook-burgundy-dark);
 
-  box-shadow:
-    0 1.5rem 3.5rem var(--scrapbook-shadow),
-    0 3px 0 #280712,
-    0 5px 3px rgb(0 0 0 / 45%);
+    box-shadow:
+        0 1.5rem 3.5rem var(--scrapbook-shadow),
+        0 3px 0 #280712,
+        0 5px 3px rgb(0 0 0 / 45%);
 }
 
 .scrapbook__lining {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 0.65rem;
-  background: #2a0a18;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 0.65rem;
+    background: #2a0a18;
 }
 
 /* Middle leather layer with soft material transitions. */
 .scrapbook__lining::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
 
-  box-shadow:
-    inset 0 0 0.35rem rgb(74 16 40 / 95%),
-    inset 0 0 0.75rem rgb(74 16 40 / 70%),
-    inset 0 0 1.15rem rgb(74 16 40 / 35%),
-    inset 0 0 1.65rem rgb(74 16 40 / 12%);
+    box-shadow:
+        inset 0 0 0.35rem rgb(74 16 40 / 95%),
+        inset 0 0 0.75rem rgb(74 16 40 / 70%),
+        inset 0 0 1.15rem rgb(74 16 40 / 35%),
+        inset 0 0 1.65rem rgb(74 16 40 / 12%);
 }
 
 .scrapbook__lining-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .scrapbook__page-stack {
-  position: absolute;
-  z-index: 4;
-  inset: 1.85rem 2.3rem;
-  display: grid;
-  align-items: center;
-  border-radius: 0.5rem;
+    position: absolute;
+    z-index: 4;
+    inset: 1.85rem 2.3rem;
+    display: grid;
+    align-items: center;
+    border-radius: 0.5rem;
 }
 
-.scrapbook__book .scrapbook__spread { height: 100%; }
-.scrapbook__book .scrapbook__page { max-height: 100%; }
+.scrapbook__book .scrapbook__spread {
+    height: 100%;
+}
+
+.scrapbook__book .scrapbook__page {
+    max-height: 100%;
+}
 
 /* Back layer — central leather binding. */
 .scrapbook__spine {
-  position: absolute;
-  z-index: 10;
-  left: 50%;
-  top: 1.1rem;
-  bottom: 1.1rem;
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    top: 1.1rem;
+    bottom: 1.1rem;
 
-  width: clamp(0.65rem, 1.2vw, 1.15rem);
+    width: clamp(0.65rem, 1.2vw, 1.15rem);
 
-  transform: translateX(-50%);
-  border-radius: 0.5rem;
+    transform: translateX(-50%);
+    border-radius: 0.5rem;
 
-  background: #280712;
+    background: #280712;
 
-  box-shadow:
-    -3px 0 5px rgb(0 0 0 / 45%),
-    3px 0 5px rgb(0 0 0 / 45%),
-    0 2px 3px rgb(0 0 0 / 60%);
+    box-shadow:
+        -3px 0 5px rgb(0 0 0 / 45%),
+        3px 0 5px rgb(0 0 0 / 45%),
+        0 2px 3px rgb(0 0 0 / 60%);
 }
 
 /* Middle layer — rounded leather body. */
 .scrapbook__spine::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
 
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgb(74 16 40 / 65%) 15%,
-    rgb(130 40 70 / 85%) 35%,
-    rgb(100 22 56 / 95%) 50%,
-    rgb(74 16 40 / 65%) 75%,
-    transparent 100%
-  );
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgb(74 16 40 / 65%) 15%,
+            rgb(130 40 70 / 85%) 35%,
+            rgb(100 22 56 / 95%) 50%,
+            rgb(74 16 40 / 65%) 75%,
+            transparent 100%);
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 /* Foreground layer — soft leather reflections. */
 .scrapbook__spine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
 
-  background:
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      rgb(210 120 150 / 15%) 15%,
-      rgb(210 120 150 / 40%) 28%,
-      rgb(190 100 130 / 20%) 42%,
-      transparent 65%
-    ),
-    linear-gradient(
-      180deg,
-      rgb(210 120 150 / 25%) 0%,
-      transparent 3%,
-      transparent 97%,
-      rgb(20 3 10 / 65%) 100%
-    );
+    background:
+        linear-gradient(90deg,
+            transparent 0%,
+            rgb(210 120 150 / 15%) 15%,
+            rgb(210 120 150 / 40%) 28%,
+            rgb(190 100 130 / 20%) 42%,
+            transparent 65%),
+        linear-gradient(180deg,
+            rgb(210 120 150 / 25%) 0%,
+            transparent 3%,
+            transparent 97%,
+            rgb(20 3 10 / 65%) 100%);
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .scrapbook__rings {
-  position: absolute;
-  z-index: 12;
-  left: 50%;
-  inset-block: 2.1rem;
-  width: 4.5rem;
-  transform: translateX(-50%);
-  pointer-events: none;
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    inset-block: 2.1rem;
+    width: 4.5rem;
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 /* Back layer — curved bronze binding bar. */
 .scrapbook__ring {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  box-sizing: border-box;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: border-box;
 
-  width: clamp(2.5rem, 4vw, 4.5rem);
-  height: 0.45rem;
+    width: clamp(2.5rem, 4vw, 4.5rem);
+    height: 0.45rem;
 
-  border: 0;
-  border-radius: 50% 50% 0 0;
+    border: 0;
+    border-radius: 50% 50% 0 0;
 
-  background: #765020;
+    background: #765020;
 
-  box-shadow:
-    0 2px 3px rgb(0 0 0 / 65%);
+    box-shadow:
+        0 2px 3px rgb(0 0 0 / 65%);
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 /* Middle layer — rounded metallic surface. */
 .scrapbook__ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50% 50% 0 0;
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 0 0;
 
-  background: linear-gradient(
-    to bottom,
-    rgb(255 225 170 / 80%) 0%,
-    rgb(216 189 120 / 95%) 25%,
-    rgb(200 155 85 / 95%) 45%,
-    rgb(130 85 35 / 80%) 75%,
-    rgb(65 35 10 / 90%) 100%
-  );
+    background: linear-gradient(to bottom,
+            rgb(255 225 170 / 80%) 0%,
+            rgb(216 189 120 / 95%) 25%,
+            rgb(200 155 85 / 95%) 45%,
+            rgb(130 85 35 / 80%) 75%,
+            rgb(65 35 10 / 90%) 100%);
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 /* Foreground layer — soft metallic reflection. */
 .scrapbook__ring::after {
-  content: "";
-  position: absolute;
-  inset: 1px 3px auto;
-  height: 1.5px;
-  border-radius: 50% 50% 0 0;
+    content: "";
+    position: absolute;
+    inset: 1px 3px auto;
+    height: 1.5px;
+    border-radius: 50% 50% 0 0;
 
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgb(255 240 195 / 85%) 25%,
-    rgb(255 245 210 / 95%) 50%,
-    rgb(255 240 195 / 65%) 75%,
-    transparent
-  );
+    background: linear-gradient(to right,
+            transparent,
+            rgb(255 240 195 / 85%) 25%,
+            rgb(255 245 210 / 95%) 50%,
+            rgb(255 240 195 / 65%) 75%,
+            transparent);
 
-  filter: blur(0.3px);
-  pointer-events: none;
+    filter: blur(0.3px);
+    pointer-events: none;
 }
-.scrapbook__ring:nth-child(1) { top: 7%; }
-.scrapbook__ring:nth-child(2) { top: 25%; }
-.scrapbook__ring:nth-child(3) { top: 43%; }
-.scrapbook__ring:nth-child(4) { top: 61%; }
-.scrapbook__ring:nth-child(5) { top: 79%; }
+
+.scrapbook__ring:nth-child(1) {
+    top: 7%;
+}
+
+.scrapbook__ring:nth-child(2) {
+    top: 25%;
+}
+
+.scrapbook__ring:nth-child(3) {
+    top: 43%;
+}
+
+.scrapbook__ring:nth-child(4) {
+    top: 61%;
+}
+
+.scrapbook__ring:nth-child(5) {
+    top: 79%;
+}
 
 /* Realistic parchment page curl navigation. */
 .scrapbook__corner {
-  position: absolute;
-  z-index: 20;
-  top: 0;
+    position: absolute;
+    z-index: 20;
+    top: 0;
 
-  width: var(--scrapbook-curl-size);
-  aspect-ratio: 1;
+    width: var(--scrapbook-curl-size);
+    aspect-ratio: 1;
 
-  padding: 0;
-  border: 0;
+    padding: 0;
+    border: 0;
 
-  appearance: none;
-  background-color: transparent;
-  background-image: url("../assets/scrapbook/scrapbook-page-curl.webp");
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+    appearance: none;
+    background-color: transparent;
+    background-image: url("../assets/scrapbook/scrapbook-page-curl.webp");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
 
-  cursor: pointer;
-  filter:
-  drop-shadow(0 1px 1px rgb(74 45 20 / 35%))
-  drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
+    cursor: pointer;
+    filter:
+        drop-shadow(0 1px 1px rgb(74 45 20 / 35%)) drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
 }
 
 .scrapbook__corner--previous {
-  left: 0;
-  transform: scaleX(-1);
+    left: 0;
+    transform: scaleX(-1);
 }
 
 .scrapbook__corner--next {
-  right: 0;
-  transform: none;
+    right: 0;
+    transform: none;
 }
+
 .scrapbook__corner:hover,
 .scrapbook__corner:focus-visible {
-  filter:
-    brightness(1.12)
-    drop-shadow(0 1px 1px rgb(74 45 20 / 35%))
-    drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
+    filter:
+        brightness(1.12) drop-shadow(0 1px 1px rgb(74 45 20 / 35%)) drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
 }
-.scrapbook__corner:disabled { visibility: hidden; }
 
-@media (max-width: 1023px), (max-height: 599px) {
-  .scrapbook__controls { gap: 0.35rem; }
-  .scrapbook__control { min-width: 4.75rem; }
-  .scrapbook__book {
-  width: 100%;
-  aspect-ratio: 1 / 1;
+.scrapbook__corner:disabled {
+    visibility: hidden;
 }
-  .scrapbook__lining { inset: 0; }
-  .scrapbook__page-stack { inset: 0.4rem; }
-  .scrapbook__spine, .scrapbook__rings { display: none; }
+
+@media (max-width: 1023px),
+(max-height: 599px) {
+    .scrapbook__controls {
+        gap: 0.35rem;
+    }
+
+    .scrapbook__control {
+        min-width: 4.75rem;
+    }
+
+    .scrapbook__book {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+    }
+
+    .scrapbook__lining {
+        inset: 0;
+    }
+
+    .scrapbook__page-stack {
+        inset: 0.4rem;
+    }
+
+    .scrapbook__spine,
+    .scrapbook__rings {
+        display: none;
+    }
 }
 
 /* Phase 4.2.1 outer-edge and photograph presentation */
-.scrapbook__controls, .scrapbook__control { display: none; }
+.scrapbook__controls,
+.scrapbook__control {
+    display: none;
+}
 
 /* Inside covers are fabric-lined, not parchment pages. */
 .scrapbook__page--cover {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .scrapbook__page--cover .scrapbook__paper {
-  visibility: hidden;
+    visibility: hidden;
 }
 
 .scrapbook__page--cover .scrapbook__image {
-  visibility: hidden;
+    visibility: hidden;
 }
 
 /* Dynamic physical stack of individual parchment sheets. */
 .scrapbook__page:not(.scrapbook__page--cover) {
-  --stack-direction: 0;
-  --stack-thickness: 1;
+    --stack-direction: 0;
+    --stack-thickness: 1;
 
-  box-shadow:
-    /* First sheet */
-    calc(var(--stack-direction) * var(--stack-thickness) * 0.5px)
-    calc(var(--stack-thickness) * 1px) 0 #a77c47,
+    box-shadow:
+        /* First sheet */
+        calc(var(--stack-direction) * var(--stack-thickness) * 0.5px) calc(var(--stack-thickness) * 1px) 0 #a77c47,
 
-    calc(var(--stack-direction) * var(--stack-thickness) * 1px)
-    calc(var(--stack-thickness) * 2px) 0 #e4bd85,
+        calc(var(--stack-direction) * var(--stack-thickness) * 1px) calc(var(--stack-thickness) * 2px) 0 #e4bd85,
 
-    /* Second sheet */
-    calc(var(--stack-direction) * var(--stack-thickness) * 1.5px)
-    calc(var(--stack-thickness) * 3px) 0 #b38a54,
+        /* Second sheet */
+        calc(var(--stack-direction) * var(--stack-thickness) * 1.5px) calc(var(--stack-thickness) * 3px) 0 #b38a54,
 
-    calc(var(--stack-direction) * var(--stack-thickness) * 2px)
-    calc(var(--stack-thickness) * 4px) 0 #dfb77e,
+        calc(var(--stack-direction) * var(--stack-thickness) * 2px) calc(var(--stack-thickness) * 4px) 0 #dfb77e,
 
-    /* Third sheet */
-    calc(var(--stack-direction) * var(--stack-thickness) * 2.5px)
-    calc(var(--stack-thickness) * 5px) 0 #a77c47,
+        /* Third sheet */
+        calc(var(--stack-direction) * var(--stack-thickness) * 2.5px) calc(var(--stack-thickness) * 5px) 0 #a77c47,
 
-    calc(var(--stack-direction) * var(--stack-thickness) * 3px)
-    calc(var(--stack-thickness) * 6px) 0 #d8ae74,
+        calc(var(--stack-direction) * var(--stack-thickness) * 3px) calc(var(--stack-thickness) * 6px) 0 #d8ae74,
 
-    /* Fourth sheet */
-    calc(var(--stack-direction) * var(--stack-thickness) * 3.5px)
-    calc(var(--stack-thickness) * 7px) 0 #98703f,
+        /* Fourth sheet */
+        calc(var(--stack-direction) * var(--stack-thickness) * 3.5px) calc(var(--stack-thickness) * 7px) 0 #98703f,
 
-    calc(var(--stack-direction) * var(--stack-thickness) * 4px)
-    calc(var(--stack-thickness) * 8px) 0 #cfa36a,
+        calc(var(--stack-direction) * var(--stack-thickness) * 4px) calc(var(--stack-thickness) * 8px) 0 #cfa36a,
 
-    /* Contact shadow */
-    calc(var(--stack-direction) * var(--stack-thickness) * 4px)
-    calc(2px + var(--stack-thickness) * 8px)
-    4px rgb(70 45 28 / 45%),
+        /* Contact shadow */
+        calc(var(--stack-direction) * var(--stack-thickness) * 4px) calc(2px + var(--stack-thickness) * 8px) 4px rgb(70 45 28 / 45%),
 
-    /* Ambient shadow */
-    0 calc(4px + var(--stack-thickness) * 10px)
-    12px rgb(0 0 0 / 30%);
+        /* Ambient shadow */
+        0 calc(4px + var(--stack-thickness) * 10px) 12px rgb(0 0 0 / 30%);
 }
 
 /* Left parchment stack extends outward. */
 .scrapbook__page--left:not(.scrapbook__page--cover) {
-  --stack-direction: -1;
-  --stack-thickness: var(--stack-left, 1);
+    --stack-direction: -1;
+    --stack-thickness: var(--stack-left, 1);
 }
 
 /* Right parchment stack extends outward. */
 .scrapbook__page--right:not(.scrapbook__page--cover) {
-  --stack-direction: 1;
-  --stack-thickness: var(--stack-right, 1);
+    --stack-direction: 1;
+    --stack-thickness: var(--stack-right, 1);
 }
 
 /* Foreground leather layer with feathered inner edges. */
 .scrapbook__book::after {
-  content: "";
-  position: absolute;
-  z-index: 7;
-  inset: calc(-1 * clamp(0.7rem, 1.1vw, 1.15rem));
-  border-radius: inherit;
-  pointer-events: none;
+    content: "";
+    position: absolute;
+    z-index: 7;
+    inset: calc(-1 * clamp(0.7rem, 1.1vw, 1.15rem));
+    border-radius: inherit;
+    pointer-events: none;
 
-  box-shadow:
-  /* Dark rounded outer edge */
-  inset 0 0 0.15rem rgb(20 3 10 / 90%),
+    box-shadow:
+        /* Dark rounded outer edge */
+        inset 0 0 0.15rem rgb(20 3 10 / 90%),
 
-  /* Raised leather highlight */
-  inset 0 0 0.35rem rgb(190 100 130 / 65%),
+        /* Raised leather highlight */
+        inset 0 0 0.35rem rgb(190 100 130 / 65%),
 
-  /* Rounded middle leather body */
-  inset 0 0 0.65rem rgb(130 40 70 / 60%),
+        /* Rounded middle leather body */
+        inset 0 0 0.65rem rgb(130 40 70 / 60%),
 
-  /* Soft inner leather transition */
-  inset 0 0 1.2rem rgb(74 16 40 / 30%),
+        /* Soft inner leather transition */
+        inset 0 0 1.2rem rgb(74 16 40 / 30%),
 
-  /* Directional upper lighting */
-  inset 0 0.25rem 0.35rem rgb(210 120 150 / 45%),
+        /* Directional upper lighting */
+        inset 0 0.25rem 0.35rem rgb(210 120 150 / 45%),
 
-  /* Directional left lighting */
-  inset 0.2rem 0 0.3rem rgb(190 100 130 / 35%),
+        /* Directional left lighting */
+        inset 0.2rem 0 0.3rem rgb(190 100 130 / 35%),
 
-  /* Lower edge depth */
-  inset 0 -0.3rem 0.45rem rgb(20 3 10 / 75%),
+        /* Lower edge depth */
+        inset 0 -0.3rem 0.45rem rgb(20 3 10 / 75%),
 
-  /* Right edge depth */
-  inset -0.2rem 0 0.35rem rgb(20 3 10 / 50%);
+        /* Right edge depth */
+        inset -0.2rem 0 0.35rem rgb(20 3 10 / 50%);
 }
 
 /* Three-layer antique gold leather stitching. */
 
 .scrapbook__stitching {
-  position: absolute;
-  z-index: 8;
-  inset: -0.5rem;
+    position: absolute;
+    z-index: 8;
+    inset: -0.5rem;
 
-  width: calc(100% + 1rem);
-  height: calc(100% + 1rem);
+    width: calc(100% + 1rem);
+    height: calc(100% + 1rem);
 
-  overflow: visible;
-  pointer-events: none;
+    overflow: visible;
+    pointer-events: none;
 }
 
 .scrapbook__stitching rect {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
 
-  rx: calc(
-    clamp(1rem, 2vw, 1.8rem)
-    - clamp(0.7rem, 1.1vw, 1.15rem)
-    + 0.5rem
-    - 1px
-  );
+    rx: calc(clamp(1rem, 2vw, 1.8rem) - clamp(0.7rem, 1.1vw, 1.15rem) + 0.5rem - 1px);
 
-  fill: none;
-  stroke-dasharray: 6px 2px;
-  stroke-linecap: round;
+    fill: none;
+    stroke-dasharray: 6px 2px;
+    stroke-linecap: round;
 }
 
 /* Back layer — recessed thread shadow. */
 .scrapbook__stitching-shadow {
-  stroke: rgb(35 12 5 / 85%);
-  stroke-width: 2px;
-  transform: translateY(0.4px);
+    stroke: rgb(35 12 5 / 85%);
+    stroke-width: 2px;
+    transform: translateY(0.4px);
 }
 
 /* Middle layer — antique gold thread. */
 .scrapbook__stitching-thread {
-  stroke: #c89b55;
-  stroke-width: 1.25px;
+    stroke: #c89b55;
+    stroke-width: 1.25px;
 }
 
 /* Foreground layer — reflected light. */
 .scrapbook__stitching-highlight {
-  stroke: rgb(255 230 175 / 65%);
-  stroke-width: 0.5px;
-  transform: translateY(-0.25px);
+    stroke: rgb(255 230 175 / 65%);
+    stroke-width: 0.5px;
+    transform: translateY(-0.25px);
 }
 
 /* Recessed parchment binding holes. */
 .scrapbook__ring-hole {
-  position: absolute;
-  z-index: -1;
-  top: calc(50% + 1px);
+    position: absolute;
+    z-index: -1;
+    top: calc(50% + 1px);
 
-  width: 0.7rem;
-  height: 0.9rem;
+    width: 0.7rem;
+    height: 0.9rem;
 
-  border-radius: 50%;
-  transform: translateY(-50%);
+    border-radius: 50%;
+    transform: translateY(-50%);
 
-  background: radial-gradient(
-    ellipse at center,
-    #241509 0%,
-    #392311 40%,
-    #79502b 60%,
-    rgb(149 108 60 / 65%) 75%,
-    transparent 100%
-    );
+    background: radial-gradient(ellipse at center,
+            #241509 0%,
+            #392311 40%,
+            #79502b 60%,
+            rgb(149 108 60 / 65%) 75%,
+            transparent 100%);
 
-  box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 65%),
-    0 1px 1px rgb(255 230 180 / 45%);
+    box-shadow:
+        inset 0 1px 2px rgb(0 0 0 / 65%),
+        0 1px 1px rgb(255 230 180 / 45%);
 
-  pointer-events: none;
+    pointer-events: none;
 }
 
 .scrapbook__ring-hole--left {
-  left: -0.35rem;
+    left: -0.35rem;
 }
 
 .scrapbook__ring-hole--right {
-  right: -0.35rem;
+    right: -0.35rem;
 }
 
 /* Hide binding holes where no parchment exists. */
-.scrapbook__book:has(
-  .scrapbook__page--left.scrapbook__page--cover
-) .scrapbook__ring-hole--left {
-  display: none;
+.scrapbook__book:has(.scrapbook__page--left.scrapbook__page--cover) .scrapbook__ring-hole--left {
+    display: none;
 }
 
-.scrapbook__book:has(
-  .scrapbook__page--right.scrapbook__page--cover
-) .scrapbook__ring-hole--right {
-  display: none;
+.scrapbook__book:has(.scrapbook__page--right.scrapbook__page--cover) .scrapbook__ring-hole--right {
+    display: none;
 }
 
 /* Reveal the underlying parchment beneath lifted corners. */
 .scrapbook__paper {
-  --curl-cutout: clamp(3.25rem, 8%, 4.5rem);
-  --curl-left-mask: linear-gradient(#000, #000);
-  --curl-right-mask: linear-gradient(#000, #000);
+    --curl-cutout: clamp(3.25rem, 8%, 4.5rem);
+    --curl-left-mask: linear-gradient(#000, #000);
+    --curl-right-mask: linear-gradient(#000, #000);
 
-  mask-image:
-    var(--curl-left-mask),
-    var(--curl-right-mask);
+    mask-image:
+        var(--curl-left-mask),
+        var(--curl-right-mask);
 
-  mask-composite: intersect;
+    mask-composite: intersect;
 }
 
 /* Upper-left curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__corner--previous:not(:disabled))
-.scrapbook__paper {
-  --curl-left-mask: radial-gradient(
-    ellipse var(--curl-cutout) var(--curl-cutout) at top left,
-    transparent 0%,
-    transparent 65%,
-    rgb(0 0 0 / 50%) 68%,
-    black 71%
-  );
+.scrapbook__page:has(.scrapbook__corner--previous:not(:disabled)) .scrapbook__paper {
+    --curl-left-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top left,
+            transparent 0%,
+            transparent 65%,
+            rgb(0 0 0 / 50%) 68%,
+            black 71%);
 }
 
 /* Upper-right curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__corner--next:not(:disabled))
-.scrapbook__paper {
-  --curl-right-mask: radial-gradient(
-    ellipse var(--curl-cutout) var(--curl-cutout) at top right,
-    transparent 0%,
-    transparent 65%,
-    rgb(0 0 0 / 50%) 68%,
-    black 71%
-  );
+.scrapbook__page:has(.scrapbook__corner--next:not(:disabled)) .scrapbook__paper {
+    --curl-right-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top right,
+            transparent 0%,
+            transparent 65%,
+            rgb(0 0 0 / 50%) 68%,
+            black 71%);
+}
+
+/* =========================================
+   Physical page-turn animation
+   ========================================= */
+
+/* Establish the perspective of the physical book. */
+.scrapbook__spread--desktop .scrapbook__page {
+  perspective: 1600px;
+}
+
+/* Enable three-dimensional parchment rotation. */
+.scrapbook__spread--desktop .scrapbook__paper {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Left pages pivot along the central binding. */
+.scrapbook__page--left .scrapbook__paper {
+  transform-origin: right center;
+}
+
+/* Right pages pivot along the central binding. */
+.scrapbook__page--right .scrapbook__paper {
+  transform-origin: left center;
 }

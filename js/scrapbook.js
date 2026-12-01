@@ -4,485 +4,600 @@
 const SUPPORTED_SCHEMA = 1;
 
 export function initializeScrapbook() {
-  return;
+    return;
 }
 
 export function validateScrapbookConfig(payload) {
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    throw new Error('Scrapbook configuration must be a JSON object.');
-  }
-  if (payload.version !== SUPPORTED_SCHEMA) {
-    throw new Error(`Unsupported scrapbook schema version: ${String(payload.version)}.`);
-  }
-  if (typeof payload.title !== 'string' || !payload.title.trim()) {
-    throw new Error('Scrapbook title is required.');
-  }
-  if (!payload.presentation || typeof payload.presentation !== 'object') {
-    throw new Error('Scrapbook presentation assets are required.');
-  }
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+        throw new Error('Scrapbook configuration must be a JSON object.');
+    }
+    if (payload.version !== SUPPORTED_SCHEMA) {
+        throw new Error(`Unsupported scrapbook schema version: ${String(payload.version)}.`);
+    }
+    if (typeof payload.title !== 'string' || !payload.title.trim()) {
+        throw new Error('Scrapbook title is required.');
+    }
+    if (!payload.presentation || typeof payload.presentation !== 'object') {
+        throw new Error('Scrapbook presentation assets are required.');
+    }
 
-  for (const key of ['insideCover', 'titlePage', 'blankPage']) {
-    const value = payload.presentation[key];
-    if (typeof value !== 'string' || !/^assets\/scrapbook\/[^\r\n]+\.webp$/i.test(value)) {
-      throw new Error(`Invalid or missing scrapbook presentation asset: ${key}.`);
+    for (const key of ['insideCover', 'titlePage', 'blankPage']) {
+        const value = payload.presentation[key];
+        if (typeof value !== 'string' || !/^assets\/scrapbook\/[^\r\n]+\.webp$/i.test(value)) {
+            throw new Error(`Invalid or missing scrapbook presentation asset: ${key}.`);
+        }
     }
-  }
-  if (!Array.isArray(payload.pages)) {
-    throw new Error('Scrapbook memory pages must be an array.');
-  }
+    if (!Array.isArray(payload.pages)) {
+        throw new Error('Scrapbook memory pages must be an array.');
+    }
 
-  const seen = new Set();
-  payload.pages.forEach((page, index) => {
-    if (!page || typeof page !== 'object') throw new Error(`Memory entry ${index + 1} is invalid.`);
-    if (typeof page.id !== 'string' || !page.id.trim()) throw new Error(`Memory entry ${index + 1} requires an id.`);
-    if (seen.has(page.id)) throw new Error(`Duplicate scrapbook memory id: ${page.id}.`);
-    seen.add(page.id);
-    if (typeof page.title !== 'string' || !page.title.trim()) throw new Error(`Memory ${page.id} requires a title.`);
-    if (typeof page.image !== 'string' || !/^assets\/scrapbook\/[^\r\n]+\.webp$/i.test(page.image)) {
-      throw new Error(`Memory ${page.id} has an invalid image path.`);
-    }
-    if (typeof page.description !== 'string' || !page.description.trim()) {
-      throw new Error(`Memory ${page.id} requires an accessible description.`);
-    }
-    if (typeof page.enabled !== 'boolean') throw new Error(`Memory ${page.id} requires an enabled boolean.`);
-    if (page.fullImage !== undefined) {
-      if (typeof page.fullImage !== 'string' || !/^assets\/scrapbook\/photos\/[^\r\n]+\.webp$/i.test(page.fullImage)) {
-        throw new Error(`Memory ${page.id} has an invalid fullImage path.`);
-      }
-    }
-  });
+    const seen = new Set();
+    payload.pages.forEach((page, index) => {
+        if (!page || typeof page !== 'object') throw new Error(`Memory entry ${index + 1} is invalid.`);
+        if (typeof page.id !== 'string' || !page.id.trim()) throw new Error(`Memory entry ${index + 1} requires an id.`);
+        if (seen.has(page.id)) throw new Error(`Duplicate scrapbook memory id: ${page.id}.`);
+        seen.add(page.id);
+        if (typeof page.title !== 'string' || !page.title.trim()) throw new Error(`Memory ${page.id} requires a title.`);
+        if (typeof page.image !== 'string' || !/^assets\/scrapbook\/[^\r\n]+\.webp$/i.test(page.image)) {
+            throw new Error(`Memory ${page.id} has an invalid image path.`);
+        }
+        if (typeof page.description !== 'string' || !page.description.trim()) {
+            throw new Error(`Memory ${page.id} requires an accessible description.`);
+        }
+        if (typeof page.enabled !== 'boolean') throw new Error(`Memory ${page.id} requires an enabled boolean.`);
+        if (page.fullImage !== undefined) {
+            if (typeof page.fullImage !== 'string' || !/^assets\/scrapbook\/photos\/[^\r\n]+\.webp$/i.test(page.fullImage)) {
+                throw new Error(`Memory ${page.id} has an invalid fullImage path.`);
+            }
+        }
+    });
 
-  return payload;
+    return payload;
 }
 
 export function getEnabledMemories(config) {
-  return config.pages.filter((page) => page.enabled).map((page, index) => ({ ...page, memoryNumber: index + 1 }));
+    return config.pages.filter((page) => page.enabled).map((page, index) => ({ ...page, memoryNumber: index + 1 }));
 }
 
 export function getDesktopSpreads(config) {
-  const memories = getEnabledMemories(config);
-  const spreads = [{ type: 'opening', left: { type: 'inside-cover' }, right: { type: 'title-page' } }];
+    const memories = getEnabledMemories(config);
+    const spreads = [{ type: 'opening', left: { type: 'inside-cover' }, right: { type: 'title-page' } }];
 
-  for (let index = 0; index < memories.length; index += 2) {
-    spreads.push({
-      type: 'memory',
-      left: { type: 'memory', memory: memories[index] },
-      right: index + 1 < memories.length ? { type: 'memory', memory: memories[index + 1] } : { type: 'blank' }
-    });
-  }
+    for (let index = 0; index < memories.length; index += 2) {
+        spreads.push({
+            type: 'memory',
+            left: { type: 'memory', memory: memories[index] },
+            right: index + 1 < memories.length ? { type: 'memory', memory: memories[index + 1] } : { type: 'blank' }
+        });
+    }
 
-  spreads.push({ type: 'closing', left: { type: 'blank' }, right: { type: 'inside-back-cover' } });
-  return spreads;
+    spreads.push({ type: 'closing', left: { type: 'blank' }, right: { type: 'inside-back-cover' } });
+    return spreads;
 }
 
 export function getMobileViews(config) {
-  const memories = getEnabledMemories(config);
-  return [{ type: 'title' }, ...memories.map((memory) => ({ type: 'memory', memory }))];
+    const memories = getEnabledMemories(config);
+    return [{ type: 'title' }, ...memories.map((memory) => ({ type: 'memory', memory }))];
 }
 
 export function mapDesktopSpreadToMobile(spreadIndex, desktopSpreads, mobileViews) {
-  if (!desktopSpreads.length) return 0;
-  if (spreadIndex <= 0) return 0;
-  if (spreadIndex >= desktopSpreads.length - 1) return mobileViews.length - 1;
-  return Math.min(1 + (spreadIndex - 1) * 2, mobileViews.length - 1);
+    if (!desktopSpreads.length) return 0;
+    if (spreadIndex <= 0) return 0;
+    if (spreadIndex >= desktopSpreads.length - 1) return mobileViews.length - 1;
+    return Math.min(1 + (spreadIndex - 1) * 2, mobileViews.length - 1);
 }
 
 export function mapMobileViewToDesktop(mobileIndex, desktopSpreads) {
-  if (!desktopSpreads.length) return 0;
-  if (mobileIndex <= 0) return 0;
-  const closingIndex = desktopSpreads.length - 1;
-  if (mobileIndex >= closingIndex * 2) return closingIndex;
-  return Math.min(1 + Math.floor((mobileIndex - 1) / 2), closingIndex - 1);
+    if (!desktopSpreads.length) return 0;
+    if (mobileIndex <= 0) return 0;
+    const closingIndex = desktopSpreads.length - 1;
+    if (mobileIndex >= closingIndex * 2) return closingIndex;
+    return Math.min(1 + Math.floor((mobileIndex - 1) / 2), closingIndex - 1);
 }
 
 export class ScrapbookEngine {
-  constructor(container) {
-    this.container = container;
-    this.config = null;
-    this.desktopSpreads = [];
-    this.mobileViews = [];
-    this.mode = null;
-    this.desktopIndex = 0;
-    this.mobileIndex = 0;
-    this.requestId = 0;
-    this.photoViewer = null;
-  }
-
-  async open() {
-    const requestId = ++this.requestId;
-    this.renderLoading();
-
-    try {
-      const response = await fetch('./data/scrapbook.json', { headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(`Scrapbook configuration unavailable (${response.status}).`);
-
-      const config = validateScrapbookConfig(await response.json());
-      if (requestId !== this.requestId) return;
-
-      this.config = config;
-      this.desktopSpreads = getDesktopSpreads(config);
-      this.mobileViews = getMobileViews(config);
-      this.desktopIndex = 0;
-      this.mobileIndex = 0;
-      this.applyMode();
-      this.render();
-    } catch (error) {
-      if (requestId !== this.requestId) return;
-      this.renderError(error instanceof Error ? error.message : 'The scrapbook could not be loaded.');
-    }
-  }
-
-  close() {
-    ++this.requestId;
-  }
-
-  applyMode() {
-    const nextMode = window.innerWidth >= 1024 && window.innerHeight >= 600 ? 'desktop' : 'mobile';
-    if (nextMode === this.mode) return;
-
-    if (this.mode === 'desktop') {
-      this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
-    } else if (this.mode === 'mobile') {
-      this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+    constructor(container) {
+        this.container = container;
+        this.config = null;
+        this.desktopSpreads = [];
+        this.mobileViews = [];
+        this.mode = null;
+        this.desktopIndex = 0;
+        this.mobileIndex = 0;
+        this.requestId = 0;
+        this.photoViewer = null;
+        // Page-turn animation state.
+        this.isTurning = false;
+        this.turnAnimation = null;
+        this.turnId = 0;
     }
 
-    this.mode = nextMode;
-  }
+    async open() {
+        this.cancelPageTurn();
 
-  handleResize() {
-    if (!this.config) return;
+        const requestId = ++this.requestId;
+        this.renderLoading();
 
-    const previousMode = this.mode;
-    const nextMode = window.innerWidth >= 1024 && window.innerHeight >= 600 ? 'desktop' : 'mobile';
+        try {
+            const response = await fetch('./data/scrapbook.json', { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error(`Scrapbook configuration unavailable (${response.status}).`);
 
-    if (previousMode === 'desktop' && nextMode === 'mobile') {
-      this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
-    } else if (previousMode === 'mobile' && nextMode === 'desktop') {
-      this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+            const config = validateScrapbookConfig(await response.json());
+            if (requestId !== this.requestId) return;
+
+            this.config = config;
+            this.desktopSpreads = getDesktopSpreads(config);
+            this.mobileViews = getMobileViews(config);
+            this.desktopIndex = 0;
+            this.mobileIndex = 0;
+            this.applyMode();
+            this.render();
+        } catch (error) {
+            if (requestId !== this.requestId) return;
+            this.renderError(error instanceof Error ? error.message : 'The scrapbook could not be loaded.');
+        }
     }
 
-    this.mode = nextMode;
-    this.render();
-  }
-
-  previous() {
-    if (this.mode === 'desktop' && this.desktopIndex > 0) {
-      this.desktopIndex -= 1;
-      this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
-    } else if (this.mode === 'mobile' && this.mobileIndex > 0) {
-      this.mobileIndex -= 1;
-      this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
-    }
-    this.render();
-  }
-
-  next() {
-    if (this.mode === 'desktop') {
-      if (this.desktopIndex < this.desktopSpreads.length - 1) {
-        this.desktopIndex += 1;
-        this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
-      }
-    } else if (this.mobileIndex < this.mobileViews.length - 1) {
-      this.mobileIndex += 1;
-      this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
-    }
-    this.render();
-  }
-
-  renderLoading() {
-    this.container.replaceChildren();
-    const status = document.createElement('p');
-    status.className = 'scrapbook__state';
-    status.setAttribute('role', 'status');
-    status.textContent = 'Loading scrapbook…';
-    this.container.append(status);
-  }
-
-  renderError(message) {
-    this.container.replaceChildren();
-    const status = document.createElement('p');
-    status.className = 'scrapbook__state scrapbook__state--error';
-    status.setAttribute('role', 'alert');
-    status.textContent = `Could not open the scrapbook. ${message}`;
-    this.container.append(status);
-  }
-
-  render() {
-    if (!this.config) return;
-
-    this.container.replaceChildren();
-    const root = document.createElement('section');
-    root.className = 'scrapbook';
-
-    const book = document.createElement('div');
-    book.className = 'scrapbook__book';
-
-    // Calculate physical paper distribution.
-    if (this.mode === 'desktop') {
-        const maximum = Math.max(1, this.desktopSpreads.length - 1);
-        const progress = this.desktopIndex / maximum;
-
-        book.style.setProperty('--stack-left', progress);
-        book.style.setProperty('--stack-right', 1 - progress);
+    close() {
+        this.cancelPageTurn();
+        ++this.requestId;
     }
 
-    // Three-layer SVG leather stitching.
-    const stitching = document.createElementNS(
-        'http://www.w3.org/2000/svg',
-        'svg'
-    );
+    applyMode() {
+        const nextMode = window.innerWidth >= 1024 && window.innerHeight >= 600 ? 'desktop' : 'mobile';
+        if (nextMode === this.mode) return;
 
-    stitching.setAttribute('class', 'scrapbook__stitching');
-    stitching.setAttribute('aria-hidden', 'true');
-    stitching.setAttribute('focusable', 'false');
+        if (this.mode === 'desktop') {
+            this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
+        } else if (this.mode === 'mobile') {
+            this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+        }
 
-    stitching.innerHTML = `
+        this.mode = nextMode;
+    }
+
+    handleResize() {
+        if (!this.config) return;
+
+        this.cancelPageTurn();
+
+        const previousMode = this.mode;
+        const nextMode = window.innerWidth >= 1024 && window.innerHeight >= 600 ? 'desktop' : 'mobile';
+
+        if (previousMode === 'desktop' && nextMode === 'mobile') {
+            this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
+        } else if (previousMode === 'mobile' && nextMode === 'desktop') {
+            this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+        }
+
+        this.mode = nextMode;
+        this.render();
+    }
+
+    /**
+     * Cancel an active page turn without changing reading position.
+     */
+    cancelPageTurn() {
+        this.turnId += 1;
+
+        if (this.turnAnimation) {
+            this.turnAnimation.cancel();
+            this.turnAnimation = null;
+        }
+
+        this.isTurning = false;
+    }
+
+    previous() {
+        return this.turnPage('previous');
+    }
+
+    next() {
+        return this.turnPage('next');
+    }
+
+    /**
+ * Controls the page-turn lifecycle.
+ */
+    async turnPage(direction) {
+        if (!this.config || this.isTurning || this.photoViewer) return;
+
+        if (direction !== 'previous' && direction !== 'next') return;
+
+        const currentIndex = this.mode === 'desktop'
+            ? this.desktopIndex
+            : this.mobileIndex;
+
+        const maximumIndex = this.mode === 'desktop'
+            ? this.desktopSpreads.length - 1
+            : this.mobileViews.length - 1;
+
+        // Prevent navigation beyond scrapbook boundaries.
+        if (direction === 'previous' && currentIndex <= 0) return;
+        if (direction === 'next' && currentIndex >= maximumIndex) return;
+
+        const turnId = ++this.turnId;
+        this.isTurning = true;
+
+        try {
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            if (this.mode === 'desktop' && !reducedMotion) {
+                const position = direction === 'next' ? 'right' : 'left';
+
+                const page = this.container.querySelector(
+                    `.scrapbook__page--${position}`
+                );
+
+                const paper = page?.querySelector('.scrapbook__paper');
+
+                if (paper) {
+                    const rotation = direction === 'next' ? -90 : 90;
+
+                    this.turnAnimation = paper.animate(
+                        [
+                            {
+                                transform: 'rotateY(0deg)'
+                            },
+                            {
+                                transform: `rotateY(${rotation}deg)`
+                            }
+                        ],
+                        {
+                            duration: 550,
+                            easing: 'ease-in-out',
+                            fill: 'forwards'
+                        }
+                    );
+
+                    await this.turnAnimation.finished;
+                }
+            }
+
+            // Ignore cancelled or superseded page turns.
+            if (turnId !== this.turnId) return;
+
+            if (direction === 'previous') {
+                this.navigatePrevious();
+            } else {
+                this.navigateNext();
+            }
+
+        } catch (error) {
+            // Cancellation is expected when closing or resizing.
+            if (turnId === this.turnId) {
+                console.error('Scrapbook page turn failed:', error);
+            }
+
+        } finally {
+            if (turnId === this.turnId) {
+                this.turnAnimation?.cancel();
+                this.turnAnimation = null;
+                this.isTurning = false;
+            }
+        }
+    }
+
+    navigatePrevious() {
+        if (this.mode === 'desktop' && this.desktopIndex > 0) {
+            this.desktopIndex -= 1;
+            this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
+        } else if (this.mode === 'mobile' && this.mobileIndex > 0) {
+            this.mobileIndex -= 1;
+            this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+        }
+        this.render();
+    }
+
+    navigateNext() {
+        if (this.mode === 'desktop') {
+            if (this.desktopIndex < this.desktopSpreads.length - 1) {
+                this.desktopIndex += 1;
+                this.mobileIndex = mapDesktopSpreadToMobile(this.desktopIndex, this.desktopSpreads, this.mobileViews);
+            }
+        } else if (this.mobileIndex < this.mobileViews.length - 1) {
+            this.mobileIndex += 1;
+            this.desktopIndex = mapMobileViewToDesktop(this.mobileIndex, this.desktopSpreads);
+        }
+        this.render();
+    }
+
+    renderLoading() {
+        this.container.replaceChildren();
+        const status = document.createElement('p');
+        status.className = 'scrapbook__state';
+        status.setAttribute('role', 'status');
+        status.textContent = 'Loading scrapbook…';
+        this.container.append(status);
+    }
+
+    renderError(message) {
+        this.container.replaceChildren();
+        const status = document.createElement('p');
+        status.className = 'scrapbook__state scrapbook__state--error';
+        status.setAttribute('role', 'alert');
+        status.textContent = `Could not open the scrapbook. ${message}`;
+        this.container.append(status);
+    }
+
+    render() {
+        if (!this.config) return;
+
+        this.container.replaceChildren();
+        const root = document.createElement('section');
+        root.className = 'scrapbook';
+
+        const book = document.createElement('div');
+        book.className = 'scrapbook__book';
+
+        // Calculate physical paper distribution.
+        if (this.mode === 'desktop') {
+            const maximum = Math.max(1, this.desktopSpreads.length - 1);
+            const progress = this.desktopIndex / maximum;
+
+            book.style.setProperty('--stack-left', progress);
+            book.style.setProperty('--stack-right', 1 - progress);
+        }
+
+        // Three-layer SVG leather stitching.
+        const stitching = document.createElementNS(
+            'http://www.w3.org/2000/svg',
+            'svg'
+        );
+
+        stitching.setAttribute('class', 'scrapbook__stitching');
+        stitching.setAttribute('aria-hidden', 'true');
+        stitching.setAttribute('focusable', 'false');
+
+        stitching.innerHTML = `
         <rect class="scrapbook__stitching-shadow" />
         <rect class="scrapbook__stitching-thread" />
         <rect class="scrapbook__stitching-highlight" />
     `;
 
-    const lining = document.createElement('div');
-    lining.className = 'scrapbook__lining';
-    const liningImage = document.createElement('img');
-    liningImage.className = 'scrapbook__lining-image';
-    liningImage.src = this.config.presentation.insideCover;
-    liningImage.alt = '';
-    liningImage.setAttribute('aria-hidden', 'true');
-    lining.append(liningImage);
+        const lining = document.createElement('div');
+        lining.className = 'scrapbook__lining';
+        const liningImage = document.createElement('img');
+        liningImage.className = 'scrapbook__lining-image';
+        liningImage.src = this.config.presentation.insideCover;
+        liningImage.alt = '';
+        liningImage.setAttribute('aria-hidden', 'true');
+        lining.append(liningImage);
 
-    const pageStack = document.createElement('div');
-    pageStack.className = 'scrapbook__page-stack';
+        const pageStack = document.createElement('div');
+        pageStack.className = 'scrapbook__page-stack';
 
-    const spread = document.createElement('div');
-    spread.className = this.mode === 'desktop'
-      ? 'scrapbook__spread scrapbook__spread--desktop'
-      : 'scrapbook__spread scrapbook__spread--mobile';
+        const spread = document.createElement('div');
+        spread.className = this.mode === 'desktop'
+            ? 'scrapbook__spread scrapbook__spread--desktop'
+            : 'scrapbook__spread scrapbook__spread--mobile';
 
-    const enabledCount = getEnabledMemories(this.config).length;
-    if (enabledCount === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'scrapbook__state';
-      empty.textContent = 'No memories have been published in this scrapbook yet.';
-      root.append(empty);
-    }
-
-    const status = document.createElement('p');
-    status.className = 'scrapbook__status';
-    status.setAttribute('aria-live', 'polite');
-
-    if (this.mode === 'desktop') {
-      const current = this.desktopSpreads[this.desktopIndex];
-      spread.append(this.createSurface(current.left, 'left'), this.createSurface(current.right, 'right'));
-      if (current.type === 'opening') status.textContent = 'Opening spread';
-      else if (current.type === 'closing') status.textContent = 'Closing spread';
-      else status.textContent = `Memory spread ${this.desktopIndex}`;
-    } else {
-      const current = this.mobileViews[this.mobileIndex];
-      const surface = current.type === 'title'
-        ? { type: 'title-page' }
-        : { type: 'memory', memory: current.memory };
-      spread.append(this.createSurface(surface, 'page'));
-      status.textContent = current.type === 'title'
-        ? 'Title page'
-        : `Memory page ${current.memory.memoryNumber} of ${enabledCount}`;
-    }
-
-    pageStack.append(spread);
-
-    const spine = document.createElement('div');
-    spine.className = 'scrapbook__spine';
-    spine.setAttribute('aria-hidden', 'true');
-
-    const rings = document.createElement('div');
-    rings.className = 'scrapbook__rings';
-    rings.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 5; index += 1) {
-        const ring = document.createElement('span');
-        ring.className = 'scrapbook__ring';
-
-        const leftHole = document.createElement('span');
-        leftHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--left';
-
-        const rightHole = document.createElement('span');
-        rightHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--right';
-
-        ring.append(leftHole, rightHole);
-        rings.append(ring);
-    }
-
-    const previous = document.createElement('button');
-    previous.type = 'button';
-    previous.className = 'scrapbook__corner scrapbook__corner--previous';
-    previous.setAttribute('aria-label', 'Turn to previous scrapbook spread or page');
-    previous.disabled = this.mode === 'desktop' ? this.desktopIndex === 0 : this.mobileIndex === 0;
-    previous.addEventListener('click', () => this.previous());
-
-    const next = document.createElement('button');
-    next.type = 'button';
-    next.className = 'scrapbook__corner scrapbook__corner--next';
-    next.setAttribute('aria-label', 'Turn to next scrapbook spread or page');
-    const maximum = this.mode === 'desktop' ? this.desktopSpreads.length - 1 : this.mobileViews.length - 1;
-    const currentIndex = this.mode === 'desktop' ? this.desktopIndex : this.mobileIndex;
-    next.disabled = currentIndex >= maximum;
-    next.addEventListener('click', () => this.next());
-
-    // Anchor navigation folds directly to the parchment pages.
-if (this.mode === 'desktop') {
-    spread.querySelector('.scrapbook__page--left').append(previous);
-    spread.querySelector('.scrapbook__page--right').append(next);
-} else {
-    const page = spread.querySelector('.scrapbook__page--page');
-    page.append(previous, next);
-}
-
-    book.append(
-        lining,
-        pageStack,
-        stitching,
-        spine,
-        rings,
-        status
-    );
-    root.append(book);
-    this.container.append(root);
-
-    root.addEventListener('keydown', (event) => {
-      if (this.photoViewer) return;
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        this.previous();
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        this.next();
-      }
-    });
-  }
-
-  createSurface(surface, position) {
-    const page = document.createElement('figure');
-    page.className = `scrapbook__page scrapbook__page--${position}`;
-
-    // Independent parchment surface beneath navigation curls.
-    const paper = document.createElement('div');
-    paper.className = 'scrapbook__paper';
-
-    page.append(paper);
-
-    let src = null;
-    let alt = '';
-    let pageNumber = null;
-
-    if (surface.type === 'inside-cover' || surface.type === 'inside-back-cover') {
-      page.classList.add('scrapbook__page--cover');
-      src = this.config.presentation.insideCover;
-      alt = 'Inside cover of Vespor’s scrapbook';
-    } else if (surface.type === 'title-page') {
-      src = this.config.presentation.titlePage;
-      alt = `${this.config.title}, the scrapbook title page`;
-    } else if (surface.type === 'blank') {
-      src = this.config.presentation.blankPage;
-      alt = 'Blank scrapbook parchment page';
-    } else if (surface.type === 'memory') {
-      src = surface.memory.image;
-      alt = surface.memory.description;
-      pageNumber = surface.memory.memoryNumber;
-    }
-
-    const image = document.createElement('img');
-    image.className = 'scrapbook__image';
-    image.src = src;
-    image.alt = alt;
-    image.loading = 'eager';
-
-    const fallback = document.createElement('span');
-    fallback.className = 'scrapbook__image-fallback';
-    fallback.textContent = alt;
-    fallback.hidden = true;
-
-    image.addEventListener('load', () => { fallback.hidden = true; });
-    image.addEventListener('error', () => {
-      image.hidden = true;
-      fallback.hidden = false;
-    });
-
-    paper.append(image, fallback);
-    if (pageNumber !== null) {
-      const pageNumberEl = document.createElement('span');
-      pageNumberEl.className = 'scrapbook__page-number';
-      pageNumberEl.textContent = String(pageNumber).padStart(2, '0');
-      paper.append(pageNumberEl);
-    }
-
-    if (surface.type === 'memory') {
-      image.setAttribute('role', 'button');
-      image.tabIndex = 0;
-      image.setAttribute('aria-label', `Enlarge photograph: ${surface.memory.title}`);
-      image.classList.add('scrapbook__image--interactive');
-
-      const openPhoto = () => this.openPhotoViewer(surface.memory, image);
-      image.addEventListener('click', openPhoto);
-      image.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openPhoto();
+        const enabledCount = getEnabledMemories(this.config).length;
+        if (enabledCount === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'scrapbook__state';
+            empty.textContent = 'No memories have been published in this scrapbook yet.';
+            root.append(empty);
         }
-      });
+
+        const status = document.createElement('p');
+        status.className = 'scrapbook__status';
+        status.setAttribute('aria-live', 'polite');
+
+        if (this.mode === 'desktop') {
+            const current = this.desktopSpreads[this.desktopIndex];
+            spread.append(this.createSurface(current.left, 'left'), this.createSurface(current.right, 'right'));
+            if (current.type === 'opening') status.textContent = 'Opening spread';
+            else if (current.type === 'closing') status.textContent = 'Closing spread';
+            else status.textContent = `Memory spread ${this.desktopIndex}`;
+        } else {
+            const current = this.mobileViews[this.mobileIndex];
+            const surface = current.type === 'title'
+                ? { type: 'title-page' }
+                : { type: 'memory', memory: current.memory };
+            spread.append(this.createSurface(surface, 'page'));
+            status.textContent = current.type === 'title'
+                ? 'Title page'
+                : `Memory page ${current.memory.memoryNumber} of ${enabledCount}`;
+        }
+
+        pageStack.append(spread);
+
+        const spine = document.createElement('div');
+        spine.className = 'scrapbook__spine';
+        spine.setAttribute('aria-hidden', 'true');
+
+        const rings = document.createElement('div');
+        rings.className = 'scrapbook__rings';
+        rings.setAttribute('aria-hidden', 'true');
+        for (let index = 0; index < 5; index += 1) {
+            const ring = document.createElement('span');
+            ring.className = 'scrapbook__ring';
+
+            const leftHole = document.createElement('span');
+            leftHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--left';
+
+            const rightHole = document.createElement('span');
+            rightHole.className = 'scrapbook__ring-hole scrapbook__ring-hole--right';
+
+            ring.append(leftHole, rightHole);
+            rings.append(ring);
+        }
+
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.className = 'scrapbook__corner scrapbook__corner--previous';
+        previous.setAttribute('aria-label', 'Turn to previous scrapbook spread or page');
+        previous.disabled = this.mode === 'desktop' ? this.desktopIndex === 0 : this.mobileIndex === 0;
+        previous.addEventListener('click', () => this.previous());
+
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'scrapbook__corner scrapbook__corner--next';
+        next.setAttribute('aria-label', 'Turn to next scrapbook spread or page');
+        const maximum = this.mode === 'desktop' ? this.desktopSpreads.length - 1 : this.mobileViews.length - 1;
+        const currentIndex = this.mode === 'desktop' ? this.desktopIndex : this.mobileIndex;
+        next.disabled = currentIndex >= maximum;
+        next.addEventListener('click', () => this.next());
+
+        // Anchor navigation folds directly to the parchment pages.
+        if (this.mode === 'desktop') {
+            spread.querySelector('.scrapbook__page--left').append(previous);
+            spread.querySelector('.scrapbook__page--right').append(next);
+        } else {
+            const page = spread.querySelector('.scrapbook__page--page');
+            page.append(previous, next);
+        }
+
+        book.append(
+            lining,
+            pageStack,
+            stitching,
+            spine,
+            rings,
+            status
+        );
+        root.append(book);
+        this.container.append(root);
+
+        root.addEventListener('keydown', (event) => {
+            if (this.photoViewer) return;
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                this.previous();
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                this.next();
+            }
+        });
     }
 
-    return page;
-  }
+    createSurface(surface, position) {
+        const page = document.createElement('figure');
+        page.className = `scrapbook__page scrapbook__page--${position}`;
 
-  openPhotoViewer(memory, origin) {
-    if (this.photoViewer) return;
+        // Independent parchment surface beneath navigation curls.
+        const paper = document.createElement('div');
+        paper.className = 'scrapbook__paper';
 
-    const overlay = document.createElement('div');
-    overlay.className = 'scrapbook-photo-viewer';
-    overlay.setAttribute('role', 'dialog');
-    overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', memory.title);
+        page.append(paper);
 
-    const close = document.createElement('button');
-    close.type = 'button';
-    close.className = 'scrapbook-photo-viewer__close';
-    close.setAttribute('aria-label', `Close enlarged photograph: ${memory.title}`);
-    close.textContent = '×';
+        let src = null;
+        let alt = '';
+        let pageNumber = null;
 
-    const photo = document.createElement('img');
-    photo.className = 'scrapbook-photo-viewer__image';
-    photo.alt = memory.description;
-    photo.src = memory.fullImage || memory.image;
+        if (surface.type === 'inside-cover' || surface.type === 'inside-back-cover') {
+            page.classList.add('scrapbook__page--cover');
+            src = this.config.presentation.insideCover;
+            alt = 'Inside cover of Vespor’s scrapbook';
+        } else if (surface.type === 'title-page') {
+            src = this.config.presentation.titlePage;
+            alt = `${this.config.title}, the scrapbook title page`;
+        } else if (surface.type === 'blank') {
+            src = this.config.presentation.blankPage;
+            alt = 'Blank scrapbook parchment page';
+        } else if (surface.type === 'memory') {
+            src = surface.memory.image;
+            alt = surface.memory.description;
+            pageNumber = surface.memory.memoryNumber;
+        }
 
-    photo.addEventListener('error', () => {
-      if (photo.src.endsWith(memory.image)) return;
-      photo.src = memory.image;
-    });
+        const image = document.createElement('img');
+        image.className = 'scrapbook__image';
+        image.src = src;
+        image.alt = alt;
+        image.loading = 'eager';
 
-    overlay.append(photo, close);
-    this.container.closest('.viewer')?.append(overlay);
+        const fallback = document.createElement('span');
+        fallback.className = 'scrapbook__image-fallback';
+        fallback.textContent = alt;
+        fallback.hidden = true;
 
-    this.photoViewer = { element: overlay, previousFocus: origin };
+        image.addEventListener('load', () => { fallback.hidden = true; });
+        image.addEventListener('error', () => {
+            image.hidden = true;
+            fallback.hidden = false;
+        });
 
-    const closePhoto = () => this.closePhotoViewer();
-    close.addEventListener('click', closePhoto);
-    photo.addEventListener('click', closePhoto);
-    overlay.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        event.stopPropagation();
-        closePhoto();
-      }
-    });
+        paper.append(image, fallback);
+        if (pageNumber !== null) {
+            const pageNumberEl = document.createElement('span');
+            pageNumberEl.className = 'scrapbook__page-number';
+            pageNumberEl.textContent = String(pageNumber).padStart(2, '0');
+            paper.append(pageNumberEl);
+        }
 
-    close.focus();
-  }
+        if (surface.type === 'memory') {
+            image.setAttribute('role', 'button');
+            image.tabIndex = 0;
+            image.setAttribute('aria-label', `Enlarge photograph: ${surface.memory.title}`);
+            image.classList.add('scrapbook__image--interactive');
 
-  closePhotoViewer() {
-    if (!this.photoViewer) return;
-    const previousFocus = this.photoViewer.previousFocus;
-    this.photoViewer.element.remove();
-    this.photoViewer = null;
-    if (previousFocus instanceof HTMLElement) previousFocus.focus();
-  }
+            const openPhoto = () => this.openPhotoViewer(surface.memory, image);
+            image.addEventListener('click', openPhoto);
+            image.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openPhoto();
+                }
+            });
+        }
+
+        return page;
+    }
+
+    openPhotoViewer(memory, origin) {
+        if (this.photoViewer || this.isTurning) return;
+
+        const overlay = document.createElement('div');
+        overlay.className = 'scrapbook-photo-viewer';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', memory.title);
+
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'scrapbook-photo-viewer__close';
+        close.setAttribute('aria-label', `Close enlarged photograph: ${memory.title}`);
+        close.textContent = '×';
+
+        const photo = document.createElement('img');
+        photo.className = 'scrapbook-photo-viewer__image';
+        photo.alt = memory.description;
+        photo.src = memory.fullImage || memory.image;
+
+        photo.addEventListener('error', () => {
+            if (photo.src.endsWith(memory.image)) return;
+            photo.src = memory.image;
+        });
+
+        overlay.append(photo, close);
+        this.container.closest('.viewer')?.append(overlay);
+
+        this.photoViewer = { element: overlay, previousFocus: origin };
+
+        const closePhoto = () => this.closePhotoViewer();
+        close.addEventListener('click', closePhoto);
+        photo.addEventListener('click', closePhoto);
+        overlay.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                closePhoto();
+            }
+        });
+
+        close.focus();
+    }
+
+    closePhotoViewer() {
+        if (!this.photoViewer) return;
+        const previousFocus = this.photoViewer.previousFocus;
+        this.photoViewer.element.remove();
+        this.photoViewer = null;
+        if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    }
 }
 
