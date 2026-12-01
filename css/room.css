@@ -441,6 +441,6 @@ body:has(.viewer[open]) {
 @media (max-width: 1023px), (max-height: 599px) {
   .viewer.viewer--scrapbook {
     width: min(95vw, 90svh);
-    height: 90svh;
+    height: fit-content;
   }
 }
