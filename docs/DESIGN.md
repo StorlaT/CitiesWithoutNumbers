@@ -1,5 +1,34 @@
 # Design
 
+## Core Design Principle — Immersion Over Speed
+
+Vespor's apartment is an interactive storytelling environment, not a conventional content-driven website.
+
+The experience is about discovery, exploration and the journey rather than how quickly a visitor can consume information.
+
+### Design Guidelines
+
+- Prioritize immersion, atmosphere and storytelling over navigation speed.
+- Interactive objects should behave like physical or digital objects within Vespor's world.
+- Animations should be deliberate, meaningful and appropriate to the object being interacted with.
+- Visual details should reinforce the world's atmosphere, character and history.
+- Each interactive object should have its own identity and interaction style.
+- Desktop and mobile visitors should receive equally immersive experiences.
+- Performance optimization should preserve the intended experience rather than unnecessarily simplify it.
+- Accessibility, reduced-motion preferences and usability must remain supported.
+
+### Design Decision Framework
+
+When evaluating a feature or implementation, consider:
+
+- Does it strengthen the illusion of being inside Vespor's world?
+- Does it contribute to storytelling or environmental discovery?
+- Does the interaction feel authentic to the object?
+- Does it preserve the atmosphere of the experience?
+- Does it respect the visitor's accessibility and usability needs?
+
+The objective is not to help visitors reach the end as quickly as possible. The objective is to make the journey worth experiencing.
+
 ## Visual identity
 The interface combines Cyberpunk 2077 visual energy with refined Neo-Japanese noir interior design: dark leather, black lacquer, walnut, brass, cyan and magenta light, warm amber accents, restrained cyberpunk yellow, Japanese artwork, kitsune motifs, and a dense cityscape.
 
