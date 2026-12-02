@@ -176,7 +176,9 @@ export class ScrapbookEngine {
         this.turnId += 1;
 
         this.container.querySelectorAll('.scrapbook__turn-layer').forEach(layer => layer.remove());
-        this.container.closest('.scrapbook__book')?.classList.remove('scrapbook__book--turning');
+        const activeBook = this.container.closest('.scrapbook__book');
+        activeBook?.classList.remove('scrapbook__book--turning');
+        activeBook?.setAttribute('data-page-turn-state', 'idle');
 
         if (this.turnAnimation) {
             this.turnAnimation.cancel();
@@ -220,6 +222,7 @@ export class ScrapbookEngine {
 
         const turnId = ++this.turnId;
         this.isTurning = true;
+        this.container.closest('.scrapbook__book')?.setAttribute('data-page-turn-state', 'turning');
 
         try {
             const reducedMotion = window.matchMedia(
@@ -610,6 +613,7 @@ export class ScrapbookEngine {
         sourcePage.replaceWith(revealedPage);
 
         book.classList.add('scrapbook__book--turning');
+        book.setAttribute('data-page-turn-state', 'turning');
         book.append(layer);
 
         const rotation = forward ? -180 : 180;
@@ -671,6 +675,7 @@ export class ScrapbookEngine {
 
         layer.remove();
         book.classList.remove('scrapbook__book--turning');
+        book.setAttribute('data-page-turn-state', 'idle');
     }
 
     navigatePrevious() {
@@ -724,6 +729,7 @@ export class ScrapbookEngine {
 
         const book = document.createElement('div');
         book.className = 'scrapbook__book';
+        book.setAttribute('data-page-turn-state', 'idle');
 
         // Calculate physical paper distribution.
         if (this.mode === 'desktop') {

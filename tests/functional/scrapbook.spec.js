@@ -32,6 +32,7 @@ test('REQ-SCRAPBOOK-102 desktop memory navigation and odd final blank page', asy
 
   for (const status of statuses) {
     await next.click();
+    await expect(page.locator('.scrapbook__book')).toHaveAttribute('data-page-turn-state', 'idle', { timeout: 10_000 });
     await expect(page.locator('.scrapbook__turn-layer')).toHaveCount(0, { timeout: 10_000 });
     await expect(page.locator('.scrapbook__status')).toHaveText(status, { timeout: 10_000 });
   }
@@ -46,6 +47,7 @@ test('REQ-SCRAPBOOK-103 desktop closing spread and Escape dismissal', async ({ p
   const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4', 'Closing spread'];
   for (const status of statuses) {
     await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+    await expect(page.locator('.scrapbook__book')).toHaveAttribute('data-page-turn-state', 'idle', { timeout: 10_000 });
     await expect(page.locator('.scrapbook__turn-layer')).toHaveCount(0, { timeout: 10_000 });
     await expect(page.locator('.scrapbook__status')).toHaveText(status, { timeout: 10_000 });
   }
