@@ -622,8 +622,8 @@ export class ScrapbookEngine {
                 { transform: `rotateY(${rotation}deg)` }
             ],
             {
-                duration: 800,
-                easing: 'ease-in-out',
+                duration: 1300,
+                easing: 'cubic-bezier(0.45, 0.05, 0.35, 1)',
                 fill: 'forwards'
             }
         );
