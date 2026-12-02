@@ -949,40 +949,52 @@
 
 /* Upper-left corner. */
 .scrapbook__page:has(.scrapbook__fold--previous) {
-    --paper-outline: polygon(
-        var(--curl-cutout-x) 0,
-        100% 0,
-        100% 100%,
-        0 100%,
-        0 var(--curl-cutout-y)
-    );
+    --paper-outline: polygon(var(--curl-cutout-x) 0,
+            100% 0,
+            100% 100%,
+            0 100%,
+            0 var(--curl-cutout-y));
 }
 
 /* Upper-right corner. */
 .scrapbook__page:has(.scrapbook__fold--next) {
-    --paper-outline: polygon(
-        0 0,
-        calc(100% - var(--curl-cutout-x)) 0,
-        100% var(--curl-cutout-y),
-        100% 100%,
-        0 100%
-    );
+    --paper-outline: polygon(0 0,
+            calc(100% - var(--curl-cutout-x)) 0,
+            100% var(--curl-cutout-y),
+            100% 100%,
+            0 100%);
 }
 
 /* Both corners — mobile navigation. */
 .scrapbook__page:has(.scrapbook__fold--previous):has(.scrapbook__fold--next) {
-    --paper-outline: polygon(
-        var(--curl-cutout-x) 0,
-        calc(100% - var(--curl-cutout-x)) 0,
-        100% var(--curl-cutout-y),
-        100% 100%,
-        0 100%,
-        0 var(--curl-cutout-y)
-    );
+    --paper-outline: polygon(var(--curl-cutout-x) 0,
+            calc(100% - var(--curl-cutout-x)) 0,
+            100% var(--curl-cutout-y),
+            100% 100%,
+            0 100%,
+            0 var(--curl-cutout-y));
 }
 
 /* Apply the same outline to paper and lighting. */
 .scrapbook__paper,
 .scrapbook__segment-face .scrapbook__page::after {
     clip-path: var(--paper-outline, none);
+}
+
+/* =========================================
+   Dynamic projected parchment shadow
+   ========================================= */
+
+.scrapbook__turn-shadow {
+    position: absolute;
+
+    background: rgb(35 18 8);
+
+    opacity: 0;
+
+    border-radius: 0.15rem;
+
+    pointer-events: none;
+
+    will-change: transform, opacity, filter;
 }

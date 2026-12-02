@@ -369,6 +369,27 @@ export class ScrapbookEngine {
         }
     }
 
+    updatePaperShadow(shadow, progress, forward) {
+        const maximumOpacity = 0.55;
+        const maximumBlur = 14;
+        const maximumOffset = 16;
+
+        const lift = Math.sin(progress * Math.PI);
+        const projection = Math.cos(progress * Math.PI);
+
+        const opacity = lift * maximumOpacity;
+        const blur = 2 + lift * maximumBlur;
+        const offset = lift * maximumOffset;
+
+        shadow.style.opacity = String(opacity);
+        shadow.style.filter = `blur(${blur}px)`;
+
+        shadow.style.transform = `
+        translateY(${offset}px)
+        scaleX(${projection})
+    `;
+    }
+
     updatePaperLighting(segments, progress, forward) {
         const maximumIntensity = 0.65;
 
@@ -538,7 +559,22 @@ export class ScrapbookEngine {
         );
 
         sheet.append(segments);
-        layer.append(sheet);
+
+        // Independent projected paper shadow.
+        const shadow = document.createElement('div');
+        shadow.className = 'scrapbook__turn-shadow';
+
+        shadow.style.width = `${sheetWidth}px`;
+        shadow.style.height = `${sourceRect.height}px`;
+
+        shadow.style.top = sheet.style.top;
+        shadow.style.left = sheet.style.left;
+
+        shadow.style.transformOrigin = forward
+            ? 'left center'
+            : 'right center';
+
+        layer.append(shadow, sheet);
 
         // Prepare the next page beneath the turning sheet.
         const revealedPage = this.createSurface(
@@ -622,6 +658,12 @@ export class ScrapbookEngine {
                 forward
             );
 
+            this.updatePaperShadow(
+                shadow,
+                progress,
+                forward
+            );
+
             requestAnimationFrame(updateCurvature);
         };
 
@@ -638,6 +680,12 @@ export class ScrapbookEngine {
 
         this.updatePaperLighting(
             segments,
+            1,
+            forward
+        );
+
+        this.updatePaperShadow(
+            shadow,
             1,
             forward
         );
