@@ -39,7 +39,7 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `js/data-loader.js` provides JSON loading and basic schema validation utilities.
 - `js/object-viewer.js` provides a reusable modal viewer with loading, empty, error, and close behavior.
 - `js/debug.js` enables normalized coordinate diagnostics only when `?debug=true` is present.
-- Hotspots use normalized coordinates on the 3:2 room canvas and are independent of browser viewport dimensions.
+- Hotspots use normalized coordinates on the native 1670×941 room canvas and remain independent of browser viewport dimensions.
 
 ## Phase 3 architecture
 - `RESPONSIVE_MODE` in `js/room.js` centralizes the 1024×600 desktop threshold.
@@ -50,7 +50,7 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The production site remains a static ES module application. Testing dependencies are development-only and excluded from deployment behavior.
 
 ## Phase 3.1 stabilization
-- The approved apartment artwork uses the native 1672×941 dimensions. Hotspots use normalized coordinates on that artwork canvas and remain independent of browser viewport dimensions.
+- The approved apartment artwork is intrinsically 1670×941.
 - Mobile uses full viewport height with centered proportional artwork and permitted horizontal crop.
 - Desktop and mobile share hamburger navigation generated from enabled hotspot configuration.
 
@@ -75,3 +75,8 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The photograph viewer is a nested modal layer owned by `ScrapbookEngine`, not a competing object viewer.
 - Escape closes the photograph first, then closes the scrapbook on a subsequent Escape.
 - Missing originals fall back to the configured decorated memory image.
+
+## Stage 7 runtime
+- Node.js 24 and npm 11 are the supported local and GitHub Actions runtimes.
+- Playwright remains a development-only dependency.
+- GitHub Actions uses maintained checkout, setup-node and upload-artifact releases.

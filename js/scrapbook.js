@@ -1,11 +1,6 @@
-/**
- * Scrapbook module reserved for a later implementation phase.
- */
 const SUPPORTED_SCHEMA = 1;
-
-export function initializeScrapbook() {
-    return;
-}
+const SCRAPBOOK_TURN_DURATION_MS = 1300;
+const SCRAPBOOK_TURN_EASING = 'cubic-bezier(0.45, 0.05, 0.35, 1)';
 
 export function validateScrapbookConfig(payload) {
     if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
@@ -179,6 +174,9 @@ export class ScrapbookEngine {
      */
     cancelPageTurn() {
         this.turnId += 1;
+
+        this.container.querySelectorAll('.scrapbook__turn-layer').forEach(layer => layer.remove());
+        this.container.closest('.scrapbook__book')?.classList.remove('scrapbook__book--turning');
 
         if (this.turnAnimation) {
             this.turnAnimation.cancel();
@@ -622,8 +620,8 @@ export class ScrapbookEngine {
                 { transform: `rotateY(${rotation}deg)` }
             ],
             {
-                duration: 1300,
-                easing: 'cubic-bezier(0.45, 0.05, 0.35, 1)',
+                duration: SCRAPBOOK_TURN_DURATION_MS,
+                easing: SCRAPBOOK_TURN_EASING,
                 fill: 'forwards'
             }
         );
@@ -671,24 +669,8 @@ export class ScrapbookEngine {
 
         await animation.finished;
 
-        this.applyPaperCurvature(
-            segments,
-            sheetWidth,
-            1,
-            forward
-        );
-
-        this.updatePaperLighting(
-            segments,
-            1,
-            forward
-        );
-
-        this.updatePaperShadow(
-            shadow,
-            1,
-            forward
-        );
+        layer.remove();
+        book.classList.remove('scrapbook__book--turning');
     }
 
     navigatePrevious() {

@@ -432,14 +432,6 @@
 
 @media (max-width: 1023px),
 (max-height: 599px) {
-    .scrapbook__controls {
-        gap: 0.35rem;
-    }
-
-    .scrapbook__control {
-        min-width: 4.75rem;
-    }
-
     .scrapbook__book {
         width: 100%;
         aspect-ratio: 1 / 1;
@@ -457,12 +449,6 @@
     .scrapbook__rings {
         display: none;
     }
-}
-
-/* Phase 4.2.1 outer-edge and photograph presentation */
-.scrapbook__controls,
-.scrapbook__control {
-    display: none;
 }
 
 /* Inside covers are fabric-lined, not parchment pages. */

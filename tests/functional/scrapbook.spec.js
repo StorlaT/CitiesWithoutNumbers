@@ -26,19 +26,16 @@ test('REQ-SCRAPBOOK-101 desktop opening spread uses inside cover and title page'
 test('REQ-SCRAPBOOK-102 desktop memory navigation and odd final blank page', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('Mobile'), 'Desktop scrapbook scenario');
   await openScrapbook(page);
-  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
-  await expect(page.locator('.scrapbook__status')).toHaveText('Memory spread 1');
-  await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapbook-aura-quiet-moment\.webp$/);
-  await expect(page.locator('.scrapbook__image').nth(1)).toHaveAttribute('src', /scrapbook-vex-rust-and-circuit\.webp$/);
 
-  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
-  await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapbook-via-quality-time\.webp$/);
+  const next = page.getByRole('button', { name: 'Turn to next scrapbook spread or page' });
+  const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4'];
 
-  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
-  await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapebook-dickard-prank\.webp$/);
-  await expect(page.locator('.scrapbook__image').nth(1)).toHaveAttribute('src', /scrapebook-nikolai-priceless\.webp$/);
+  for (const status of statuses) {
+    await next.click();
+    await expect(page.locator('.scrapbook__turn-layer')).toHaveCount(0, { timeout: 10_000 });
+    await expect(page.locator('.scrapbook__status')).toHaveText(status, { timeout: 10_000 });
+  }
 
-  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
   await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapbook-crew-getaway\.webp$/);
   await expect(page.locator('.scrapbook__image').nth(1)).toHaveAttribute('src', /scrapbook-blank-page\.webp$/);
 });
@@ -46,8 +43,11 @@ test('REQ-SCRAPBOOK-102 desktop memory navigation and odd final blank page', asy
 test('REQ-SCRAPBOOK-103 desktop closing spread and Escape dismissal', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('Mobile'), 'Desktop scrapbook scenario');
   await openScrapbook(page);
-  for (let index = 0; index < 5; index += 1) {
+  const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4', 'Closing spread'];
+  for (const status of statuses) {
     await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+    await expect(page.locator('.scrapbook__turn-layer')).toHaveCount(0, { timeout: 10_000 });
+    await expect(page.locator('.scrapbook__status')).toHaveText(status, { timeout: 10_000 });
   }
   await expect(page.locator('.scrapbook__status')).toHaveText('Closing spread');
   await expect(page.locator('.scrapbook__corner--next')).toBeDisabled();

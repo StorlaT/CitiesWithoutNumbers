@@ -16,10 +16,10 @@
 
   width: min(
     100vw,
-    calc(100svh * 1672 / 941)
+    calc(100svh * 1670 / 941)
   );
 
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 1670 / 941;
 
   overflow: hidden;
   background: var(--color-ink);
@@ -28,7 +28,8 @@
 .room__background {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   user-select: none;
 }
 
@@ -73,9 +74,6 @@
 .room__hotspot:active .room__hotspot-label { opacity: 1; transform: translateY(0); }
 
 .room__hotspot--reserved { pointer-events: none; }
-
-.mobile-header,
-/* Shared apartment navigation */
 
 .mobile-header {
   position: absolute;

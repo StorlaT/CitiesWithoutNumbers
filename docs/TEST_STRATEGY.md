@@ -36,7 +36,7 @@ Serve at a project-style `/CitiesWithoutNumbers/` path and verify assets and mod
 Check image payload, module count, and layout stability. Re-run prior acceptance checks after later feature changes.
 
 ## Test architecture
-- Node.js 22 native runner for unit tests.
+- Node.js 24 native runner for unit tests.
 - Playwright for browser, integration and responsive testing.
 - Axe-core for automated accessibility rule checks.
 - Playwright visual snapshots for future approved-baseline comparisons.
@@ -70,7 +70,7 @@ Desktop Chromium, Desktop Firefox and Desktop WebKit plus Mobile Chromium and Mo
 Visual baselines require a human-reviewed, stable reference environment. Windows baselines must not be compared with Linux baselines. Existing baselines may not be automatically regenerated. Initial visual tests report pending baseline approval unless approved snapshots are present.
 
 ## Phase 3.1 stabilization coverage
-- Desktop ratio assertions use 1672 / 941, not 3:2.
+- Desktop geometry assertions use intrinsic 1670×941 dimensions and browser pixel-rounding tolerance.
 - Mobile assertions validate full-height artwork and permitted horizontal cropping.
 - Shared hamburger regression validates canvas dimensions remain unchanged when navigation expands.
 - Approved calibrated coordinates are checked against the six enabled destinations: Computer, Scrapbook, Datapad, Kitsune Sculpture, Bed and City View.
@@ -117,3 +117,14 @@ Feature: Static project foundation
 - Existing visual baseline tests skip all projects except their documented reference project until human-approved baselines exist.
 - Visual candidate tests run only in the representative Chromium or Mobile Chromium project identified by candidate type.
 - Microsoft Edge uses a local channel project and is not installed or executed by GitHub Actions Linux runners.
+
+## Stage 7 geometry validation
+- The active apartment WebP is intrinsically 1670×941.
+- Desktop CSS sizing uses 1670 / 941 and `object-fit: contain`.
+- Ratio tests verify intrinsic dimensions and browser pixel cross-multiplication with documented subpixel rounding tolerance.
+
+## Stage 7 baseline
+- Single-worker Playwright execution is retained for deterministic staged validation.
+- Desktop geometry verification uses intrinsic 1670×941 dimensions and browser pixel rounding tolerance.
+- Scrapbook closing tests wait for turn completion and temporary animation-layer removal.
+- Visual baselines are not approved or regenerated without human authorization.

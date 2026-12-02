@@ -53,15 +53,16 @@ Campaign content is kept separately in `data/*.json`. Phase 1 collections are va
 
 ## Current status
 
-**Phase 1 — Project foundation** is implemented:
+The immersive apartment and scrapbook implementation are present:
 
-- Directory structure and persistent instructions
-- Minimal room foundation page
-- Initial CSS and JavaScript modules
-- Empty campaign JSON collections
-- Planning and validation documentation
+- Desktop Journey room with calibrated, enabled hotspots
+- Journey Lite hamburger navigation and single-page scrapbook presentation
+- Physical two-page scrapbook spreads with 1300 ms page-turn animations
+- Photograph enlargement, Escape dismissal and focus restoration
+- Responsive, keyboard, accessibility and cross-browser test coverage
+- Stage 7 regression stabilization and runtime modernization in progress
 
-Interactive hotspots, the scrapbook, animations, campaign databases, and character interfaces are intentionally deferred to later roadmap phases.
+Unfinished destinations remain intentionally out of scope. Add confirmed public campaign content only; do not invent placeholder lore.
 
 ## Contribution guidelines
 
@@ -75,7 +76,7 @@ Interactive hotspots, the scrapbook, animations, campaign databases, and charact
 
 ## Experience modes
 
-Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete native 1672×941 apartment artwork, enabled point-and-click hotspots and collapsed hamburger navigation anchored over the apartment canvas.
+Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete native 1670×941 apartment artwork, enabled point-and-click hotspots and collapsed hamburger navigation anchored over the apartment canvas.
 
 All other dimensions use mobile mode. The artwork is decorative, hotspots are inactive, and an accessible hamburger menu provides enabled navigation destinations.
 
@@ -85,7 +86,7 @@ All other dimensions use mobile mode. The artwork is decorative, hotspots are in
 
 ## Testing
 
-Node.js 22 LTS is required for test tooling.
+Node.js 24 and npm 11 are required for test tooling.
 
 ```powershell
 npm ci

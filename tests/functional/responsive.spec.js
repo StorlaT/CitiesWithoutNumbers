@@ -17,8 +17,15 @@ for (const [width, height, mode] of viewports) {
     await expect(image).toBeVisible();
 
     if (mode === 'desktop') {
-      const ratio = await image.evaluate((element) => element.getBoundingClientRect().width / element.getBoundingClientRect().height);
-      expect(ratio).toBeCloseTo(1672 / 941, 3);
+      const geometry = await image.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return { width: rect.width, height: rect.height, naturalWidth: element.naturalWidth, naturalHeight: element.naturalHeight };
+      });
+      expect(geometry.naturalWidth).toBe(1670);
+      expect(geometry.naturalHeight).toBe(941);
+      const pixelDelta = Math.abs(geometry.width * 941 - geometry.height * 1670);
+      const tolerance = Math.max(26, geometry.height * 941 * 0.00012);
+      expect(pixelDelta).toBeLessThanOrEqual(tolerance);
 
       const scroll = await page.evaluate(() => ({
         x: document.documentElement.scrollWidth <= document.documentElement.clientWidth,

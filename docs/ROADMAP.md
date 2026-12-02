@@ -29,3 +29,9 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - 4.2 Physical scrapbook presentation — outer cover, rings, spine and physical material effects.
 - 4.3 Animations and interactive enhancements — page turns, opening/closing motion and swipe gestures.
 - 4.4 Final validation and documentation — comprehensive review and approved release readiness.
+
+## Stage 7 stabilization and modernization
+- 7.0 regression stabilization: in progress until the complete local suite passes; obsolete geometry and dialog expectations are to be documented only with verified evidence.
+- 7.1 runtime modernization: Node.js 24/npm 11 are supported locally and in GitHub Actions.
+- 7.2 cleanup: preserve the approved animation geometry and timing; remove only confirmed obsolete CSS and JavaScript.
+- Stage 8 hosted and manual sign-off remain pending until an authorized commit and push and explicit human visual approval.

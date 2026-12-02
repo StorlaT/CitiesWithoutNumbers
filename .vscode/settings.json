@@ -5,6 +5,15 @@
             "matchCommandLine": true
         },
         "Get-FileHash": true,
-        "Get-NetTCPConnection": true
+        "Get-NetTCPConnection": true,
+        "git remote": true,
+        "git rev-parse": true,
+        "/^node --version; npm --version; git status --porcelain=v1; git diff --stat; git diff --stat origin/main$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "npm audit": true,
+        ".github/workflows/ci.yml": true,
+        "git rev-list": true
     }
 }
