@@ -369,6 +369,28 @@ export class ScrapbookEngine {
         }
     }
 
+    updatePaperLighting(segments, progress, forward) {
+        const maximumIntensity = 0.65;
+
+        const intensity =
+            Math.sin(progress * Math.PI) * maximumIntensity;
+
+        segments.style.setProperty(
+            '--paper-light-intensity',
+            String(intensity)
+        );
+
+        segments.style.setProperty(
+            '--paper-light-front-direction',
+            forward ? '90deg' : '270deg'
+        );
+
+        segments.style.setProperty(
+            '--paper-light-back-direction',
+            forward ? '270deg' : '90deg'
+        );
+    }
+
     applyPaperCurvature(segments, sheetWidth, progress, forward) {
         const strips = segments.children;
         const segmentCount = strips.length;
@@ -594,6 +616,12 @@ export class ScrapbookEngine {
                 forward
             );
 
+            this.updatePaperLighting(
+                segments,
+                progress,
+                forward
+            );
+
             requestAnimationFrame(updateCurvature);
         };
 
@@ -604,6 +632,12 @@ export class ScrapbookEngine {
         this.applyPaperCurvature(
             segments,
             sheetWidth,
+            1,
+            forward
+        );
+
+        this.updatePaperLighting(
+            segments,
             1,
             forward
         );

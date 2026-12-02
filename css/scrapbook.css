@@ -651,37 +651,6 @@
     opacity: 0;
 }
 
-/* Reveal the underlying parchment beneath lifted corners. */
-.scrapbook__paper {
-    --curl-cutout: clamp(3.25rem, 8%, 4.5rem);
-    --curl-left-mask: linear-gradient(#000, #000);
-    --curl-right-mask: linear-gradient(#000, #000);
-
-    mask-image:
-        var(--curl-left-mask),
-        var(--curl-right-mask);
-
-    mask-composite: intersect;
-}
-
-/* Upper-left curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__fold--previous) .scrapbook__paper {
-    --curl-left-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top left,
-            transparent 0%,
-            transparent 65%,
-            rgb(0 0 0 / 50%) 68%,
-            black 71%);
-}
-
-/* Upper-right curved parchment cutout. */
-.scrapbook__page:has(.scrapbook__fold--next) .scrapbook__paper {
-    --curl-right-mask: radial-gradient(ellipse var(--curl-cutout) var(--curl-cutout) at top right,
-            transparent 0%,
-            transparent 65%,
-            rgb(0 0 0 / 50%) 68%,
-            black 71%);
-}
-
 /* =========================================
    Physical double-sided page-turn animation
    ========================================= */
@@ -919,4 +888,101 @@
 .scrapbook__page:has(.scrapbook__corner--next:focus-visible) .scrapbook__fold--next {
     filter:
         brightness(1.12) drop-shadow(0 1px 1px rgb(74 45 20 / 35%)) drop-shadow(0 2px 3px rgb(74 45 20 / 15%));
+}
+
+/* =========================================
+   Continuous curved parchment lighting
+   ========================================= */
+
+.scrapbook__turn-segments {
+    --paper-light-intensity: 0;
+    --paper-light-front-direction: 90deg;
+    --paper-light-back-direction: 270deg;
+}
+
+/* Apply lighting across the complete artwork,
+   rather than independently across each strip. */
+
+.scrapbook__segment-face .scrapbook__page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: 21;
+
+    opacity: var(--paper-light-intensity);
+
+    pointer-events: none;
+}
+
+.scrapbook__segment-face--front .scrapbook__page::after {
+    background: linear-gradient(var(--paper-light-front-direction),
+            rgb(45 25 12 / 40%) 0%,
+            rgb(65 40 20 / 20%) 45%,
+            transparent 100%);
+}
+
+.scrapbook__segment-face--back .scrapbook__page::after {
+    background: linear-gradient(var(--paper-light-back-direction),
+            rgb(45 25 12 / 40%) 0%,
+            rgb(65 40 20 / 20%) 45%,
+            transparent 100%);
+}
+
+/* =========================================
+   Physical transparency of moving parchment
+   ========================================= */
+
+.scrapbook__segment-face .scrapbook__page {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* =========================================
+   Triangular parchment corner cutouts
+   ========================================= */
+
+.scrapbook__page {
+    --curl-cutout-x: 3.3rem;
+    --curl-cutout-y: 3.3rem;
+}
+
+/* Upper-left corner. */
+.scrapbook__page:has(.scrapbook__fold--previous) {
+    --paper-outline: polygon(
+        var(--curl-cutout-x) 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 var(--curl-cutout-y)
+    );
+}
+
+/* Upper-right corner. */
+.scrapbook__page:has(.scrapbook__fold--next) {
+    --paper-outline: polygon(
+        0 0,
+        calc(100% - var(--curl-cutout-x)) 0,
+        100% var(--curl-cutout-y),
+        100% 100%,
+        0 100%
+    );
+}
+
+/* Both corners — mobile navigation. */
+.scrapbook__page:has(.scrapbook__fold--previous):has(.scrapbook__fold--next) {
+    --paper-outline: polygon(
+        var(--curl-cutout-x) 0,
+        calc(100% - var(--curl-cutout-x)) 0,
+        100% var(--curl-cutout-y),
+        100% 100%,
+        0 100%,
+        0 var(--curl-cutout-y)
+    );
+}
+
+/* Apply the same outline to paper and lighting. */
+.scrapbook__paper,
+.scrapbook__segment-face .scrapbook__page::after {
+    clip-path: var(--paper-outline, none);
 }
