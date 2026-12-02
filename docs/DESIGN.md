@@ -8,14 +8,17 @@ The experience is about discovery, exploration and the journey rather than how q
 
 ### Design Guidelines
 
-- Prioritize immersion, atmosphere and storytelling over navigation speed.
+- Prioritize immersion, atmosphere and storytelling over navigation speed within the Journey experience.
 - Interactive objects should behave like physical or digital objects within Vespor's world.
 - Animations should be deliberate, meaningful and appropriate to the object being interacted with.
 - Visual details should reinforce the world's atmosphere, character and history.
 - Each interactive object should have its own identity and interaction style.
-- Desktop and mobile visitors should receive equally immersive experiences.
-- Performance optimization should preserve the intended experience rather than unnecessarily simplify it.
-- Accessibility, reduced-motion preferences and usability must remain supported.
+- Desktop and tablet visitors should receive the full immersive Journey experience.
+- Phone visitors should receive Journey Lite, prioritizing functionality, content accessibility and touch-friendly navigation.
+- Journey Lite is not required to replicate the animations or environmental interactions of Journey.
+- Both experiences should maintain a consistent visual identity and access to campaign content.
+- Performance optimization should preserve the intended experience for each platform rather than unnecessarily simplify it.
+- Accessibility, reduced-motion preferences and usability must remain supported across both experiences.
 
 ### Design Decision Framework
 
@@ -28,6 +31,32 @@ When evaluating a feature or implementation, consider:
 - Does it respect the visitor's accessibility and usability needs?
 
 The objective is not to help visitors reach the end as quickly as possible. The objective is to make the journey worth experiencing.
+
+## Platform Experience Strategy — Journey and Journey Lite
+
+The website intentionally provides two distinct experiences based on the visitor's device and available screen space.
+
+### Journey — Desktop and Tablet
+
+Journey is the primary immersive experience.
+
+Visitors explore Vespor's apartment through environmental interaction, physical objects, meaningful animations and atmospheric storytelling.
+
+The experience prioritizes discovery and immersion over navigation speed.
+
+### Journey Lite — Phone
+
+Journey Lite prioritizes convenient access to campaign content while maintaining the website's visual identity.
+
+Phone users navigate through simplified menus and touch-friendly interfaces. Complex environmental interactions and physical simulations are not required to achieve feature parity with Journey.
+
+Journey Lite is a deliberate design strategy, not an incomplete implementation of Journey.
+
+A more immersive phone experience may be developed in the future, potentially as a dedicated mobile application.
+
+### Shared Principles
+
+Both experiences must preserve content accessibility, visual consistency, usability and reliability. Features should be designed according to the strengths and limitations of their respective platforms rather than enforcing identical presentation and interaction.
 
 ## Visual identity
 The interface combines Cyberpunk 2077 visual energy with refined Neo-Japanese noir interior design: dark leather, black lacquer, walnut, brass, cyan and magenta light, warm amber accents, restrained cyberpunk yellow, Japanese artwork, kitsune motifs, and a dense cityscape.
