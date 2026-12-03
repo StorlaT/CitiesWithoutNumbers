@@ -105,6 +105,9 @@ test('REQ-HOTSPOT-010 all approved hotspots open viewers by keyboard', async ({ 
     if (id === 'scrapbook') {
       await expect(page.getByRole('dialog', { name: 'Scrapbook' })).toBeVisible();
       await expect(page.locator('.scrapbook__book')).toBeVisible();
+    } else if (id === 'datapad') {
+      await expect(page.getByRole('dialog', { name: 'Datapad' })).toBeVisible();
+      await expect(page.locator('.viewer--datapad .datapad')).toBeVisible();
     } else if (id === 'kitsune-sculpture') {
       await expect(dialog.getByRole('heading', { name: 'Datapad' })).toBeVisible();
     } else {

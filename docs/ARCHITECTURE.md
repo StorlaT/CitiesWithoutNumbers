@@ -76,6 +76,12 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Escape closes the photograph first, then closes the scrapbook on a subsequent Escape.
 - Missing originals fall back to the configured decorated memory image.
 
+## DP-01 datapad architecture
+- `css/datapad.css` owns only the physical housing presentation.
+- `js/datapad.js` renders the reusable inactive hardware shell and is independent of future software applications.
+- `js/object-viewer.js` owns dialog lifecycle and selects the datapad shell for the existing `datapad` hotspot.
+- Future screen applications should replace or supplement `DatapadShell.render()` without changing the shared viewer lifecycle or hotspot coordinates.
+
 ## Stage 7 runtime
 - Node.js 24 and npm 11 are the supported local and GitHub Actions runtimes.
 - Playwright remains a development-only dependency.

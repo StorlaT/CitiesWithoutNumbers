@@ -20,7 +20,8 @@ test('REQ-MOBILE-001 hamburger navigation uses enabled destinations', async ({ p
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(toggle).toHaveAccessibleName('Open apartment navigation');
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Datapad' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Datapad' })).toBeVisible();
+  await expect(page.locator('.viewer--datapad .datapad')).toBeVisible();
 });
 
 test('REQ-MOBILE-002 Escape closes open mobile menu', async ({ page }) => {

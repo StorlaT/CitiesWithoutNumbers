@@ -51,3 +51,19 @@ test('REQ-A11Y-003 open object viewer is named and has no Axe violations', async
   await expect(dialog).not.toBeVisible();
   await expect(page.locator('[data-hotspot-id="scrapbook"]')).toBeFocused();
 });
+
+test('DP-01-A11Y open physical datapad has no Axe violations', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop datapad accessibility scenario');
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="datapad"]').click();
+  await expect(page.getByRole('dialog', { name: 'Datapad' })).toBeVisible();
+  await expect(page.locator('.datapad')).toBeVisible();
+
+  const results = await runAxe(page);
+  expect(results.violations).toEqual([]);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+  await expect(page.locator('[data-hotspot-id="datapad"]')).toBeFocused();
+});

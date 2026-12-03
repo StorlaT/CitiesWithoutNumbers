@@ -128,3 +128,12 @@ Feature: Static project foundation
 - Desktop geometry verification uses intrinsic 1670×941 dimensions and browser pixel rounding tolerance.
 - Scrapbook closing tests wait for turn completion and temporary animation-layer removal.
 - Visual baselines are not approved or regenerated without human authorization.
+
+## DP-01 datapad coverage
+- Datapad hotspot activation and hamburger activation.
+- Physical housing, bezel and inactive-screen DOM rendering.
+- 16:10 device proportion and desktop/mobile containment.
+- Close control, Escape dismissal and focus restoration.
+- Repeated opening and closing.
+- Automated Axe checks for the open datapad dialog.
+- Scrapbook and unrelated hotspot regressions remain part of the complete suite.

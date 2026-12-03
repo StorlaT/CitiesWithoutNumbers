@@ -1,4 +1,5 @@
 import { ScrapbookEngine } from './scrapbook.js';
+import { DatapadShell } from './datapad.js';
 
 const placeholders = {
   contacts: { title: 'Datapad', source: './data/contacts.json', key: 'contacts' },
@@ -15,6 +16,7 @@ export class ObjectViewer {
     this.previousFocus = null;
     this.loading = false;
     this.scrapbook = null;
+    this.datapad = null;
 
     this.dialog.querySelector('[data-viewer-close]').addEventListener('click', () => this.close());
     this.dialog.addEventListener('cancel', (event) => {
@@ -48,6 +50,16 @@ export class ObjectViewer {
     }
 
     this.dialog.querySelector('[data-viewer-close]').focus();
+
+    if (hotspot.id === 'datapad') {
+      this.dialog.classList.add('viewer--datapad');
+
+      if (!this.datapad) {
+        this.datapad = new DatapadShell(this.dialog.querySelector('[data-viewer-content]'));
+      }
+      this.datapad.render();
+      return;
+    }
 
     if (hotspot.contentView === 'scrapbook') {
       this.dialog.classList.add('viewer--scrapbook');
@@ -117,6 +129,7 @@ export class ObjectViewer {
       this.scrapbook.closePhotoViewer();
     }
     this.dialog.classList.remove('viewer--scrapbook');
+    this.dialog.classList.remove('viewer--datapad');
 
     if (this.dialog.open) this.dialog.close();
     else this.dialog.removeAttribute('open');

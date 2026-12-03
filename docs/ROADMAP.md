@@ -35,3 +35,11 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - 7.1 runtime modernization: Node.js 24/npm 11 are supported locally and in GitHub Actions.
 - 7.2 cleanup: preserve the approved animation geometry and timing; remove only confirmed obsolete CSS and JavaScript.
 - Stage 8 hosted and manual sign-off remain pending until an authorized commit and push and explicit human visual approval.
+
+## DP-01 physical datapad housing
+-  Physical hardware shell implemented separately from future screen applications.
+-  Datapad hotspot and hamburger navigation use the shared viewer lifecycle.
+-  An inactive landscape 16:10 device is presented with burgundy, plum, lacquer and antique-gold materials.
+-  A replaceable inline kitsune-inspired placeholder is used; no approved asset is currently available.
+-  Character records and application UI remain explicitly out of scope.
+-  Final visual approval remains a human action.
