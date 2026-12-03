@@ -1,3 +1,25 @@
+/* DP-01.1 / DP-02 physical and digital datapad presentation. */
+:root {
+  --datapad-electric-blue: #008cff;
+  --datapad-cyan: #00e5ff;
+  --datapad-cyan-highlight: #b8f7ff;
+  --datapad-inactive-surface: #061522;
+  --datapad-screen-background: #02070d;
+  --datapad-panel-background: rgb(4 18 31 / 92%);
+  --datapad-panel-border: rgb(0 229 255 / 38%);
+  --datapad-primary-text: #eafcff;
+  --datapad-secondary-text: #a6cad6;
+  --datapad-muted-text: #718c99;
+  --datapad-error: #ff4f91;
+  --datapad-success: #00ff9d;
+  --datapad-focus: #b8f7ff;
+  --datapad-space-1: 0.25rem;
+  --datapad-space-2: 0.5rem;
+  --datapad-space-3: 0.75rem;
+  --datapad-space-4: 1rem;
+  --datapad-angular-cut: 0.75rem;
+}
+
 /* DP-01.1 artwork-based physical datapad housing. */
 .viewer.viewer--datapad {
   position: fixed;
@@ -178,4 +200,186 @@
       radial-gradient(ellipse at 72% 18%, rgb(0 229 255 / 4%), transparent 24%),
       linear-gradient(145deg, #11151a 0%, #05070b 70%, #020306 100%);
   }
+}
+
+/* DP-02 hardware control and digital application shell */
+.datapad__control {
+  position: absolute;
+  z-index: 8;
+  left: 4.70%;
+  top: 49.80%;
+  width: 6.10%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.0%;
+  border: 1px solid rgb(0 140 255 / 72%);
+  border-radius: 0;
+  background: var(--datapad-inactive-surface);
+  color: var(--datapad-electric-blue);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  box-shadow: inset 0 0 0.65rem rgb(0 140 255 / 25%), 0 0 0.45rem rgb(0 229 255 / 16%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.datapad__control--active {
+  background: rgb(3 29 43 / 96%);
+  color: var(--datapad-cyan-highlight);
+  border-color: var(--datapad-cyan);
+  box-shadow: inset 0 0 0.9rem rgb(0 229 255 / 40%), 0 0 0.7rem rgb(0 229 255 / 28%);
+}
+
+.datapad__control svg,
+.datapad__lite-control svg {
+  width: 68%;
+  height: 68%;
+  pointer-events: none;
+}
+
+.datapad__lite-control {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74%;
+  max-width: 2.75rem;
+  aspect-ratio: 1;
+  padding: 18%;
+  border: 1px solid rgb(0 140 255 / 72%);
+  border-radius: 0;
+  background: var(--datapad-inactive-surface);
+  color: var(--datapad-electric-blue);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.datapad__lite-control.datapad__control--active {
+  background: rgb(3 29 43 / 96%);
+  color: var(--datapad-cyan-highlight);
+  border-color: var(--datapad-cyan);
+}
+
+@media (hover: hover) {
+  .datapad__control:hover,
+  .datapad__lite-control:hover {
+    color: var(--datapad-cyan-highlight);
+    border-color: var(--datapad-cyan);
+  }
+}
+
+.datapad__control:active,
+.datapad__lite-control:active {
+  background: rgb(0 229 255 / 18%);
+  transform: scale(0.96);
+}
+
+.datapad__control:focus-visible,
+.datapad__lite-control:focus-visible {
+  outline: 3px solid var(--datapad-focus);
+  outline-offset: 4px;
+}
+
+.datapad-app {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgb(0 140 255 / 5%) 0 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+    var(--datapad-screen-background);
+  color: var(--datapad-primary-text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.datapad-app[hidden] { display: none; }
+
+.datapad-app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--datapad-space-3);
+  min-height: 3.25rem;
+  padding: var(--datapad-space-3) var(--datapad-space-4);
+  border-bottom: 1px solid var(--datapad-panel-border);
+  background: rgb(2 12 20 / 94%);
+}
+
+.datapad-app__header h3,
+.datapad-app__header p,
+.datapad-app__panel h4,
+.datapad-app__panel p { margin: 0; }
+
+.datapad-app__header h3 {
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.datapad-app__status {
+  color: var(--datapad-secondary-text);
+  font: 0.72rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+
+.datapad-app__status span { color: var(--datapad-cyan); }
+
+.datapad-app__content {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: var(--datapad-space-4);
+  padding: var(--datapad-space-4);
+}
+
+.datapad-app__panel {
+  min-height: 7rem;
+  padding: var(--datapad-space-4);
+  border: 1px solid var(--datapad-panel-border);
+  background: var(--datapad-panel-background);
+  clip-path: polygon(0 0, calc(100% - var(--datapad-angular-cut)) 0, 100% var(--datapad-angular-cut), 100% 100%, var(--datapad-angular-cut) 100%, 0 calc(100% - var(--datapad-angular-cut)));
+}
+
+.datapad-app__panel h4 {
+  margin-bottom: var(--datapad-space-2);
+  color: var(--datapad-cyan);
+  font: 700 0.78rem/1.3 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+}
+
+.datapad-app__panel p {
+  max-width: 42rem;
+  color: var(--datapad-secondary-text);
+  font-size: clamp(0.82rem, 1.35vw, 1rem);
+  line-height: 1.55;
+}
+
+.datapad-app__navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--datapad-space-2);
+}
+
+.datapad-app__nav-button {
+  min-height: 2.75rem;
+  min-width: 11rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgb(0 229 255 / 52%);
+  border-radius: 0;
+  background: rgb(4 18 31 / 96%);
+  color: var(--datapad-primary-text);
+  font: 700 0.78rem/1 ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.datapad-app__nav-button:hover,
+.datapad-app__nav-button:focus-visible {
+  border-color: var(--datapad-cyan-highlight);
+  background: rgb(0 140 255 / 14%);
+  color: var(--datapad-cyan-highlight);
 }

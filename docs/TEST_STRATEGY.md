@@ -139,3 +139,11 @@ Feature: Static project foundation
 - Automated Axe checks for the open datapad dialog.
 - Scrapbook and unrelated hotspot regressions remain part of the complete suite.
 - Visual baselines are not approved or regenerated automatically; DP-01.1 geometry is human-reviewed.
+
+## DP-02 datapad application coverage
+- Standby activation, active home, repeated activation and viewer reset lifecycle.
+- Keyboard and pointer activation plus accessible control names and pressed state.
+- Secondary information navigation and return-home behavior.
+- Desktop Journey and Journey Lite shared application state.
+- Responsive destination preservation during portrait/landscape transitions.
+- Physical control containment and existing housing/screen geometry regressions.

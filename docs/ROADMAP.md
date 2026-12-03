@@ -43,3 +43,10 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - DP-01.2 confirmed the apartment artwork is 1670×942 and synchronized desktop geometry to that native ratio.
 - Independent home button artwork, illuminated indicators and character application UI remain out of scope.
 - Final visual approval remains a human action.
+
+## DP-02 digital application shell
+- Standby, active and reset lifecycle implemented behind the shared datapad viewer.
+- CSS-generated octagonal capacitive control uses standby, hover, focus, pressed and active states.
+- Neutral home and informational archive views establish reusable navigation and digital design tokens.
+- Journey and Journey Lite share one application state engine and preserve destinations across viewport transitions.
+- Character dossiers, biometrics, NetLink, character databases and future screen effects remain deferred.

@@ -124,6 +124,9 @@ export class ObjectViewer {
   }
 
   close() {
+    if (this.datapad) {
+      this.datapad.reset();
+    }
     if (this.scrapbook) {
       this.scrapbook.close();
       this.scrapbook.closePhotoViewer();

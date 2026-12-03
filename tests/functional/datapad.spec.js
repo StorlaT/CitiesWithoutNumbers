@@ -90,3 +90,67 @@ test('DP-01-004 mobile hamburger opens contained datapad housing', async ({ page
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('.mobile-header__menu-toggle')).toBeFocused();
 });
+
+test('DP-02-001 opens in standby and activation renders application home', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop datapad lifecycle scenario');
+  await openDesktopDatapad(page);
+
+  await expect(page.locator('.datapad__control')).toBeVisible();
+  await expect(page.locator('.datapad__control')).toHaveAccessibleName('Activate datapad');
+  await expect(page.locator('.datapad-app').first()).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).not.toBeVisible();
+
+  await page.locator('.datapad__control').click();
+  await expect(page.locator('.datapad__control')).toHaveAccessibleName('Return datapad to home');
+  await expect(page.locator('.datapad-app')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Archive Information' })).toBeVisible();
+});
+
+test('DP-02-002 navigation, return home and repeated activation are deterministic', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop datapad lifecycle scenario');
+  await openDesktopDatapad(page);
+
+  await page.locator('.datapad__control').press('Enter');
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Return to Home' })).toBeVisible();
+
+  await page.locator('.datapad__control').press(' ');
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+
+  await page.locator('.datapad__control').click();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+});
+
+test('DP-02-003 closing and reopening resets standby state', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop datapad lifecycle scenario');
+  await openDesktopDatapad(page);
+
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).not.toBeVisible();
+
+  await openDesktopDatapad(page);
+  await expect(page.locator('.datapad__control')).toHaveAccessibleName('Activate datapad');
+  await expect(page.locator('.datapad-app').first()).toBeHidden();
+});
+
+test('DP-02-004 active Journey Lite control shares application state', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Mobile datapad lifecycle scenario');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+
+  await expect(page.locator('.datapad__lite-control')).toBeVisible();
+  await page.locator('.datapad__lite-control').press('Enter');
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+});

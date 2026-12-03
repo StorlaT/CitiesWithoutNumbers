@@ -103,3 +103,11 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The production desktop canvas and intrinsic HTML dimensions now synchronize to 1670×942.
 - The one-pixel height change was the sole reproduced cause of the six responsive failures.
 - Existing normalized hotspot coordinates and boundaries remain unchanged pending separate human approval.
+
+## DP-02 digital application shell
+- `js/datapad-app.js` owns standby/active application state, destination state and neutral application DOM rendering.
+- `js/datapad.js` owns physical shell composition, normalized capacitive-control geometry and shared control activation for Journey and Journey Lite.
+- The shared application instance moves between desktop and lite screen containers during media-query transitions. It is not re-created, so destination and lifecycle state remain preserved.
+- Viewer closure calls `DatapadShell.reset()`, which clears application state and returns all controls to standby power appearance.
+- The capacitive control is a semantic button with power/home SVG geometry. It occupies normalized left-recess coordinates within the 1586×992 housing canvas; no separate button artwork is used.
+- Character dossiers, authentication, NetLink and character data remain outside DP-02.
