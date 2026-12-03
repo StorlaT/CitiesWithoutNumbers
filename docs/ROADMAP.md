@@ -37,9 +37,9 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Stage 8 hosted and manual sign-off remain pending until an authorized commit and push and explicit human visual approval.
 
 ## DP-01 physical datapad housing
--  Physical hardware shell implemented separately from future screen applications.
--  Datapad hotspot and hamburger navigation use the shared viewer lifecycle.
--  An inactive landscape 16:10 device is presented with burgundy, plum, lacquer and antique-gold materials.
--  A replaceable inline kitsune-inspired placeholder is used; no approved asset is currently available.
--  Character records and application UI remain explicitly out of scope.
--  Final visual approval remains a human action.
+- DP-01.1 implemented the approved 1586×992 physical artwork shell separately from future screen applications.
+- Datapad hotspot and hamburger navigation use the shared viewer lifecycle.
+- The inactive screen is aligned with the artwork opening and Journey Lite retains the simplified 16:10 shell.
+- DP-01.2 confirmed the apartment artwork is 1670×942 and synchronized desktop geometry to that native ratio.
+- Independent home button artwork, illuminated indicators and character application UI remain out of scope.
+- Final visual approval remains a human action.

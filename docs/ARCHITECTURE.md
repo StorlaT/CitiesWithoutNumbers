@@ -39,7 +39,8 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `js/data-loader.js` provides JSON loading and basic schema validation utilities.
 - `js/object-viewer.js` provides a reusable modal viewer with loading, empty, error, and close behavior.
 - `js/debug.js` enables normalized coordinate diagnostics only when `?debug=true` is present.
-- Hotspots use normalized coordinates on the native 1670×941 room canvas and remain independent of browser viewport dimensions.
+- Hotspots use normalized coordinates on the native 1670×942 room canvas and remain independent of browser viewport dimensions.
+- The approved apartment artwork is intrinsically 1670×942.
 
 ## Phase 3 architecture
 - `RESPONSIVE_MODE` in `js/room.js` centralizes the 1024×600 desktop threshold.
@@ -50,7 +51,7 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The production site remains a static ES module application. Testing dependencies are development-only and excluded from deployment behavior.
 
 ## Phase 3.1 stabilization
-- The approved apartment artwork is intrinsically 1670×941.
+- The approved apartment artwork is intrinsically 1670×942.
 - Mobile uses full viewport height with centered proportional artwork and permitted horizontal crop.
 - Desktop and mobile share hamburger navigation generated from enabled hotspot configuration.
 
@@ -82,7 +83,23 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `js/object-viewer.js` owns dialog lifecycle and selects the datapad shell for the existing `datapad` hotspot.
 - Future screen applications should replace or supplement `DatapadShell.render()` without changing the shared viewer lifecycle or hotspot coordinates.
 
+## DP-01.1 approved housing integration
+- `assets/datapad/datapad-housing.webp` is the native 1586×992 artwork source. Its rendered aspect ratio is 1586 / 992 (1.59879:1).
+- Pixel transparency is partly transparent/partly transparent in the WebP canvas. The visible housing reaches the full canvas width and height, so the containing image uses no crop or external margin normalization.
+- The desktop datapad screen uses normalized coordinates on the complete 1586×992 canvas: left 240 px / 15.13%, top 110 px / 11.09%, width 1256 px / 79.19%, height 750 px / 75.60%. These values provide an initial visual alignment with the screen opening and chamfer; final visual approval remains human-required.
+- Coordinates are implementation geometry, not arbitrary viewport offsets. CSS percentage values scale with the native proportion-preserving image.
+- The screen is a separate, clipped future application container beneath the independent housing image. Reflections and recess shadows remain inside that container. No character or application assets are embedded in the housing layer.
+- The approved `datapad-home-button.webp` is unavailable. No home button asset or status-indicator artwork is currently rendered. Physical button recesses and indicators remain visual elements of the housing artwork unless explicitly separated in a future asset package.
+- Journey Lite at widths below 1024 px or heights below 600 px retains the existing simplified CSS 16:10 housing and a compatible `.datapad__lite-screen` container. Detailed artwork is not forced into portrait-phone layouts.
+- Vespor portrait, emblem and nameplate assets remain deferred and are not included in the inactive screen.
+
 ## Stage 7 runtime
 - Node.js 24 and npm 11 are the supported local and GitHub Actions runtimes.
 - Playwright remains a development-only dependency.
 - GitHub Actions uses maintained checkout, setup-node and upload-artifact releases.
+
+## DP-01.2 apartment geometry stabilization
+- The committed apartment image was 1670×941; the current approved update is 1670×942.
+- The production desktop canvas and intrinsic HTML dimensions now synchronize to 1670×942.
+- The one-pixel height change was the sole reproduced cause of the six responsive failures.
+- Existing normalized hotspot coordinates and boundaries remain unchanged pending separate human approval.

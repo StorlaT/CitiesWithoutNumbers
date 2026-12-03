@@ -2,6 +2,12 @@ import { fetchJson, validateHotspots } from './data-loader.js';
 import { ObjectViewer } from './object-viewer.js';
 import { HotspotDebugMode } from './debug.js';
 
+export const APARTMENT_ARTWORK = Object.freeze({
+  width: 1670,
+  height: 942,
+  source: './assets/backgrounds/vespor-room.webp'
+});
+
 export const RESPONSIVE_MODE = Object.freeze({
   desktopMinWidth: 1024,
   desktopMinHeight: 600

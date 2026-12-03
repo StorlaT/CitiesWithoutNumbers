@@ -31,7 +31,7 @@
 
 ## Phase 3 stable requirements
 - **REQ-DESKTOP-001:** Desktop viewport widths and heights shall contain the complete apartment without normal page scrolling.
-- **REQ-DESKTOP-002:** The desktop artwork shall preserve the native 1670×941 aspect ratio and permit proportional upscaling.
+- **REQ-DESKTOP-002:** The desktop artwork shall preserve the native 1670×942 aspect ratio and permit proportional upscaling.
 - **REQ-MOBILE-001:** Mobile viewports shall use a decorative artwork header and accessible hamburger navigation.
 - **REQ-MOBILE-002:** Mobile navigation shall include only enabled hotspots and shall close after selection.
 - **REQ-RESPONSIVE-001:** Desktop mode begins at 1024 CSS pixels wide and 600 CSS pixels tall; all other dimensions use mobile mode.

@@ -22,9 +22,10 @@ for (const [width, height, mode] of viewports) {
         return { width: rect.width, height: rect.height, naturalWidth: element.naturalWidth, naturalHeight: element.naturalHeight };
       });
       expect(geometry.naturalWidth).toBe(1670);
-      expect(geometry.naturalHeight).toBe(941);
-      const pixelDelta = Math.abs(geometry.width * 941 - geometry.height * 1670);
-      const tolerance = Math.max(26, geometry.height * 941 * 0.00012);
+      expect(geometry.naturalHeight).toBe(942);
+      const pixelDelta = Math.abs(geometry.width * 942 - geometry.height * 1670);
+      // Cross-multiplication uses source-pixel units; permit at most one rendered CSS pixel.
+      const tolerance = Math.max(1, geometry.height);
       expect(pixelDelta).toBeLessThanOrEqual(tolerance);
 
       const scroll = await page.evaluate(() => ({

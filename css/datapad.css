@@ -1,11 +1,11 @@
-/* DP-01 physical datapad housing. Software UI intentionally excluded. */
+/* DP-01.1 artwork-based physical datapad housing. */
 .viewer.viewer--datapad {
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(74vw, calc(82svh * 1.6));
-  max-width: none;
+  width: min(74vw, calc(82svh * 1.59879));
   height: fit-content;
+  max-width: none;
   max-height: calc(100svh - 2rem);
   overflow: visible;
   padding: 0;
@@ -26,9 +26,7 @@
 
 .viewer.viewer--datapad .viewer__eyebrow,
 .viewer.viewer--datapad .viewer__header h2,
-.viewer.viewer--datapad .viewer__description {
-  display: none;
-}
+.viewer.viewer--datapad .viewer__description { display: none; }
 
 .viewer.viewer--datapad .viewer__close {
   width: 2.75rem;
@@ -60,107 +58,33 @@
 }
 
 .datapad {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1586 / 992;
   filter: drop-shadow(0 2.2rem 2.2rem rgb(0 0 0 / 65%));
 }
 
-.datapad__trim {
-  position: relative;
+.datapad__housing {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
   width: 100%;
   height: 100%;
-  padding: 2.1%;
-  border: 1px solid rgb(232 206 145 / 68%);
-  border-radius: 4.5% / 7.2%;
-  background:
-    linear-gradient(128deg, rgb(232 206 145 / 38%) 0%, transparent 9%, transparent 74%, rgb(114 80 33 / 65%) 100%),
-    linear-gradient(145deg, #481027 0%, #29132f 58%, #100d14 100%);
-  box-shadow:
-    inset 0 1px 1px rgb(232 206 145 / 72%),
-    inset 0 -3px 7px rgb(16 13 20 / 80%),
-    inset 0 0 0 0.28rem rgb(16 13 20 / 72%),
-    0 0.18rem 0 #100d14,
-    0 0.35rem 0 rgb(114 80 33 / 70%);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
-.datapad__body {
-  position: relative;
-  display: grid;
-  grid-template-columns: 9% 1fr;
-  width: 100%;
-  height: 100%;
-  padding: 2.2%;
-  border-radius: 3.2% / 5.4%;
-  background: linear-gradient(145deg, #17111a, #08090d 65%, #100d14);
-  box-shadow:
-    inset 0 0.08rem 0.15rem rgb(232 206 145 / 24%),
-    inset 0 -0.12rem 0.25rem rgb(0 0 0 / 85%),
-    0 0 0 0.12rem rgb(8 9 13 / 95%);
-}
-
-.datapad__side-rail {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  padding: 7% 18%;
-  border-right: 1px solid rgb(197 160 89 / 38%);
-  color: #c5a059;
-}
-
-.datapad__ornament {
-  font-size: clamp(0.45rem, 0.8vw, 0.75rem);
-  opacity: 0.78;
-}
-
-.datapad__emblem {
-  display: grid;
-  place-items: center;
-  width: 82%;
-  max-width: 3.2rem;
-  aspect-ratio: 1;
-  border: 1px solid rgb(197 160 89 / 28%);
-  border-radius: 50%;
-  color: #e8ce91;
-  filter: drop-shadow(0 1px 1px #725021);
-}
-
-.datapad__emblem svg {
-  width: 68%;
-  height: 68%;
-}
-
-.datapad__status {
-  width: clamp(0.32rem, 0.55vw, 0.5rem);
-  aspect-ratio: 1;
-  border: 1px solid rgb(232 206 145 / 55%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #9ff7ff 0%, #00e5ff 32%, #087b8d 72%);
-  box-shadow: 0 0 0.55rem rgb(0 229 255 / 72%);
-}
-
-.datapad__bezel {
-  height: 100%;
-  margin-left: 3.5%;
-  padding: 1.5%;
-  border: 1px solid rgb(232 206 145 / 18%);
-  border-radius: 2.4% / 4.3%;
-  background: linear-gradient(145deg, #1a1a1f 0%, #08090d 40%, #050608 100%);
-  box-shadow:
-    inset 0 0.12rem 0.22rem rgb(0 0 0 / 95%),
-    inset 0 -1px 1px rgb(232 206 145 / 12%),
-    0 1px 0 rgb(232 206 145 / 10%);
-}
-
+/* Screen coordinates are normalized to native housing canvas 1586×992. */
 .datapad__screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  z-index: 2;
+  left: 15.13%;
+  top: 11.09%;
+  width: 79.19%;
+  height: 75.60%;
   overflow: hidden;
-  border: 1px solid rgb(0 0 0 / 95%);
-  border-radius: 1.4% / 2.5%;
+  clip-path: polygon(3.2% 0, 96.8% 0, 100% 5.3%, 100% 94.7%, 96.8% 100%, 3.2% 100%, 0 94.7%, 0 5.3%);
   background:
     radial-gradient(ellipse at 72% 18%, rgb(0 229 255 / 4%), transparent 24%),
     linear-gradient(145deg, #11151a 0%, #05070b 70%, #020306 100%);
@@ -173,10 +97,11 @@
 .datapad__reflection {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(115deg, rgb(255 255 255 / 5%) 0%, transparent 18%, transparent 70%, rgb(0 229 255 / 3%) 100%);
+  background: linear-gradient(115deg, rgb(255 255 255 / 5%) 0%, transparent 18%, transparent 70%, rgb(0 229 255 / 3%) 100%);
   mix-blend-mode: screen;
 }
+
+.datapad__lite { display: none; }
 
 @media (max-width: 1023px), (max-height: 599px) {
   .viewer.viewer--datapad {
@@ -184,30 +109,73 @@
     max-height: calc(100svh - 1rem);
   }
 
-  .viewer.viewer--datapad .viewer__header {
-    top: -3rem;
-  }
+  .viewer.viewer--datapad .viewer__header { top: -3rem; }
 
   .datapad {
     max-height: calc(100svh - 6rem);
-  }
-
-  .datapad__trim {
-    padding: 1.7%;
-  }
-
-  .datapad__body {
-    grid-template-columns: 10% 1fr;
-    padding: 1.8%;
-  }
-
-  .datapad__emblem {
-    width: 74%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .datapad {
+    aspect-ratio: 16 / 10;
     filter: drop-shadow(0 1.2rem 1.4rem rgb(0 0 0 / 65%));
+  }
+
+  .datapad__housing,
+  .datapad__screen { display: none; }
+
+  .datapad__lite {
+    display: grid;
+    grid-template-columns: 9% 1fr;
+    width: 100%;
+    height: 100%;
+    padding: 2.1%;
+    border: 1px solid rgb(232 206 145 / 68%);
+    border-radius: 4.5% / 7.2%;
+    background:
+      linear-gradient(128deg, rgb(232 206 145 / 38%) 0%, transparent 9%, transparent 74%, rgb(114 80 33 / 65%) 100%),
+      linear-gradient(145deg, #481027 0%, #29132f 58%, #100d14 100%);
+    box-shadow:
+      inset 0 1px 1px rgb(232 206 145 / 72%),
+      inset 0 -3px 7px rgb(16 13 20 / 80%),
+      inset 0 0 0 0.28rem rgb(16 13 20 / 72%),
+      0 0.18rem 0 #100d14,
+      0 0.35rem 0 rgb(114 80 33 / 70%);
+  }
+
+  .datapad__lite-rail {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 7% 18%;
+    border-right: 1px solid rgb(197 160 89 / 38%);
+  }
+
+  .datapad__lite-status {
+    width: clamp(0.32rem, 0.55vw, 0.5rem);
+    aspect-ratio: 1;
+    border: 1px solid rgb(232 206 145 / 55%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #9ff7ff 0%, #00e5ff 32%, #087b8d 72%);
+    box-shadow: 0 0 0.55rem rgb(0 229 255 / 72%);
+  }
+
+  .datapad__lite-bezel {
+    height: 100%;
+    margin-left: 3.5%;
+    padding: 1.5%;
+    border: 1px solid rgb(232 206 145 / 18%);
+    border-radius: 2.4% / 4.3%;
+    background: linear-gradient(145deg, #1a1a1f 0%, #08090d 40%, #050608 100%);
+  }
+
+  .datapad__lite-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid rgb(0 0 0 / 95%);
+    border-radius: 1.4% / 2.5%;
+    background:
+      radial-gradient(ellipse at 72% 18%, rgb(0 229 255 / 4%), transparent 24%),
+      linear-gradient(145deg, #11151a 0%, #05070b 70%, #020306 100%);
   }
 }

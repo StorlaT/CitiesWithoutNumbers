@@ -70,7 +70,7 @@ Desktop Chromium, Desktop Firefox and Desktop WebKit plus Mobile Chromium and Mo
 Visual baselines require a human-reviewed, stable reference environment. Windows baselines must not be compared with Linux baselines. Existing baselines may not be automatically regenerated. Initial visual tests report pending baseline approval unless approved snapshots are present.
 
 ## Phase 3.1 stabilization coverage
-- Desktop geometry assertions use intrinsic 1670×941 dimensions and browser pixel-rounding tolerance.
+- Desktop geometry assertions use intrinsic 1670×942 dimensions and cross-multiplication browser pixel-rounding tolerance.
 - Mobile assertions validate full-height artwork and permitted horizontal cropping.
 - Shared hamburger regression validates canvas dimensions remain unchanged when navigation expands.
 - Approved calibrated coordinates are checked against the six enabled destinations: Computer, Scrapbook, Datapad, Kitsune Sculpture, Bed and City View.
@@ -119,21 +119,23 @@ Feature: Static project foundation
 - Microsoft Edge uses a local channel project and is not installed or executed by GitHub Actions Linux runners.
 
 ## Stage 7 geometry validation
-- The active apartment WebP is intrinsically 1670×941.
-- Desktop CSS sizing uses 1670 / 941 and `object-fit: contain`.
-- Ratio tests verify intrinsic dimensions and browser pixel cross-multiplication with documented subpixel rounding tolerance.
+- The active apartment WebP is intrinsically 1670×942.
+- Desktop CSS sizing uses 1670 / 942 and `object-fit: contain`.
+- Desktop geometry verification uses intrinsic 1670×942 dimensions and cross-multiplication rounding tolerance.
 
 ## Stage 7 baseline
 - Single-worker Playwright execution is retained for deterministic staged validation.
-- Desktop geometry verification uses intrinsic 1670×941 dimensions and browser pixel rounding tolerance.
+- Desktop geometry verification uses intrinsic 1670×942 dimensions and cross-multiplication rounding tolerance.
 - Scrapbook closing tests wait for turn completion and temporary animation-layer removal.
 - Visual baselines are not approved or regenerated without human authorization.
 
 ## DP-01 datapad coverage
-- Datapad hotspot activation and hamburger activation.
-- Physical housing, bezel and inactive-screen DOM rendering.
-- 16:10 device proportion and desktop/mobile containment.
+- Approved 1586×992 housing artwork loading and native 1586 / 992 proportion.
+- Desktop/tablet artwork containment and inactive-screen clipping.
+- Reusable screen container remains separate from the physical housing image.
+- Journey Lite 16:10 CSS mode and compatible lite-screen containment.
 - Close control, Escape dismissal and focus restoration.
 - Repeated opening and closing.
 - Automated Axe checks for the open datapad dialog.
 - Scrapbook and unrelated hotspot regressions remain part of the complete suite.
+- Visual baselines are not approved or regenerated automatically; DP-01.1 geometry is human-reviewed.

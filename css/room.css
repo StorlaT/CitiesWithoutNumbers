@@ -16,10 +16,10 @@
 
   width: min(
     100vw,
-    calc(100svh * 1670 / 941)
+    calc(100svh * 1670 / 942)
   );
 
-  aspect-ratio: 1670 / 941;
+  aspect-ratio: 1670 / 942;
 
   overflow: hidden;
   background: var(--color-ink);

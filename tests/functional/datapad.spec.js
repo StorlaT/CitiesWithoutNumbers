@@ -12,15 +12,31 @@ test('DP-01-001 desktop datapad hotspot opens physical inactive housing', async 
 
   await expect(page.locator('.viewer--datapad')).toBeVisible();
   await expect(page.locator('.datapad')).toBeVisible();
-  await expect(page.locator('.datapad__bezel')).toBeVisible();
+  await expect(page.locator('.datapad__housing')).toBeVisible();
+  await expect(page.locator('.datapad__screen')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Inactive datapad screen' })).toBeVisible();
   await expect(page.locator('[data-viewer-content]')).not.toContainText(/character|biography|dossier/i);
 
   const geometry = await page.locator('.datapad').evaluate((element) => {
     const rect = element.getBoundingClientRect();
-    return { width: rect.width, height: rect.height };
+    const housing = element.querySelector('.datapad__housing');
+    const screen = element.querySelector('.datapad__screen');
+    const housingRect = housing.getBoundingClientRect();
+    const screenRect = screen.getBoundingClientRect();
+    return {
+      width: rect.width,
+      height: rect.height,
+      housingLoaded: housing.complete && housing.naturalWidth === 1586,
+      housingContained: housingRect.left >= rect.left - 1 && housingRect.right <= rect.right + 1,
+      screenWithinHousing: screenRect.left >= housingRect.left && screenRect.right <= housingRect.right && screenRect.top >= housingRect.top && screenRect.bottom <= housingRect.bottom,
+      clipPath: getComputedStyle(screen).clipPath
+    };
   });
-  expect(geometry.width / geometry.height).toBeCloseTo(16 / 10, 2);
+  expect(geometry.width / geometry.height).toBeCloseTo(1586 / 992, 2);
+  expect(geometry.housingLoaded).toBe(true);
+  expect(geometry.housingContained).toBe(true);
+  expect(geometry.screenWithinHousing).toBe(true);
+  expect(geometry.clipPath).not.toBe('none');
 
   const scroll = await page.evaluate(() => ({
     x: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -61,7 +77,8 @@ test('DP-01-004 mobile hamburger opens contained datapad housing', async ({ page
 
   await expect(page.getByRole('dialog', { name: 'Datapad' })).toBeVisible();
   await expect(page.locator('.datapad')).toBeVisible();
-  await expect(page.locator('.datapad__screen')).toBeVisible();
+  await expect(page.locator('.datapad__lite')).toBeVisible();
+  await expect(page.locator('.datapad__lite-screen')).toBeVisible();
 
   const contained = await page.locator('.datapad').evaluate((element) => {
     const rect = element.getBoundingClientRect();

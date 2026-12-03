@@ -76,7 +76,7 @@ Unfinished destinations remain intentionally out of scope. Add confirmed public 
 
 ## Experience modes
 
-Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete native 1670×941 apartment artwork, enabled point-and-click hotspots and collapsed hamburger navigation anchored over the apartment canvas.
+Desktop mode activates at viewport widths of at least 1024 CSS pixels and heights of at least 600 CSS pixels. It shows the complete native 1670×942 apartment artwork, enabled point-and-click hotspots and collapsed hamburger navigation anchored over the apartment canvas.
 
 All other dimensions use mobile mode. The artwork is decorative, hotspots are inactive, and an accessible hamburger menu provides enabled navigation destinations.
 
