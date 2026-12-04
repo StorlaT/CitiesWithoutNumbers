@@ -1,3 +1,11 @@
+export function transitionDatapadState(state, destination = 'home', action = 'activate') {
+  if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
+  if (action === 'navigate') return { state: 'active', destination: destination === 'info' ? 'info' : 'home' };
+
+  if (state !== 'active') return { state: 'active', destination: 'home' };
+  return { state: 'active', destination: 'home' };
+}
+
 export class DatapadApp {
   constructor() {
     this.state = 'standby';
@@ -15,26 +23,25 @@ export class DatapadApp {
   }
 
   activate() {
-    if (this.state !== 'active') {
-      this.state = 'active';
-      this.destination = 'home';
-      this.render();
-      return 'active';
-    }
-    this.destination = 'home';
+    const previousState = this.state;
+    const transition = transitionDatapadState(this.state);
+    this.state = transition.state;
+    this.destination = transition.destination;
     this.render();
-    return 'home';
+    return previousState === 'active' ? 'home' : 'active';
   }
 
   navigate(destination) {
     if (this.state !== 'active') return;
-    this.destination = destination === 'info' ? 'info' : 'home';
+    const transition = transitionDatapadState(this.state, destination, 'navigate');
+    this.destination = transition.destination;
     this.render();
   }
 
   reset() {
-    this.state = 'standby';
-    this.destination = 'home';
+    const transition = transitionDatapadState(this.state, 'home', 'reset');
+    this.state = transition.state;
+    this.destination = transition.destination;
     this.elements.clear();
   }
 

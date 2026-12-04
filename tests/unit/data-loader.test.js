@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { validateHotspots, fetchJson } from '../../js/data-loader.js';
 import { getNormalizedArtworkPoint } from '../../js/debug.js';
 import { validateScrapbookConfig, getEnabledMemories, getDesktopSpreads, getMobileViews, mapDesktopSpreadToMobile, mapMobileViewToDesktop } from '../../js/scrapbook.js';
+import { transitionDatapadState } from '../../js/datapad-app.js';
+import { DATAPAD_GEOMETRY, transformLandscapeRect, transformLandscapePoint } from '../../js/datapad.js';
 
 const validPayload = {
   hotspots: [{
@@ -186,4 +188,33 @@ test('REQ-SCRAPBOOK-007 maps all seven original photographs', async () => {
   getEnabledMemories(config).forEach((memory) => {
     assert.equal(memory.fullImage?.endsWith(expected[memory.id]), true);
   });
+});
+
+test('DP-02.1-001 standby activation transitions to active home', () => {
+  assert.deepEqual(transitionDatapadState('standby'), { state: 'active', destination: 'home' });
+});
+
+test('DP-02.1-002 repeated activation remains at active home', () => {
+  assert.deepEqual(transitionDatapadState('active'), { state: 'active', destination: 'home' });
+});
+
+test('DP-02.1-003 navigation and reset preserve expected state', () => {
+  assert.deepEqual(transitionDatapadState('active', 'info', 'navigate'), { state: 'active', destination: 'info' });
+  assert.deepEqual(transitionDatapadState('active', 'info', 'reset'), { state: 'standby', destination: 'home' });
+});
+
+test('DP-02.2-001 authoritative housing geometry is preserved', () => {
+  assert.deepEqual(DATAPAD_GEOMETRY.canvas, { width: 1586, height: 992 });
+  assert.deepEqual(DATAPAD_GEOMETRY.screen, { x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 });
+  assert.deepEqual(DATAPAD_GEOMETRY.control, { x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 });
+});
+
+test('DP-02.2-002 portrait transforms derive from landscape geometry', () => {
+  assert.deepEqual(transformLandscapeRect(DATAPAD_GEOMETRY.control), {
+    x: 0.439,
+    y: 0.8745,
+    width: 0.079,
+    height: 0.079
+  });
+  assert.deepEqual(transformLandscapePoint({ x: 0.1513, y: 0.1109 }), { x: 0.1109, y: 0.8487 });
 });

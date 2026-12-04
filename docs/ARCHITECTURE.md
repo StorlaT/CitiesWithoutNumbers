@@ -111,3 +111,18 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Viewer closure calls `DatapadShell.reset()`, which clears application state and returns all controls to standby power appearance.
 - The capacitive control is a semantic button with power/home SVG geometry. It occupies normalized left-recess coordinates within the 1586×992 housing canvas; no separate button artwork is used.
 - Character dossiers, authentication, NetLink and character data remain outside DP-02.
+
+## DP-02.1 portrait Journey Lite
+- Journey Lite uses orientation-aware CSS: portrait viewports use a 2:3 CSS housing with a screen above a bottom control rail; landscape viewports retain the left control rail.
+- The datapad application moves as one DOM instance between presentation containers. State and destination remain in `DatapadApp` and are not reinitialized during orientation changes.
+- Portrait `.datapad-app__header` remains outside the scrollable `.datapad-app__content` region. The content region uses native vertical overflow and `overscroll-behavior: contain`.
+- The portrait purple capacitive control uses a 46px CSS hit target, with a smaller clipped octagonal visible surface geometry, and remains stationary below the bezel.
+- Desktop 1586×992 housing and control geometry are unchanged.
+
+## DP-02.2 unified artwork housing
+- `assets/datapad/datapad-housing.webp` is the sole physical datapad component at 1586×992.
+- Desktop and landscape tablet/lite use the native landscape orientation.
+- Portrait presentation rotates only the housing `<img>` 90 degrees counterclockwise; the application remains upright.
+- Landscape screen geometry is `{ x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 }`; landscape control geometry is `{ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 }`.
+- Counterclockwise portrait rect geometry uses `x'=y`, `y'=1-x-w`, `width'=h`, `height'=w`. Polygon points use `x'=y`, `y'=1-x`.
+- A single `.datapad__control` instance supplies standby/active power and home interaction in all modes. Obsolete CSS/mobile lite housing markup and duplicate controls were removed.

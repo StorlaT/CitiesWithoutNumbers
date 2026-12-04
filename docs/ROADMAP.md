@@ -50,3 +50,17 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Neutral home and informational archive views establish reusable navigation and digital design tokens.
 - Journey and Journey Lite share one application state engine and preserve destinations across viewport transitions.
 - Character dossiers, biometrics, NetLink, character databases and future screen effects remain deferred.
+
+## DP-02.1 portrait Journey Lite
+- Portrait orientation now uses a vertically oriented CSS housing with bottom-centred purple capacitive control.
+- Landscape Journey Lite retains the horizontal left-rail concept.
+- Application header and hardware control remain stationary while content scrolls natively.
+- Shared application state and destination persist across portrait/landscape transitions.
+- Deferred dossiers, biometrics, NetLink, character database and audio remain outside DP-02.1.
+
+## DP-02.2 unified artwork housing
+- All desktop, tablet and phone modes use `assets/datapad/datapad-housing.webp`.
+- Portrait Journey Lite derives its geometry from a 90-degree counterclockwise artwork rotation.
+- The CSS-generated Journey Lite housing and duplicate mobile control have been removed.
+- One semantic capacitive control, one application instance and one physical housing remain.
+- Character dossiers, biometric startup, NetLink and deferred screen effects remain outside scope.

@@ -147,3 +147,18 @@ Feature: Static project foundation
 - Desktop Journey and Journey Lite shared application state.
 - Responsive destination preservation during portrait/landscape transitions.
 - Physical control containment and existing housing/screen geometry regressions.
+
+## DP-02.1 portrait and stabilization coverage
+- Unit transitions cover standby activation, repeated activation, navigation and reset.
+- Portrait Journey Lite asserts vertical orientation, viewport containment, bottom control centering and 44px-equivalent touch target sizing.
+- Portrait active presentation asserts header containment and no horizontal application overflow.
+- Portrait/landscape transitions assert that the active destination remains visible and no duplicate application instance is created.
+- Desktop housing, control, panel and application geometry remain protected by existing datapad and accessibility tests.
+
+## DP-02.2 unified housing coverage
+- Exactly one housing `<img>`, one screen and one capacitive button are rendered.
+- No obsolete CSS-generated Journey Lite housing or lite control nodes are present.
+- Landscape uses the native 1586×992 artwork and approved normalized geometry.
+- Portrait uses a counterclockwise artwork rotation and transformed screen/control coordinates.
+- Purple hardware illumination remains independent from cyan application styling.
+- Orientation transitions preserve the same control and application instances.

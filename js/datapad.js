@@ -1,5 +1,25 @@
 import { DatapadApp } from './datapad-app.js';
 
+export const DATAPAD_GEOMETRY = Object.freeze({
+  canvas: Object.freeze({ width: 1586, height: 992 }),
+  screen: Object.freeze({ x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 }),
+  control: Object.freeze({ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 }),
+  screenChamfer: Object.freeze({ x: 0.032, y: 0.053 })
+});
+
+export function transformLandscapeRect(rect) {
+  return Object.freeze({
+    x: rect.y,
+    y: 1 - rect.x - rect.width,
+    width: rect.height,
+    height: rect.width
+  });
+}
+
+export function transformLandscapePoint(point) {
+  return Object.freeze({ x: point.y, y: 1 - point.x });
+}
+
 export class DatapadShell {
     constructor(container) {
         this.container = container;
@@ -10,6 +30,9 @@ export class DatapadShell {
         this.container.replaceChildren();
         if (this.modeMedia && this.handleModeChange) {
             this.modeMedia.removeEventListener('change', this.handleModeChange);
+        }
+        if (this.orientationMedia && this.handleOrientationChange) {
+            this.orientationMedia.removeEventListener('change', this.handleOrientationChange);
         }
         this.app.reset();
 
@@ -41,45 +64,24 @@ export class DatapadShell {
         this.control = control;
         this.controls = new Set([control]);
 
-        const lite = document.createElement('div');
-        lite.className = 'datapad__lite';
-
-        const liteRail = document.createElement('div');
-        liteRail.className = 'datapad__lite-rail';
-
-        const liteControl = this.createControl(true);
-        liteControl.className = 'datapad__lite-control datapad__control--standby';
-        liteRail.append(liteControl);
-        this.controls.add(liteControl);
-
-        const liteBezel = document.createElement('div');
-        liteBezel.className = 'datapad__lite-bezel';
-
-        const liteScreen = document.createElement('div');
-        liteScreen.className = 'datapad__lite-screen';
-        liteBezel.append(liteScreen);
-
         const applicationElement = this.app.createElement();
-        this.modeMedia = window.matchMedia('(max-width: 1023px), (max-height: 599px)');
-        this.handleModeChange = () => {
-            if (!applicationElement) return;
-            if (this.modeMedia.matches) liteScreen.append(applicationElement);
-            else screen.append(applicationElement);
-        };
-        this.handleModeChange();
-        this.modeMedia.addEventListener('change', this.handleModeChange);
+        screen.append(applicationElement);
 
-        lite.append(liteRail, liteBezel);
-        shell.append(housing, screen, control, lite);
+        this.orientationMedia = window.matchMedia('(orientation: portrait)');
+        this.handleOrientationChange = () => {
+            shell.dataset.orientation = this.orientationMedia.matches ? 'portrait' : 'landscape';
+        };
+        this.handleOrientationChange();
+        this.orientationMedia.addEventListener('change', this.handleOrientationChange);
+
+        shell.append(housing, screen, control);
         this.container.append(shell);
     }
 
-    createControl(isLite) {
+    createControl() {
         const control = document.createElement('button');
         control.type = 'button';
-        control.className = isLite
-            ? 'datapad__lite-control datapad__control--standby'
-            : 'datapad__control datapad__control--standby';
+        control.className = 'datapad__control datapad__control--standby';
         control.setAttribute('aria-label', 'Activate datapad');
         control.setAttribute('aria-pressed', 'false');
         control.append(this.createPowerIcon());
@@ -111,10 +113,7 @@ export class DatapadShell {
     syncControls() {
         const active = this.app.state === 'active';
         for (const control of this.controls || []) {
-            const isLite = control.classList.contains('datapad__lite-control');
-            control.className = isLite
-                ? `datapad__lite-control datapad__control--${active ? 'active' : 'standby'}`
-                : `datapad__control datapad__control--${active ? 'active' : 'standby'}`;
+            control.className = `datapad__control datapad__control--${active ? 'active' : 'standby'}`;
             control.setAttribute('aria-pressed', String(active));
             control.setAttribute('aria-label', active ? 'Return datapad to home' : 'Activate datapad');
 
@@ -149,10 +148,7 @@ export class DatapadShell {
             screen.setAttribute('aria-label', 'Inactive datapad screen');
         }
         for (const control of this.controls || []) {
-            const isLite = control.classList.contains('datapad__lite-control');
-            control.className = isLite
-                ? 'datapad__lite-control datapad__control--standby'
-                : 'datapad__control datapad__control--standby';
+            control.className = 'datapad__control datapad__control--standby';
             control.setAttribute('aria-pressed', 'false');
             control.setAttribute('aria-label', 'Activate datapad');
             const icon = control.querySelector('svg');

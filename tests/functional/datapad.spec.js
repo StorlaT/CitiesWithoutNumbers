@@ -12,24 +12,25 @@ test('DP-01-001 desktop datapad hotspot opens physical inactive housing', async 
 
   await expect(page.locator('.viewer--datapad')).toBeVisible();
   await expect(page.locator('.datapad')).toBeVisible();
-  await expect(page.locator('.datapad__housing')).toBeVisible();
+  await expect(page.locator('.datapad__housing')).toHaveCount(1);
   await expect(page.locator('.datapad__screen')).toBeVisible();
   await expect(page.getByRole('img', { name: 'Inactive datapad screen' })).toBeVisible();
   await expect(page.locator('[data-viewer-content]')).not.toContainText(/character|biography|dossier/i);
 
   const geometry = await page.locator('.datapad').evaluate((element) => {
     const rect = element.getBoundingClientRect();
-    const housing = element.querySelector('.datapad__housing');
-    const screen = element.querySelector('.datapad__screen');
-    const housingRect = housing.getBoundingClientRect();
-    const screenRect = screen.getBoundingClientRect();
+    const housingImage = element.querySelector('.datapad__housing');
+    const housing = housingImage.getBoundingClientRect();
+    const control = element.querySelector('.datapad__control').getBoundingClientRect();
+    const screenElement = element.querySelector('.datapad__screen');
+    const screen = screenElement.getBoundingClientRect();
     return {
       width: rect.width,
       height: rect.height,
-      housingLoaded: housing.complete && housing.naturalWidth === 1586,
-      housingContained: housingRect.left >= rect.left - 1 && housingRect.right <= rect.right + 1,
-      screenWithinHousing: screenRect.left >= housingRect.left && screenRect.right <= housingRect.right && screenRect.top >= housingRect.top && screenRect.bottom <= housingRect.bottom,
-      clipPath: getComputedStyle(screen).clipPath
+      housingLoaded: housingImage.complete && housingImage.naturalWidth === 1586,
+      housingContained: housing.left >= rect.left - 1 && housing.right <= rect.right + 1,
+      screenWithinHousing: screen.left >= housing.left && screen.right <= housing.right && screen.top >= housing.top && screen.bottom <= housing.bottom,
+      clipPath: getComputedStyle(screenElement).clipPath
     };
   });
   expect(geometry.width / geometry.height).toBeCloseTo(1586 / 992, 2);
@@ -77,8 +78,9 @@ test('DP-01-004 mobile hamburger opens contained datapad housing', async ({ page
 
   await expect(page.getByRole('dialog', { name: 'Datapad' })).toBeVisible();
   await expect(page.locator('.datapad')).toBeVisible();
-  await expect(page.locator('.datapad__lite')).toBeVisible();
-  await expect(page.locator('.datapad__lite-screen')).toBeVisible();
+  await expect(page.locator('.datapad__housing')).toHaveCount(1);
+  await expect(page.locator('.datapad__screen')).toBeVisible();
+  await expect(page.locator('.datapad__control')).toHaveCount(1);
 
   const contained = await page.locator('.datapad').evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -137,6 +139,75 @@ test('DP-02-003 closing and reopening resets standby state', async ({ page }, te
   await expect(page.locator('.datapad-app').first()).toBeHidden();
 });
 
+test('DP-02.1-001 portrait Journey Lite is vertically oriented and contained', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Portrait Journey Lite scenario');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+
+  const geometry = await page.locator('.datapad').evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const housing = element.querySelector('.datapad__housing').getBoundingClientRect();
+    const control = element.querySelector('.datapad__control').getBoundingClientRect();
+    const screen = element.querySelector('.datapad__screen').getBoundingClientRect();
+    return {
+      portrait: rect.height > rect.width,
+      contained: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
+      controlRecessAligned: Math.abs(control.left - rect.left - rect.width * 0.439) < rect.width * 0.02,
+      controlBelowScreen: control.top >= screen.bottom - 2,
+      controlSize: { width: control.width, height: control.height }
+    };
+  });
+
+  expect(geometry.portrait).toBe(true);
+  expect(geometry.contained).toBe(true);
+  expect(geometry.controlRecessAligned).toBe(true);
+  expect(geometry.controlBelowScreen).toBe(true);
+  expect(geometry.controlSize.width).toBeGreaterThanOrEqual(44);
+  expect(geometry.controlSize.height).toBeGreaterThanOrEqual(44);
+});
+
+test('DP-02.1-002 portrait active screen has a stationary header and no horizontal overflow', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Portrait Journey Lite scenario');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+  await page.locator('.datapad__control').press('Enter');
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+
+  const geometry = await page.locator('.datapad-app').evaluate((element) => {
+    const header = element.querySelector('.datapad-app__header').getBoundingClientRect();
+    const content = element.querySelector('.datapad-app__content');
+    return {
+      headerContained: header.left >= element.getBoundingClientRect().left && header.right <= element.getBoundingClientRect().right,
+      horizontalOverflow: content.scrollWidth <= content.clientWidth
+    };
+  });
+
+  expect(geometry.headerContained).toBe(true);
+  expect(geometry.horizontalOverflow).toBe(true);
+});
+
+test('DP-02.1-003 orientation transition preserves active destination', async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Orientation transition scenario');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+  await page.locator('.datapad__control').press('Enter');
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.locator('.datapad-app')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.locator('.datapad-app')).toHaveCount(1);
+});
+
 test('DP-02-004 active Journey Lite control shares application state', async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Mobile datapad lifecycle scenario');
   await page.setViewportSize({ width: 390, height: 844 });
@@ -144,8 +215,8 @@ test('DP-02-004 active Journey Lite control shares application state', async ({ 
   await page.locator('.mobile-header__menu-toggle').click();
   await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
 
-  await expect(page.locator('.datapad__lite-control')).toBeVisible();
-  await page.locator('.datapad__lite-control').press('Enter');
+  await expect(page.locator('.datapad__control')).toBeVisible();
+  await page.locator('.datapad__control').press('Enter');
   await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Archive Information' }).click();
