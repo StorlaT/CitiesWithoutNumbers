@@ -137,10 +137,13 @@
     max-height: calc(100svh - 1rem);
   }
 
-  .viewer.viewer--datapad .viewer__header { top: -3rem; }
+  .viewer.viewer--datapad .viewer__header {
+    top: -3rem;
+  }
 }
 
-@media (max-width: 1023px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait) {
+@media (max-width: 1023px) and (orientation: portrait),
+(max-height: 599px) and (orientation: portrait) {
   .viewer.viewer--datapad {
     width: min(94vw, calc((100svh - 5.25rem) * 992 / 1586));
     max-height: calc(100svh - 5.25rem);
@@ -150,16 +153,19 @@
     width: 100%;
     max-height: calc(100svh - 5.25rem);
     aspect-ratio: 992 / 1586;
-    container-type: size;
   }
 
   .datapad__housing {
+    position: absolute;
     left: 50%;
     top: 50%;
     right: auto;
     bottom: auto;
     width: 159.879%;
-    height: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 1586 / 992;
     object-fit: contain;
     transform: translate(-50%, -50%) rotate(-90deg);
   }
@@ -192,13 +198,25 @@
     justify-content: center;
   }
 
-  .datapad-app__header h3 { width: 100%; font-size: clamp(0.82rem, 4.4vw, 1rem); }
-  .datapad-app__status { width: 100%; }
+  .datapad-app__header h3 {
+    width: 100%;
+    font-size: clamp(0.82rem, 4.4vw, 1rem);
+  }
+
+  .datapad-app__status {
+    width: 100%;
+  }
 }
 
-@media (max-width: 1023px) and (orientation: landscape), (max-height: 599px) and (orientation: landscape) {
-  .datapad { aspect-ratio: 1586 / 992; }
-  .datapad__housing { transform: none; }
+@media (max-width: 1023px) and (orientation: landscape),
+(max-height: 599px) and (orientation: landscape) {
+  .datapad {
+    aspect-ratio: 1586 / 992;
+  }
+
+  .datapad__housing {
+    transform: none;
+  }
 }
 
 /* DP-02 hardware control and digital application shell */
@@ -286,7 +304,7 @@
   justify-content: space-between;
   gap: var(--datapad-space-3);
   min-height: 3.75rem;
-  padding: var(--datapad-space-3) 4%;
+  padding: 0.75rem 4% 0.75rem 6%;
   border-bottom: 1px solid var(--datapad-panel-border);
   background: rgb(2 12 20 / 94%);
 }
@@ -317,6 +335,10 @@
 .datapad-app__content {
   height: 100%;
   max-height: 100%;
+  min-width: 0;
+  padding: 1rem 2% 1rem 4%;
+  gap: 0.75rem;
+  box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -390,7 +412,8 @@
   color: var(--datapad-cyan-highlight);
 }
 
-@media (max-width: 1023px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait) {
+@media (max-width: 1023px) and (orientation: portrait),
+(max-height: 599px) and (orientation: portrait) {
   .datapad__control {
     left: 43.90%;
     top: 87.31%;
