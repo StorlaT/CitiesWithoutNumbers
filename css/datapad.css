@@ -52,7 +52,7 @@
   --datapad-portrait-body-size: 0.82rem;
 
   --datapad-control-symbol-landscape: 68%;
-  --datapad-control-symbol-portrait: 74%;
+  --datapad-control-symbol-portrait: 68%;
 }
 
 /* DP-01.1 artwork-based physical datapad housing. */
@@ -205,22 +205,6 @@
     top: 5.68%;
     width: 75.60%;
     height: 79.19%;
-  }
-
-  .datapad__control {
-    left: 43.90%;
-    top: 87.31%;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    min-height: 46px;
-    aspect-ratio: 1;
-    padding: 0;
-  }
-
-  .datapad__control svg {
-    width: var(--datapad-control-symbol-portrait);
-    height: var(--datapad-control-symbol-portrait);
   }
 
   .datapad-app__header {
@@ -544,13 +528,14 @@
 
   .datapad__control {
     left: 43.90%;
-    top: 87.31%;
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    min-height: 46px;
-    aspect-ratio: 1;
-    padding: 0;
+    top: 87.45%;
+    width: 12.63%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    padding: 1.60%;
   }
 
   .datapad__control svg {
