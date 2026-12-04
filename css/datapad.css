@@ -1,3 +1,6 @@
+/* DP-02.3 — Consolidated datapad stylesheet */
+/* SECTION A — Shared design system */
+
 /* DP-01.1 / DP-02 physical and digital datapad presentation. */
 :root {
   --datapad-electric-blue: #008cff;
@@ -23,6 +26,33 @@
   --datapad-control-standby: #9333ea;
   --datapad-control-purple: #bf00ff;
   --datapad-control-highlight: #f3e8ff;
+
+  --datapad-desktop-header-x: 5%;
+  --datapad-desktop-header-y: 0.75rem;
+  --datapad-desktop-content-x: 4%;
+  --datapad-desktop-content-y: 1rem;
+  --datapad-desktop-panel-gap: 0.75rem;
+  --datapad-desktop-heading-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  --datapad-desktop-body-size: clamp(0.82rem, 1.35vw, 1rem);
+
+  --datapad-landscape-header-x: 4%;
+  --datapad-landscape-header-y: 0.5rem;
+  --datapad-landscape-content-x: 4%;
+  --datapad-landscape-content-y: 0.65rem;
+  --datapad-landscape-panel-gap: 0.5rem;
+  --datapad-landscape-heading-size: 0.9rem;
+  --datapad-landscape-body-size: 0.82rem;
+
+  --datapad-portrait-header-x: 5%;
+  --datapad-portrait-header-y: 0.55rem;
+  --datapad-portrait-content-x: 5%;
+  --datapad-portrait-content-y: 0.85rem;
+  --datapad-portrait-panel-gap: 0.65rem;
+  --datapad-portrait-heading-size: clamp(0.82rem, 4.4vw, 1rem);
+  --datapad-portrait-body-size: 0.82rem;
+
+  --datapad-control-symbol-landscape: 68%;
+  --datapad-control-symbol-portrait: 74%;
 }
 
 /* DP-01.1 artwork-based physical datapad housing. */
@@ -181,14 +211,17 @@
   .datapad__control {
     left: 43.90%;
     top: 87.31%;
-    width: 46px !important;
-    height: 46px !important;
-    max-width: 46px !important;
-    max-height: 46px !important;
-    min-width: 46px !important;
-    min-height: 46px !important;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
     aspect-ratio: 1;
-    padding: 8px;
+    padding: 0;
+  }
+
+  .datapad__control svg {
+    width: var(--datapad-control-symbol-portrait);
+    height: var(--datapad-control-symbol-portrait);
   }
 
   .datapad-app__header {
@@ -252,8 +285,8 @@
 }
 
 .datapad__control svg {
-  width: 68%;
-  height: 68%;
+  width: var(--datapad-control-symbol-landscape);
+  height: var(--datapad-control-symbol-landscape);
   pointer-events: none;
 }
 
@@ -304,7 +337,7 @@
   justify-content: space-between;
   gap: var(--datapad-space-3);
   min-height: 3.75rem;
-  padding: 0.75rem 4% 0.75rem 6%;
+  padding: var(--datapad-desktop-header-y) var(--datapad-desktop-header-x);
   border-bottom: 1px solid var(--datapad-panel-border);
   background: rgb(2 12 20 / 94%);
 }
@@ -336,9 +369,13 @@
   height: 100%;
   max-height: 100%;
   min-width: 0;
-  padding: 1rem 2% 1rem 4%;
-  gap: 0.75rem;
+  width: 100%;
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: var(--datapad-desktop-content-y) var(--datapad-desktop-content-x);
+  gap: var(--datapad-desktop-panel-gap);
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
@@ -412,18 +449,53 @@
   color: var(--datapad-cyan-highlight);
 }
 
-@media (max-width: 1023px) and (orientation: portrait),
-(max-height: 599px) and (orientation: portrait) {
+/* SECTION D — Landscape Journey Lite */
+@media (max-width: 1023px) and (orientation: landscape), (max-height: 599px) and (orientation: landscape) {
+  .datapad-app__header {
+    min-height: 3.25rem;
+    padding: var(--datapad-landscape-header-y) var(--datapad-landscape-header-x);
+  }
+
+  .datapad-app__header h3 { font-size: var(--datapad-landscape-heading-size); }
+  .datapad-app__status { font-size: 0.64rem; }
+  .datapad-app__content {
+    padding: var(--datapad-landscape-content-y) var(--datapad-landscape-content-x);
+    gap: var(--datapad-landscape-panel-gap);
+  }
+  .datapad-app__panel p { font-size: var(--datapad-landscape-body-size); }
+}
+
+/* SECTION E — Portrait Journey Lite */
+@media (max-width: 1023px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait) {
+  .datapad-app__header {
+    min-height: 4.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--datapad-portrait-header-y) var(--datapad-portrait-header-x);
+  }
+
+  .datapad-app__header h3 { width: 100%; font-size: var(--datapad-portrait-heading-size); }
+  .datapad-app__status { width: 100%; }
+  .datapad-app__content {
+    padding: var(--datapad-portrait-content-y) var(--datapad-portrait-content-x);
+    gap: var(--datapad-portrait-panel-gap);
+  }
+  .datapad-app__panel p { font-size: var(--datapad-portrait-body-size); }
+
   .datapad__control {
     left: 43.90%;
     top: 87.31%;
-    width: 46px !important;
-    height: 46px !important;
-    max-width: 46px !important;
-    max-height: 46px !important;
-    min-width: 46px !important;
-    min-height: 46px !important;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
     aspect-ratio: 1;
-    padding: 8px;
+    padding: 0;
+  }
+
+  .datapad__control svg {
+    width: var(--datapad-control-symbol-portrait);
+    height: var(--datapad-control-symbol-portrait);
   }
 }

@@ -126,3 +126,11 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Landscape screen geometry is `{ x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 }`; landscape control geometry is `{ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 }`.
 - Counterclockwise portrait rect geometry uses `x'=y`, `y'=1-x-w`, `width'=h`, `height'=w`. Polygon points use `x'=y`, `y'=1-x`.
 - A single `.datapad__control` instance supplies standby/active power and home interaction in all modes. Obsolete CSS/mobile lite housing markup and duplicate controls were removed.
+
+## DP-02.3 responsive stylesheet consolidation
+- `css/datapad.css` is organized into shared design, shared hardware, desktop Journey, landscape Journey Lite, portrait Journey Lite and accessibility sections.
+- Desktop, landscape and portrait layouts use presentation-specific CSS custom properties for header, content, panel and typography spacing.
+- The application content uses a symmetric grid layout with a deliberate panel/navigation gap.
+- The portrait housing retains the approved 159.879% width and counterclockwise 90-degree artwork transform.
+- The single capacitive control has no fixed `!important` geometry overrides. Portrait control and symbol sizing are scoped to portrait media rules.
+- Obsolete separate Journey Lite markup and styling are excluded from the unified housing architecture.

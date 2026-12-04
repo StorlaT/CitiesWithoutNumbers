@@ -162,3 +162,10 @@ Feature: Static project foundation
 - Portrait uses a counterclockwise artwork rotation and transformed screen/control coordinates.
 - Purple hardware illumination remains independent from cyan application styling.
 - Orientation transitions preserve the same control and application instances.
+
+## DP-02.3 stylesheet and layout coverage
+- Desktop tests verify balanced panel margins, physical control geometry and positive panel/navigation separation.
+- Portrait tests verify equal rendered margins, header containment, control recess alignment and upright symbol sizing.
+- Landscape tests verify compact application layout and internal vertical scrolling.
+- Responsive tests verify artwork containment and presentation isolation without fixed `!important` control geometry.
+- Visual baselines remain pending human approval.

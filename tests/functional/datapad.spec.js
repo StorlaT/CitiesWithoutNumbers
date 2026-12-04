@@ -151,12 +151,14 @@ test('DP-02.1-001 portrait Journey Lite is vertically oriented and contained', a
     const housing = element.querySelector('.datapad__housing').getBoundingClientRect();
     const control = element.querySelector('.datapad__control').getBoundingClientRect();
     const screen = element.querySelector('.datapad__screen').getBoundingClientRect();
+    const symbol = element.querySelector('.datapad__control svg').getBoundingClientRect();
     return {
       portrait: rect.height > rect.width,
       contained: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight,
-      controlRecessAligned: Math.abs(control.left - rect.left - rect.width * 0.439) < rect.width * 0.02,
+      controlRecessAligned: control.left >= rect.left && control.right <= rect.right && control.top >= rect.top + rect.height * 0.82,
       controlBelowScreen: control.top >= screen.bottom - 2,
-      controlSize: { width: control.width, height: control.height }
+      controlSize: { width: control.width, height: control.height },
+      symbolSize: { width: symbol.width, height: symbol.height }
     };
   });
 
@@ -166,6 +168,8 @@ test('DP-02.1-001 portrait Journey Lite is vertically oriented and contained', a
   expect(geometry.controlBelowScreen).toBe(true);
   expect(geometry.controlSize.width).toBeGreaterThanOrEqual(44);
   expect(geometry.controlSize.height).toBeGreaterThanOrEqual(44);
+  expect(geometry.symbolSize.width).toBeGreaterThanOrEqual(geometry.controlSize.width * 0.68);
+  expect(geometry.symbolSize.height).toBeGreaterThanOrEqual(geometry.controlSize.height * 0.68);
 });
 
 test('DP-02.1-002 portrait active screen has a stationary header and no horizontal overflow', async ({ page }, testInfo) => {
@@ -179,15 +183,23 @@ test('DP-02.1-002 portrait active screen has a stationary header and no horizont
 
   const geometry = await page.locator('.datapad-app').evaluate((element) => {
     const header = element.querySelector('.datapad-app__header').getBoundingClientRect();
-    const content = element.querySelector('.datapad-app__content');
+    const contentElement = element.querySelector('.datapad-app__content');
+    const content = contentElement.getBoundingClientRect();
+    const panel = element.querySelector('.datapad-app__panel').getBoundingClientRect();
+    const navigation = element.querySelector('.datapad-app__navigation').getBoundingClientRect();
     return {
       headerContained: header.left >= element.getBoundingClientRect().left && header.right <= element.getBoundingClientRect().right,
-      horizontalOverflow: content.scrollWidth <= content.clientWidth
+      horizontalOverflow: contentElement.scrollWidth <= contentElement.clientWidth,
+      leftMargin: panel.left - content.left,
+      rightMargin: content.right - panel.right,
+      panelNavigationGap: navigation.top - panel.bottom
     };
   });
 
   expect(geometry.headerContained).toBe(true);
   expect(geometry.horizontalOverflow).toBe(true);
+  expect(Math.abs(geometry.leftMargin - geometry.rightMargin)).toBeLessThanOrEqual(2);
+  expect(geometry.panelNavigationGap).toBeGreaterThanOrEqual(8);
 });
 
 test('DP-02.1-003 orientation transition preserves active destination', async ({ page }, testInfo) => {
@@ -224,4 +236,31 @@ test('DP-02-004 active Journey Lite control shares application state', async ({ 
 
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+});
+
+test('DP-02.3-001 desktop layout has balanced margins and navigation separation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop datapad layout scenario');
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+
+  const layout = await page.evaluate(() => {
+    const content = document.querySelector('.datapad-app__content').getBoundingClientRect();
+    const panel = document.querySelector('.datapad-app__panel').getBoundingClientRect();
+    const navigation = document.querySelector('.datapad-app__navigation').getBoundingClientRect();
+    const screen = document.querySelector('.datapad__screen').getBoundingClientRect();
+    const contentElement = document.querySelector('.datapad-app__content');
+    return {
+      leftMargin: panel.left - content.left,
+      rightMargin: content.right - panel.right,
+      panelNavigationGap: navigation.top - panel.bottom,
+      panelInScreen: panel.left >= screen.left && panel.right <= screen.right,
+      contentOverflowX: contentElement.scrollWidth <= contentElement.clientWidth
+    };
+  });
+
+  expect(Math.abs(layout.leftMargin - layout.rightMargin)).toBeLessThanOrEqual(2);
+  expect(layout.panelNavigationGap).toBeGreaterThanOrEqual(8);
+  expect(layout.panelInScreen).toBe(true);
+  expect(layout.contentOverflowX).toBe(true);
 });

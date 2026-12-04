@@ -64,3 +64,10 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - The CSS-generated Journey Lite housing and duplicate mobile control have been removed.
 - One semantic capacitive control, one application instance and one physical housing remain.
 - Character dossiers, biometric startup, NetLink and deferred screen effects remain outside scope.
+
+## DP-02.3 responsive stylesheet consolidation
+- Datapad CSS is separated into shared design, hardware, desktop, landscape and portrait sections.
+- Desktop, portrait and landscape layout values are independently configurable through scoped custom properties.
+- Desktop and portrait panel margins, header spacing and panel/navigation spacing have been stabilized.
+- Unified portrait control geometry and symbol sizing no longer rely on duplicate rules or `!important` declarations.
+- Further dossier, biometric, NetLink and character functionality remains deferred.
