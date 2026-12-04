@@ -45,7 +45,7 @@
 
   --datapad-portrait-header-x: 5%;
   --datapad-portrait-header-y: 0.55rem;
-  --datapad-portrait-content-x: 5%;
+  --datapad-portrait-content-x: 3%;
   --datapad-portrait-content-y: 0.85rem;
   --datapad-portrait-panel-gap: 0.65rem;
   --datapad-portrait-heading-size: clamp(0.82rem, 4.4vw, 1rem);
@@ -143,7 +143,7 @@
   width: 79.19%;
   height: 75.60%;
   overflow: hidden;
-  clip-path: polygon(3.2% 0, 96.8% 0, 100% 5.3%, 100% 94.7%, 96.8% 100%, 3.2% 100%, 0 94.7%, 0 5.3%);
+  clip-path: none;
   background:
     radial-gradient(ellipse at 72% 18%, rgb(0 229 255 / 4%), transparent 24%),
     linear-gradient(145deg, #11151a 0%, #05070b 70%, #020306 100%);
@@ -205,7 +205,6 @@
     top: 5.68%;
     width: 75.60%;
     height: 79.19%;
-    clip-path: polygon(0 3.2%, 5.3% 0, 94.7% 0, 100% 3.2%, 100% 96.8%, 94.7% 100%, 5.3% 100%, 0 96.8%);
   }
 
   .datapad__control {
@@ -453,10 +452,15 @@
 @media (min-width: 1024px) and (min-height: 600px) {
 
   .datapad__screen {
-    top: 13%;
-    width: 77.70%;
-    height: 73.69%;
+    left: 14%;
+    top: 11.09%;
+    width: 80.32%;
+    height: 76.60%;
     background: var(--datapad-screen-background);
+  }
+
+  .datapad-app {
+    inset: 2.493% 1.855% 1.305% 1.407%;
   }
 
   .datapad-app__header {
@@ -500,6 +504,18 @@
 /* SECTION E — Portrait Journey Lite */
 @media (max-width: 1023px) and (orientation: portrait),
 (max-height: 599px) and (orientation: portrait) {
+  .datapad__screen {
+    left: 11.09%;
+    top: 5.68%;
+    width: 76.60%;
+    height: 80.32%;
+    background: var(--datapad-screen-background);
+  }
+
+  .datapad-app {
+    inset: 1.855% 1.305% 1.407% 2.493%;
+  }
+
   .datapad-app__header {
     min-height: 4.25rem;
     flex-direction: column;
@@ -540,5 +556,20 @@
   .datapad__control svg {
     width: var(--datapad-control-symbol-portrait);
     height: var(--datapad-control-symbol-portrait);
+  }
+
+  .datapad-app {
+    outline: 2px solid lime;
+    outline-offset: -2px;
+  }
+
+  .datapad-app__content {
+    outline: 2px solid red;
+    outline-offset: -2px;
+  }
+
+  .datapad-app__panel {
+    outline: 2px solid yellow;
+    outline-offset: -2px;
   }
 }
