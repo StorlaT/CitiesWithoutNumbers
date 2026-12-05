@@ -240,15 +240,6 @@
   touch-action: manipulation;
 }
 
-.datapad__control--active {
-  background: rgb(38 8 56 / 96%);
-  color: var(--datapad-control-highlight);
-  border-color: var(--datapad-control-purple);
-  box-shadow:
-    inset 0 0 0.9rem rgb(191 0 255 / 40%),
-    0 0 0.7rem rgb(191 0 255 / 28%);
-}
-
 .datapad__control svg {
   width: var(--datapad-control-symbol-landscape);
   height: var(--datapad-control-symbol-landscape);
@@ -269,6 +260,11 @@
 .datapad__control:active,
 .datapad__control.datapad__control--pressing {
   background: rgb(191 0 255 / 30%);
+  color: var(--datapad-control-highlight);
+  border-color: #d946ef;
+  box-shadow:
+    inset 0 0 1rem rgb(191 0 255 / 55%),
+    0 0 0.8rem rgb(191 0 255 / 35%);
   transform: scale(0.96);
 }
 
