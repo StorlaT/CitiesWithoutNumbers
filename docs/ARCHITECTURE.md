@@ -159,3 +159,10 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Character data uses individual JSON records with a centralized index. `data/characters.json` is currently empty and requires migration/compatibility assessment in DP-03.1.
 - Vespor portrait, emblem and nameplate assets exist; Aura Personal Archives artwork is not established.
 - The approved architecture and schema are documented in dedicated Personal Archives documents.
+
+## DP-03.1 character data implementation
+- `schemas/personal-archives-directory.schema.json` and `schemas/personal-archives-file.schema.json` define machine-readable schema structure using JSON Schema 2020-12.
+- `js/personal-archives-validator.js` provides dependency-free structural and cross-record validation with stable diagnostics and input immutability.
+- `data/characters.json` remains an empty, schema-versioned compatibility directory.
+- Synthetic fixtures and unit tests are isolated beneath `tests/fixtures/personal-archives/` and `tests/unit/personal-archives.test.js`.
+- No application shell, renderer, controller, populated character record or visible datapad behavior was introduced.

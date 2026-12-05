@@ -85,3 +85,10 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Existing Vespor portrait, emblem and nameplate assets require implementation-phase validation.
 - Aura lacks an established Personal Archives artwork set.
 - The approved implementation sequence is DP-03.1 through DP-03.10, followed by DP-04.
+
+## DP-03.1 character data schema implementation and validation
+- Machine-readable directory and Personal File JSON Schemas are implemented under `schemas/`.
+- Reusable dependency-free validation utilities and diagnostics are implemented in `js/personal-archives-validator.js`.
+- The production directory remains empty and schema-versioned; no Vespor or Aura campaign records are populated.
+- Synthetic fixtures and unit tests cover statuses, subsections, integrity, artwork, boundaries and privacy-safe diagnostics.
+- DP-03.1 remains implementation-complete pending product-owner acceptance and human regression review.

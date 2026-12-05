@@ -81,3 +81,10 @@ Personal Archives is a datapad application with a centralized Character Director
 - `docs/PERSONAL_ARCHIVES_TRACEABILITY.md`
 
 No production Personal Archives component or character record is implemented by DP-03.0.
+
+## DP-03.1 implemented character data foundations
+- The centralized directory and Personal File structures have machine-readable JSON Schema definitions.
+- Reusable dependency-free validation covers directory entries, Personal Files, statuses, sections, structured content and cross-record integrity.
+- `data/characters.json` remains compatible and empty.
+- Synthetic fixtures do not contain production campaign information.
+- Application rendering and populated character records remain deferred.

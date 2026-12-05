@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personal-archives-file.schema.json",
+  "title": "Personal Archives Personal File",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "displayName", "artwork", "identity", "profileSummary", "sections", "sectionContent"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/definitions/identifier" },
+    "displayName": { "type": "string", "pattern": "\\S" },
+    "artwork": { "$ref": "#/definitions/artwork" },
+    "identity": { "$ref": "#/definitions/identity" },
+    "profileSummary": { "$ref": "#/definitions/statusEnvelope" },
+    "sections": { "$ref": "#/definitions/sectionConfiguration" },
+    "sectionContent": { "$ref": "#/definitions/sectionContent" },
+    "systemExtensions": { "$ref": "#/definitions/systemExtensions" }
+  },
+  "definitions": {
+    "identifier": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "minLength": 1 },
+    "artworkReference": { "type": "string", "pattern": "^assets/[A-Za-z0-9_./-]+\\.webp$" },
+    "artwork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "portrait": { "$ref": "#/definitions/artworkReference" },
+        "identityMark": { "$ref": "#/definitions/artworkReference" },
+        "nameplate": { "$ref": "#/definitions/artworkReference" }
+      }
+    },
+    "statusEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["available", "incomplete", "missing", "unknown", "withheld", "none", "not-applicable"] },
+        "value": {}
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "available" } }, "required": ["status"] }, "then": { "required": ["value"] } },
+        { "if": { "properties": { "status": { "enum": ["missing", "unknown", "withheld", "none", "not-applicable"] } }, "required": ["status"] }, "then": { "not": { "required": ["value"] } } }
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "pronouns", "occupation", "profileSummary"],
+      "properties": {
+        "name": { "$ref": "#/definitions/statusEnvelope" },
+        "aliases": { "$ref": "#/definitions/statusEnvelope" },
+        "age": { "$ref": "#/definitions/statusEnvelope" },
+        "dateOfBirth": { "$ref": "#/definitions/statusEnvelope" },
+        "pronouns": { "$ref": "#/definitions/statusEnvelope" },
+        "height": { "$ref": "#/definitions/statusEnvelope" },
+        "heritage": { "$ref": "#/definitions/statusEnvelope" },
+        "occupation": { "$ref": "#/definitions/statusEnvelope" },
+        "specializations": { "$ref": "#/definitions/statusEnvelope" },
+        "affiliations": { "$ref": "#/definitions/statusEnvelope" },
+        "residence": { "$ref": "#/definitions/statusEnvelope" },
+        "profileSummary": { "$ref": "#/definitions/statusEnvelope" }
+      }
+    },
+    "sectionConfiguration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personal-dossier"],
+      "properties": {
+        "personal-dossier": { "$ref": "#/definitions/mandatorySection" },
+        "personal-history": { "$ref": "#/definitions/optionalSection" },
+        "competencies": { "$ref": "#/definitions/optionalSection" },
+        "augmentations": { "$ref": "#/definitions/optionalSection" },
+        "equipment": { "$ref": "#/definitions/optionalSection" },
+        "connections": { "$ref": "#/definitions/optionalSection" },
+        "personal-notes": { "$ref": "#/definitions/optionalSection" },
+        "photographs": { "$ref": "#/definitions/optionalSection" }
+      }
+    },
+    "mandatorySection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": { "enabled": { "const": true } }
+    },
+    "optionalSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": { "enabled": { "type": "boolean" } }
+    },
+    "sectionContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "personal-dossier": { "type": "object" },
+        "personal-history": { "$ref": "#/definitions/statusCollection" },
+        "competencies": { "$ref": "#/definitions/statusCollection" },
+        "augmentations": { "$ref": "#/definitions/statusCollection" },
+        "equipment": { "$ref": "#/definitions/statusCollection" },
+        "connections": { "$ref": "#/definitions/statusCollection" },
+        "personal-notes": { "$ref": "#/definitions/statusCollection" },
+        "photographs": { "$ref": "#/definitions/statusCollection" }
+      }
+    },
+    "statusCollection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["available", "incomplete", "missing", "unknown", "withheld", "none", "not-applicable"] },
+        "value": { "type": "array" }
+      }
+    },
+    "systemExtensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["systemId", "properties"],
+      "properties": {
+        "systemId": { "type": "string", "pattern": "\\S" },
+        "properties": { "type": "object" }
+      }
+    }
+  }
+}

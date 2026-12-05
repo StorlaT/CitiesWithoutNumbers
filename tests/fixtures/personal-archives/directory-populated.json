@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "ember-test",
+      "displayName": "Ember Test",
+      "identityMark": "assets/datapad/characters/ember-test/emblem.webp",
+      "personalFile": "data/characters/ember-test.json",
+      "published": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "halcyon-test",
+      "displayName": "Halcyon Test",
+      "personalFile": "data/characters/halcyon-test.json",
+      "published": true,
+      "displayOrder": 2
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "personal-archives-directory.schema.json",
+  "title": "Personal Archives Character Directory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "characters"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "characters": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entry" }
+    }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "personalFile", "published", "displayOrder"],
+      "properties": {
+        "id": { "$ref": "#/definitions/identifier" },
+        "displayName": { "type": "string", "pattern": "\\S" },
+        "identityMark": { "type": "string", "pattern": "^assets/datapad/characters/[a-z0-9][a-z0-9-]*?/emblem\\.webp$" },
+        "personalFile": { "type": "string", "pattern": "^data/characters/[a-z0-9][a-z0-9-]*\\.json$" },
+        "published": { "type": "boolean" },
+        "displayOrder": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "identifier": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "minLength": 1 }
+  }
+}

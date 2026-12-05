@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "ember-test",
+  "displayName": "Ember Test",
+  "artwork": {
+    "portrait": "assets/datapad/characters/ember-test/portrait.webp",
+    "identityMark": "assets/datapad/characters/ember-test/emblem.webp",
+    "nameplate": "assets/datapad/characters/ember-test/nameplate.webp"
+  },
+  "identity": {
+    "name": { "status": "available", "value": "Ember Test" },
+    "aliases": { "status": "available", "value": ["Ember"] },
+    "age": { "status": "available", "value": 30 },
+    "dateOfBirth": { "status": "incomplete", "value": { "year": 2096, "month": 4 } },
+    "pronouns": { "status": "available", "value": "they/them" },
+    "height": { "status": "available", "value": { "centimeters": 180 } },
+    "heritage": { "status": "withheld" },
+    "occupation": { "status": "available", "value": "Synthetic Coordinator" },
+    "specializations": { "status": "available", "value": ["Systems"] },
+    "affiliations": { "status": "available", "value": ["Synthetic Archive"] },
+    "residence": { "status": "none" },
+    "profileSummary": { "status": "available", "value": ["Fictional validation fixture."] }
+  },
+  "sections": {
+    "personal-dossier": { "enabled": true },
+    "personal-history": { "enabled": true },
+    "competencies": { "enabled": true },
+    "augmentations": { "enabled": true },
+    "equipment": { "enabled": true },
+    "connections": { "enabled": true },
+    "personal-notes": { "enabled": true },
+    "photographs": { "enabled": true }
+  },
+  "sectionContent": {
+    "personal-dossier": {},
+    "personal-history": { "narrative": { "status": "available", "value": ["Synthetic background."] }, "events": { "status": "available", "value": [{ "id": "fixture-event", "title": "Fixture Event", "date": { "year": 2096 }, "description": ["Synthetic event description."], "photographs": [] }] } },
+    "competencies": { "status": "available", "value": [{ "id": "fixture-competency", "name": "Validation", "category": "Systems", "description": "Synthetic competency.", "specializations": ["Schema"] }] },
+    "augmentations": { "status": "none" },
+    "equipment": { "status": "available", "value": [{ "id": "fixture-equipment", "name": "Test Terminal", "category": "Tool", "description": "Synthetic equipment.", "quantity": 1, "technicalSpecifications": { "fixture": true } }] },
+    "connections": { "status": "available", "value": [{ "id": "fixture-connection", "name": "Halcyon Test", "relationship": "Colleague", "organization": "Synthetic Archive", "description": "Synthetic relationship.", "personalFileReference": "halcyon-test" }] },
+    "personal-notes": { "status": "available", "value": [{ "id": "fixture-note", "title": "Fixture Note", "date": { "year": 2096 }, "author": "Synthetic Author", "narrative": ["Synthetic observation."], "category": "Test" }] },
+    "photographs": { "status": "available", "value": [{ "id": "fixture-photo", "photograph": "assets/scrapbook/synthetic-test.webp", "thumbnail": "assets/scrapbook/synthetic-test-thumbnail.webp", "caption": "Synthetic photograph", "description": "A fictional test scene.", "alt": "Synthetic fictional test scene.", "scrapbookReference": "synthetic-test" }] }
+  },
+  "systemExtensions": { "systemId": "synthetic-system", "properties": { "fixtureRating": "optional" } }
+}

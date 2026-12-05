@@ -185,3 +185,9 @@ Feature: Static project foundation
 - The baseline unit suite and complete configured browser suite establish that documentation-only work does not regress existing behavior.
 - Future phases require unit schema validation, functional directory/file navigation, responsive layout, Axe accessibility and six-browser integration coverage.
 - Traceability is maintained through stable `PA-REQ-*` identifiers and `DP-03.1` through `DP-03.10` phase mappings.
+
+## DP-03.1 schema validation coverage
+- Unit tests validate an empty and populated directory, minimal and complete Personal Files, status combinations and all optional subsections.
+- Negative coverage includes unsupported schemas, identifiers, publication values, section configuration, dates, measurements, quantities, references and withheld values.
+- Cross-record tests validate duplicate IDs, identity/name consistency, published references and optional asset availability.
+- Synthetic fixtures are excluded from the production directory and contain no campaign character information.

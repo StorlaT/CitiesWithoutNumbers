@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "halcyon-test",
+  "displayName": "Halcyon Test",
+  "artwork": {},
+  "identity": {
+    "name": { "status": "available", "value": "Halcyon Test" },
+    "aliases": { "status": "incomplete", "value": ["Halcyon"] },
+    "age": { "status": "missing" },
+    "pronouns": { "status": "unknown" },
+    "occupation": { "status": "withheld" },
+    "profileSummary": { "status": "incomplete", "value": ["Partial synthetic profile."] }
+  },
+  "sections": {
+    "personal-dossier": { "enabled": true },
+    "personal-history": { "enabled": true },
+    "competencies": { "enabled": false },
+    "augmentations": { "enabled": true },
+    "equipment": { "enabled": true },
+    "connections": { "enabled": false },
+    "personal-notes": { "enabled": true },
+    "photographs": { "enabled": false }
+  },
+  "sectionContent": {
+    "personal-dossier": {},
+    "personal-history": { "narrative": { "status": "missing" } },
+    "augmentations": { "status": "none" },
+    "equipment": { "status": "missing" },
+    "personal-notes": { "status": "missing" }
+  }
+}
