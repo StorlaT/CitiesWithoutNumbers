@@ -71,3 +71,13 @@
 - **REQ-DP025-004:** Datapad state and destination shall survive responsive transitions without recreating the application instance.
 - **REQ-DP025-005:** Scrapbook reading position and active shared-viewer ownership shall survive resizing when the scrapbook remains active.
 - **REQ-DP025-006:** Obsolete data and scrapbook requests shall not overwrite an active replacement viewer after close or reopening.
+
+## DP-03 Personal Archives requirements
+Personal Archives is a datapad application with a centralized Character Directory and data-driven Personal Files. Personal Dossier is mandatory; other subsections are independently configurable. The formal requirements, schema and implementation plan are authoritative in:
+- `docs/PERSONAL_ARCHIVES_REQUIREMENTS.md`
+- `docs/PERSONAL_ARCHIVES_SCHEMA.md`
+- `docs/PERSONAL_ARCHIVES_ARCHITECTURE.md`
+- `docs/PERSONAL_ARCHIVES_IMPLEMENTATION_PLAN.md`
+- `docs/PERSONAL_ARCHIVES_TRACEABILITY.md`
+
+No production Personal Archives component or character record is implemented by DP-03.0.

@@ -86,12 +86,10 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 ## DP-01.1 approved housing integration
 - `assets/datapad/datapad-housing.webp` is the native 1586×992 artwork source. Its rendered aspect ratio is 1586 / 992 (1.59879:1).
 - Pixel transparency is partly transparent/partly transparent in the WebP canvas. The visible housing reaches the full canvas width and height, so the containing image uses no crop or external margin normalization.
-- The desktop datapad screen uses normalized coordinates on the complete 1586×992 canvas: left 240 px / 15.13%, top 110 px / 11.09%, width 1256 px / 79.19%, height 750 px / 75.60%. These values provide an initial visual alignment with the screen opening and chamfer; final visual approval remains human-required.
-- Coordinates are implementation geometry, not arbitrary viewport offsets. CSS percentage values scale with the native proportion-preserving image.
-- The screen is a separate, clipped future application container beneath the independent housing image. Reflections and recess shadows remain inside that container. No character or application assets are embedded in the housing layer.
-- The approved `datapad-home-button.webp` is unavailable. No home button asset or status-indicator artwork is currently rendered. Physical button recesses and indicators remain visual elements of the housing artwork unless explicitly separated in a future asset package.
-- Journey Lite at widths below 1024 px or heights below 600 px retains the existing simplified CSS 16:10 housing and a compatible `.datapad__lite-screen` container. Detailed artwork is not forced into portrait-phone layouts.
-- Vespor portrait, emblem and nameplate assets remain deferred and are not included in the inactive screen.
+- The desktop datapad screen uses normalized coordinates on the complete 1586×992 canvas, but implementation-authoritative values are maintained in `css/datapad.css` and `js/datapad.js`, not inferred from historical DP-01.1 proposals.
+- The approved current screen is rectangular and is masked by the original housing artwork; it is not restored by a screen chamfer clip-path.
+- The unified housing uses no separate Journey Lite housing markup or duplicate control instances.
+- Vespor portrait, emblem and nameplate assets exist and are not used in the inactive datapad housing; they require Personal Archives integration decisions and no DP-03.0 production implementation.
 
 ## Stage 7 runtime
 - Node.js 24 and npm 11 are the supported local and GitHub Actions runtimes.
@@ -116,7 +114,7 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Journey Lite uses orientation-aware CSS: portrait viewports use a 2:3 CSS housing with a screen above a bottom control rail; landscape viewports retain the left control rail.
 - The datapad application moves as one DOM instance between presentation containers. State and destination remain in `DatapadApp` and are not reinitialized during orientation changes.
 - Portrait `.datapad-app__header` remains outside the scrollable `.datapad-app__content` region. The content region uses native vertical overflow and `overscroll-behavior: contain`.
-- The portrait purple capacitive control uses a 46px CSS hit target, with a smaller clipped octagonal visible surface geometry, and remains stationary below the bezel.
+- The portrait visible control remains proportional and octagonal. DP-02.5 separated it from a centred 44 × 44 CSS-pixel semantic hit area so narrow portraits preserve target usability.
 - Desktop 1586×992 housing and control geometry are unchanged.
 
 ## DP-02.2 unified artwork housing
@@ -154,3 +152,10 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Product-owner visual approval, physical-device acceptance and final DP-02.5 certification were granted on 2026-12-04.
 - Automated testing is technical evidence only; product-owner acceptance is the separate authorization for phase closure.
 - DP-02.5 visual evidence and approved presentations are accepted. DP-03 remains blocked until explicit separate authorization.
+
+## DP-03.0 Personal Archives architecture readiness
+- Personal Archives will integrate as a destination within `DatapadApp`/`DatapadShell`; it will not introduce a second datapad shell or shared viewer owner.
+- Production character rendering and data loading remain deferred to DP-03.1 onward.
+- Character data uses individual JSON records with a centralized index. `data/characters.json` is currently empty and requires migration/compatibility assessment in DP-03.1.
+- Vespor portrait, emblem and nameplate assets exist; Aura Personal Archives artwork is not established.
+- The approved architecture and schema are documented in dedicated Personal Archives documents.

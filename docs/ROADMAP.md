@@ -77,3 +77,11 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Visual acceptance, physical-device acceptance and final certification gates are complete.
 - Desktop, portrait and landscape datapad baselines are accepted.
 - The phase is closed; DP-03 remains unstarted and requires separate explicit authorization.
+
+## DP-03.0 Personal Archives requirements and architecture
+- Requirements, architecture, character schema and implementation planning are documented without production implementation.
+- Personal Archives prioritizes Character Directory, Personal Files and mandatory Personal Dossier before DP-04.
+- Vespor and Aura are the initial character scope; NPC and additional player-character integration remain deferred.
+- Existing Vespor portrait, emblem and nameplate assets require implementation-phase validation.
+- Aura lacks an established Personal Archives artwork set.
+- The approved implementation sequence is DP-03.1 through DP-03.10, followed by DP-04.

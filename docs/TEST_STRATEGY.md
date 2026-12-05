@@ -179,3 +179,9 @@ Feature: Static project foundation
 - Existing visual baselines remain pending human approval; DP-02.5 evidence is not a new visual approval.
 - The desktop, portrait and landscape DP-02.5 visual baselines and physical-device presentation are accepted by the product owner on 2026-12-04.
 - Automated visual evidence remains distinct from product-owner acceptance and is not fabricated or treated as a substitute.
+
+## DP-03.0 Personal Archives planning coverage
+- DP-03.0 introduces no future automated test implementation or functional test behavior.
+- The baseline unit suite and complete configured browser suite establish that documentation-only work does not regress existing behavior.
+- Future phases require unit schema validation, functional directory/file navigation, responsive layout, Axe accessibility and six-browser integration coverage.
+- Traceability is maintained through stable `PA-REQ-*` identifiers and `DP-03.1` through `DP-03.10` phase mappings.
