@@ -143,3 +143,14 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Datapad hardware distinguishes standby, powered-on illumination, hover, keyboard focus and temporary pointer/keyboard press feedback. `aria-pressed` is omitted because the control is a momentary navigation action.
 - Temporary diagnostic portrait outlines and obsolete screen chamfer declarations are excluded; the screen remains rectangular and is masked by the original housing artwork.
 - Desktop and compact-landscape use calibrated screen coverage and independent safe areas. Portrait uses the approved 11.09%/5.68%/76.60%/80.32% coverage and 43.90%/87.45%/12.63% control geometry.
+
+## DP-02.5 final regression and accessibility certification
+- The single semantic `.datapad__control` button retains the approved action name and momentary navigation semantics.
+- A pseudo-element 44 × 44 CSS-pixel interactive target is centred on the approved proportional visible control.
+- `.datapad__control__surface` is decorative and carries the octagonal visible geometry, resting illumination, hover illumination and temporary press styling.
+- No duplicate semantic control or application instance is introduced.
+- Viewer ownership remains explicit, resize dispatch is centralized, and close operations invalidate pending open requests.
+- Orientation remains unrestricted; all desktop, landscape and portrait presentations preserve state and destination.
+- Product-owner visual approval, physical-device acceptance and final DP-02.5 certification were granted on 2026-12-04.
+- Automated testing is technical evidence only; product-owner acceptance is the separate authorization for phase closure.
+- DP-02.5 visual evidence and approved presentations are accepted. DP-03 remains blocked until explicit separate authorization.

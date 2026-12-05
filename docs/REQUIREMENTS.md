@@ -63,3 +63,11 @@
 - **REQ-SCRAPBOOK-PHOTO-003:** Photograph Escape dismissal shall restore scrapbook focus and preserve the reading position.
 - **REQ-SCRAPBOOK-PHOTO-004:** Missing fullImage assets shall fall back to decorated memory artwork.
 - **REQ-SCRAPBOOK-IMMERSIVE-001:** The scrapbook shall hide generic object-viewer chrome and use the physical book as the popup surface.
+
+## DP-02.5 certified datapad requirements
+- **REQ-DP025-001:** Exactly one semantic datapad hardware button shall expose the momentary activate or return-to-home action.
+- **REQ-DP025-002:** The visible octagonal control shall remain separated from an independent pointer/touch hit area targeting at least 44 × 44 CSS pixels.
+- **REQ-DP025-003:** The active viewer owner shall exclusively receive resize and asynchronous rendering operations.
+- **REQ-DP025-004:** Datapad state and destination shall survive responsive transitions without recreating the application instance.
+- **REQ-DP025-005:** Scrapbook reading position and active shared-viewer ownership shall survive resizing when the scrapbook remains active.
+- **REQ-DP025-006:** Obsolete data and scrapbook requests shall not overwrite an active replacement viewer after close or reopening.

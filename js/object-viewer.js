@@ -146,6 +146,7 @@ export class ObjectViewer {
   }
 
   close() {
+    ++this.openRequestId;
     this.activeOwner = null;
     if (this.datapad) {
       this.datapad.reset();

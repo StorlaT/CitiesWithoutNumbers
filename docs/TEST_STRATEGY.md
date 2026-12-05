@@ -169,3 +169,13 @@ Feature: Static project foundation
 - Landscape tests verify compact application layout and internal vertical scrolling.
 - Responsive tests verify artwork containment and presentation isolation without fixed `!important` control geometry.
 - Visual baselines remain pending human approval.
+
+## DP-02.5 certification coverage
+- Narrow portrait viewports verify a 44 × 44-pixel independent interactive target, one semantic hardware button and activation outside the visible octagonal surface.
+- Scrapbook-to-datapad, datapad-to-scrapbook and other shared-destination ownership sequences verify stale applications cannot replace active content.
+- Delayed scrapbook loading is intercepted and must not overwrite active datapad content after close or resize.
+- The responsive matrix includes both sides of the 1024 × 600 Journey breakpoint, portrait/landscape transitions and repeated resizing.
+- Hardware tests verify resting power/home identity, hover, touch press, pointer cancellation, keyboard activation, temporary compression and momentary accessible semantics.
+- Existing visual baselines remain pending human approval; DP-02.5 evidence is not a new visual approval.
+- The desktop, portrait and landscape DP-02.5 visual baselines and physical-device presentation are accepted by the product owner on 2026-12-04.
+- Automated visual evidence remains distinct from product-owner acceptance and is not fabricated or treated as a substitute.

@@ -85,7 +85,12 @@ export class DatapadShell {
         control.type = 'button';
         control.className = 'datapad__control datapad__control--standby';
         control.setAttribute('aria-label', 'Activate datapad');
-        control.append(this.createPowerIcon());
+
+        const surface = document.createElement('span');
+        surface.className = 'datapad__control__surface';
+        surface.setAttribute('aria-hidden', 'true');
+        surface.append(this.createPowerIcon());
+        control.append(surface);
 
         control.addEventListener('pointerdown', () => control.classList.add('datapad__control--pressing'));
         control.addEventListener('pointerup', () => control.classList.remove('datapad__control--pressing'));
@@ -130,7 +135,7 @@ export class DatapadShell {
             control.className = `datapad__control datapad__control--${active ? 'active' : 'standby'}`;
             control.setAttribute('aria-label', active ? 'Return datapad to home' : 'Activate datapad');
 
-            const icon = control.querySelector('svg');
+            const icon = control.querySelector('.datapad__control__surface svg');
             if (icon) icon.replaceWith(active ? this.createHomeIcon() : this.createPowerIcon());
         }
     }
@@ -172,7 +177,7 @@ export class DatapadShell {
         for (const control of this.controls || []) {
             control.className = 'datapad__control datapad__control--standby';
             control.setAttribute('aria-label', 'Activate datapad');
-            const icon = control.querySelector('svg');
+            const icon = control.querySelector('.datapad__control__surface svg');
             if (icon) icon.replaceWith(this.createPowerIcon());
         }
     }

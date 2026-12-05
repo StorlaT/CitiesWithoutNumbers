@@ -71,3 +71,9 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Desktop and portrait panel margins, header spacing and panel/navigation spacing have been stabilized.
 - Unified portrait control geometry and symbol sizing no longer rely on duplicate rules or `!important` declarations.
 - Further dossier, biometric, NetLink and character functionality remains deferred.
+
+## DP-02.5 product-owner closure
+- DP-02.5 was formally accepted on 2026-12-04 by product-owner authorization.
+- Visual acceptance, physical-device acceptance and final certification gates are complete.
+- Desktop, portrait and landscape datapad baselines are accepted.
+- The phase is closed; DP-03 remains unstarted and requires separate explicit authorization.

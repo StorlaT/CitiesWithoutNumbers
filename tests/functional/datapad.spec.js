@@ -310,3 +310,122 @@ test('DP-02.4-002 hardware press is temporary and active semantics remain moment
   await expect(control).toHaveAccessibleName('Return datapad to home');
   await expect(control).not.toHaveClass(/datapad__control--pressing/);
 });
+
+test('DP-02.5-001 narrow portrait control has a 44px semantic hit area outside its visible octagon', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile') && !testInfo.project.name.includes('Chromium'), 'Narrow portrait target scenario');
+
+  for (const viewport of [{ width: 320, height: 568 }, { width: 360, height: 640 }, { width: 375, height: 667 }, { width: 390, height: 844 }, { width: 412, height: 915 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.locator('.mobile-header__menu-toggle').click();
+    await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+
+    const control = page.locator('.datapad__control');
+    await expect(control).toHaveCount(1);
+    await expect(control).not.toHaveAttribute('aria-pressed', /.+/);
+
+    const hit = await control.evaluate((element) => {
+      const style = getComputedStyle(element, '::before');
+      const surface = element.querySelector('.datapad__control__surface').getBoundingClientRect();
+      return {
+        targetWidth: parseFloat(style.width),
+        targetHeight: parseFloat(style.height),
+        surfaceWidth: surface.width,
+        surfaceHeight: surface.height,
+        surfaceCount: element.querySelectorAll('.datapad__control__surface').length,
+        semanticButtons: element.closest('.datapad')?.querySelectorAll('button.datapad__control').length
+      };
+    });
+    expect(hit.targetWidth).toBeGreaterThanOrEqual(44);
+    expect(hit.targetHeight).toBeGreaterThanOrEqual(44);
+    expect(hit.surfaceCount).toBe(1);
+    expect(hit.semanticButtons).toBe(1);
+
+    const surfaceRect = await page.locator('.datapad__control__surface').boundingBox();
+    await page.mouse.click(surfaceRect.x - 1, surfaceRect.y + surfaceRect.height / 2);
+
+    await control.click({ position: { x: 2, y: 2 } });
+    await expect(control).toHaveAccessibleName('Return datapad to home');
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('DP-02.5-002 datapad ownership survives scrapbook close and repeated breakpoint transitions', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop ownership scenario');
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await expect(page.locator('.scrapbook')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await page.locator('[data-hotspot-id="datapad"]').click();
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+    { width: 1023, height: 600 },
+    { width: 1024, height: 600 },
+    { width: 1024, height: 599 },
+    { width: 1920, height: 1080 }
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(page.locator('.scrapbook')).toHaveCount(0);
+    await expect(page.locator('.datapad')).toBeVisible();
+    await expect(page.locator('.datapad-app')).toHaveCount(1);
+    await expect(page.locator('.datapad__control')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  }
+});
+
+test('DP-02.5-003 datapad-to-scrapbook reverse ownership remains isolated', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop reverse ownership scenario');
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="datapad"]').click();
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.keyboard.press('Escape');
+
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await expect(page.locator('.scrapbook')).toBeVisible();
+  await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.scrapbook')).toBeVisible();
+  await expect(page.locator('.datapad')).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Scrapbook' })).toHaveClass(/viewer--scrapbook/);
+});
+
+test('DP-02.5-004 stale scrapbook loading cannot replace active datapad', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop async ownership scenario');
+  let releaseScrapbook;
+  await page.route('**/data/scrapbook.json', async (route) => {
+    await new Promise((resolve) => { releaseScrapbook = resolve; });
+    await route.continue();
+  });
+
+  await page.goto('/');
+  await page.locator('[data-hotspot-id="scrapbook"]').click();
+  await page.keyboard.press('Escape');
+  await page.locator('[data-hotspot-id="datapad"]').click();
+  await page.locator('.datapad__control').click();
+
+  releaseScrapbook?.();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator('.datapad')).toBeVisible();
+  await expect(page.locator('.scrapbook')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+});
+
+test('DP-02.5-005 remaining apartment destinations isolate shared viewer ownership', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop shared destination scenario');
+  await page.goto('/');
+
+  for (const id of ['computer-terminal', 'kitsune-sculpture', 'bed', 'city-window']) {
+    await page.locator(`[data-hotspot-id="${id}"]`).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.locator('.datapad')).toHaveCount(0);
+    await expect(page.locator('.scrapbook')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+  }
+});
