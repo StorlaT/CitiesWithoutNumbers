@@ -134,3 +134,12 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - The portrait housing retains the approved 159.879% width and counterclockwise 90-degree artwork transform.
 - The single capacitive control has no fixed `!important` geometry overrides. Portrait control and symbol sizing are scoped to portrait media rules.
 - Obsolete separate Journey Lite markup and styling are excluded from the unified housing architecture.
+
+## DP-02.4 responsive state and hardware stabilization
+- `ObjectViewer` owns explicit `activeOwner` identity for datapad, scrapbook, placeholder and generic objects. Only the active owner may render or handle resize callbacks.
+- Opening or closing a viewer increments the open-request identity and invalidates obsolete asynchronous fetch or scrapbook render operations.
+- Resize dispatch is centralized in `ObjectViewer`; applications preserve existing DOM instances, state and destination while CSS handles presentation transitions.
+- The scrapbook is guarded by an ownership predicate and cancels pending page-turn or resize work when inactive.
+- Datapad hardware distinguishes standby, powered-on illumination, hover, keyboard focus and temporary pointer/keyboard press feedback. `aria-pressed` is omitted because the control is a momentary navigation action.
+- Temporary diagnostic portrait outlines and obsolete screen chamfer declarations are excluded; the screen remains rectangular and is masked by the original housing artwork.
+- Desktop and compact-landscape use calibrated screen coverage and independent safe areas. Portrait uses the approved 11.09%/5.68%/76.60%/80.32% coverage and 43.90%/87.45%/12.63% control geometry.

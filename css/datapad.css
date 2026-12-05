@@ -200,13 +200,6 @@
     transform: translate(-50%, -50%) rotate(-90deg);
   }
 
-  .datapad__screen {
-    left: 11.09%;
-    top: 5.68%;
-    width: 75.60%;
-    height: 79.19%;
-  }
-
   .datapad-app__header {
     min-height: 4.25rem;
     align-items: flex-start;
@@ -221,17 +214,6 @@
 
   .datapad-app__status {
     width: 100%;
-  }
-}
-
-@media (max-width: 1023px) and (orientation: landscape),
-(max-height: 599px) and (orientation: landscape) {
-  .datapad {
-    aspect-ratio: 1586 / 992;
-  }
-
-  .datapad__housing {
-    transform: none;
   }
 }
 
@@ -284,7 +266,8 @@
   }
 }
 
-.datapad__control:active {
+.datapad__control:active,
+.datapad__control.datapad__control--pressing {
   background: rgb(191 0 255 / 30%);
   transform: scale(0.96);
 }
@@ -462,6 +445,17 @@
 /* SECTION D — Landscape Journey Lite */
 @media (max-width: 1023px) and (orientation: landscape),
 (max-height: 599px) and (orientation: landscape) {
+  .datapad__screen {
+    left: 14%;
+    top: 11.09%;
+    width: 80.32%;
+    height: 76.60%;
+  }
+
+  .datapad-app {
+    inset: 2.493% 1.855% 1.305% 1.407%;
+  }
+
   .datapad-app__header {
     min-height: 3.25rem;
     padding: var(--datapad-landscape-header-y) var(--datapad-landscape-header-x);
@@ -541,20 +535,5 @@
   .datapad__control svg {
     width: var(--datapad-control-symbol-portrait);
     height: var(--datapad-control-symbol-portrait);
-  }
-
-  .datapad-app {
-    outline: 2px solid lime;
-    outline-offset: -2px;
-  }
-
-  .datapad-app__content {
-    outline: 2px solid red;
-    outline-offset: -2px;
-  }
-
-  .datapad-app__panel {
-    outline: 2px solid yellow;
-    outline-offset: -2px;
   }
 }

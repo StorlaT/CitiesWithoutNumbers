@@ -91,8 +91,9 @@ export function mapMobileViewToDesktop(mobileIndex, desktopSpreads) {
 }
 
 export class ScrapbookEngine {
-    constructor(container) {
+    constructor(container, isActive = () => true) {
         this.container = container;
+        this.isActive = isActive;
         this.config = null;
         this.desktopSpreads = [];
         this.mobileViews = [];
@@ -118,7 +119,7 @@ export class ScrapbookEngine {
             if (!response.ok) throw new Error(`Scrapbook configuration unavailable (${response.status}).`);
 
             const config = validateScrapbookConfig(await response.json());
-            if (requestId !== this.requestId) return;
+            if (requestId !== this.requestId || !this.isActive()) return;
 
             this.config = config;
             this.desktopSpreads = getDesktopSpreads(config);
@@ -152,7 +153,7 @@ export class ScrapbookEngine {
     }
 
     handleResize() {
-        if (!this.config) return;
+        if (!this.isActive() || !this.config) return;
 
         this.cancelPageTurn();
 

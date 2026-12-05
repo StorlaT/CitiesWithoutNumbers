@@ -205,16 +205,18 @@ test('DP-02.1-003 navigation and reset preserve expected state', () => {
 
 test('DP-02.2-001 authoritative housing geometry is preserved', () => {
   assert.deepEqual(DATAPAD_GEOMETRY.canvas, { width: 1586, height: 992 });
-  assert.deepEqual(DATAPAD_GEOMETRY.screen, { x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 });
-  assert.deepEqual(DATAPAD_GEOMETRY.control, { x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 });
+  assert.deepEqual(DATAPAD_GEOMETRY.landscapeScreen, { x: 0.1400, y: 0.1109, width: 0.8032, height: 0.7660 });
+  assert.deepEqual(DATAPAD_GEOMETRY.portraitScreen, { x: 0.1109, y: 0.0568, width: 0.7660, height: 0.8032 });
+  assert.deepEqual(DATAPAD_GEOMETRY.landscapeControl, { x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 });
+  assert.deepEqual(DATAPAD_GEOMETRY.portraitControl, { x: 0.4390, y: 0.8745, width: 0.1263, height: 0.1263 });
 });
 
 test('DP-02.2-002 portrait transforms derive from landscape geometry', () => {
-  assert.deepEqual(transformLandscapeRect(DATAPAD_GEOMETRY.control), {
-    x: 0.439,
-    y: 0.8745,
-    width: 0.079,
-    height: 0.079
+  assert.deepEqual(transformLandscapeRect(DATAPAD_GEOMETRY.portraitControl), {
+    x: 0.8745,
+    y: 0.4347,
+    width: 0.1263,
+    height: 0.1263
   });
-  assert.deepEqual(transformLandscapePoint({ x: 0.1513, y: 0.1109 }), { x: 0.1109, y: 0.8487 });
+  assert.deepEqual(transformLandscapePoint({ x: 0.14, y: 0.1109 }), { x: 0.1109, y: 0.86 });
 });

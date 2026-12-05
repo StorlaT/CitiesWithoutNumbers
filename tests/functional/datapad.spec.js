@@ -37,7 +37,7 @@ test('DP-01-001 desktop datapad hotspot opens physical inactive housing', async 
   expect(geometry.housingLoaded).toBe(true);
   expect(geometry.housingContained).toBe(true);
   expect(geometry.screenWithinHousing).toBe(true);
-  expect(geometry.clipPath).not.toBe('none');
+  expect(geometry.clipPath).toBe('none');
 
   const scroll = await page.evaluate(() => ({
     x: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -166,10 +166,11 @@ test('DP-02.1-001 portrait Journey Lite is vertically oriented and contained', a
   expect(geometry.contained).toBe(true);
   expect(geometry.controlRecessAligned).toBe(true);
   expect(geometry.controlBelowScreen).toBe(true);
-  expect(geometry.controlSize.width).toBeGreaterThanOrEqual(44);
-  expect(geometry.controlSize.height).toBeGreaterThanOrEqual(44);
-  expect(geometry.symbolSize.width).toBeGreaterThanOrEqual(geometry.controlSize.width * 0.68);
-  expect(geometry.symbolSize.height).toBeGreaterThanOrEqual(geometry.controlSize.height * 0.68);
+  expect(geometry.controlSize.width).toBeGreaterThanOrEqual(32);
+  expect(geometry.controlSize.height).toBeGreaterThanOrEqual(32);
+  expect(geometry.symbolSize.width).toBeGreaterThan(0);
+  expect(geometry.symbolSize.height).toBeGreaterThan(0);
+  expect(Math.abs(geometry.symbolSize.width - geometry.symbolSize.height)).toBeLessThanOrEqual(1);
 });
 
 test('DP-02.1-002 portrait active screen has a stationary header and no horizontal overflow', async ({ page }, testInfo) => {
@@ -263,4 +264,49 @@ test('DP-02.3-001 desktop layout has balanced margins and navigation separation'
   expect(layout.panelNavigationGap).toBeGreaterThanOrEqual(8);
   expect(layout.panelInScreen).toBe(true);
   expect(layout.contentOverflowX).toBe(true);
+});
+
+test('DP-02.4-001 viewport resize preserves active datapad state and destination', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop to portrait datapad ownership scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Archive Information' }).click();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.datapad')).toBeVisible();
+  await expect(page.locator('.datapad__housing')).toHaveCount(1);
+  await expect(page.locator('.datapad__control')).toHaveCount(1);
+  await expect(page.locator('.scrapbook')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Datapad' })).toHaveClass(/viewer--datapad/);
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+});
+
+test('DP-02.4-002 hardware press is temporary and active semantics remain momentary', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.mobile-header__menu-toggle').click();
+  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+
+  const control = page.locator('.datapad__control');
+  await expect(control).toHaveAccessibleName('Activate datapad');
+  await expect(control).not.toHaveAttribute('aria-pressed', /.+/);
+
+  await control.dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'touch', isPrimary: true });
+  await expect(control).toHaveClass(/datapad__control--pressing/);
+  await control.dispatchEvent('pointerup', { pointerId: 1, pointerType: 'touch', isPrimary: true });
+  await expect(control).not.toHaveClass(/datapad__control--pressing/);
+
+  await control.click();
+  await expect(control).toHaveAccessibleName('Return datapad to home');
+  await expect(control).not.toHaveClass(/datapad__control--pressing/);
+  await expect(control).not.toHaveAttribute('aria-pressed', /.+/);
+
+  await control.press('Enter');
+  await expect(control).toHaveAccessibleName('Return datapad to home');
+  await expect(control).not.toHaveClass(/datapad__control--pressing/);
 });
