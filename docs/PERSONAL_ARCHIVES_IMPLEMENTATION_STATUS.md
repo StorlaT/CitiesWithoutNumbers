@@ -51,3 +51,11 @@ Errors identify stable codes, affected paths and character context where availab
 
 ## Out of scope
 Application shell, directory rendering, Personal File rendering, subsection navigation, artwork fallback UI, photographs UI and populated campaign records remain deferred.
+
+## DP-03.2.1 navigation refinement
+- Personal Archives now uses header, independently scrollable content and persistent footer regions.
+- The footer contains the single semantic Back control with visible `‹ BACK` text and a 44 × 44-pixel minimum target.
+- Header Back navigation was removed.
+- Existing software Back, hardware Home, close/reopen and stale-request behavior remain intact.
+- Unit coverage increased to 83 tests. Focused Desktop Chromium datapad coverage passed 29/29.
+- Seven dp0321 evidence images document desktop, landscape, portrait, narrow, compact, scroll and increased-text presentations.

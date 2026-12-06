@@ -92,3 +92,15 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - The production directory remains empty and schema-versioned; no Vespor or Aura campaign records are populated.
 - Synthetic fixtures and unit tests cover statuses, subsections, integrity, artwork, boundaries and privacy-safe diagnostics.
 - DP-03.1 remains implementation-complete pending product-owner acceptance and human regression review.
+
+## DP-03.2 Personal Archives application shell
+- The existing datapad operating system exposes one Personal Archives entry.
+- The shell, application header, directory location, loading/empty/error states and lifecycle integration are implemented.
+- Populated Character Directory rendering and Personal File navigation remain deferred to DP-03.3 and later phases.
+- Product-owner visual acceptance remains pending; technical implementation is complete.
+
+## DP-03.2.1 application navigation and responsive refinement
+- Personal Archives uses persistent header, scrollable content and persistent footer layout.
+- The bottom-left semantic Back control displays `‹ BACK` and uses at least a 44 × 44-pixel target.
+- Existing hardware Home and datapad lifecycle behavior remain unchanged.
+- Desktop, landscape and portrait evidence is captured; product-owner navigation acceptance remains pending.

@@ -88,3 +88,17 @@ No production Personal Archives component or character record is implemented by 
 - `data/characters.json` remains compatible and empty.
 - Synthetic fixtures do not contain production campaign information.
 - Application rendering and populated character records remain deferred.
+
+## DP-03.2 implemented Personal Archives shell
+- Personal Archives is exposed as the existing operating-system archive entry.
+- The shell has a reusable application header, directory location and responsive content container.
+- Loading, empty and technical error states are rendered accessibly.
+- Hardware Home, close/reopen and viewer ownership remain established datapad responsibilities.
+- Production character entries and individual Personal Files remain deferred.
+
+## DP-03.2.1 application navigation refinement
+- Personal Archives uses persistent application header and footer regions with independently scrollable content.
+- Back is removed from the header and displayed in the bottom-left of the footer as `‹ BACK`.
+- Back is a semantic control with a minimum 44 × 44-pixel interaction target.
+- Header and footer remain inside the datapad safe area and do not overlay physical hardware.
+- The layout convention is reusable by future datapad applications.

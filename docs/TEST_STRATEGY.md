@@ -191,3 +191,17 @@ Feature: Static project foundation
 - Negative coverage includes unsupported schemas, identifiers, publication values, section configuration, dates, measurements, quantities, references and withheld values.
 - Cross-record tests validate duplicate IDs, identity/name consistency, published references and optional asset availability.
 - Synthetic fixtures are excluded from the production directory and contain no campaign character information.
+
+## DP-03.2 application shell coverage
+- Unit tests cover Personal Archives state transitions, loading, empty, invalid and stale-request lifecycle behavior.
+- Functional tests cover desktop entry, loading, empty/error states, responsive transitions and close/reopen/Home behavior.
+- Geometry tests verify shell headers and content remain inside the existing datapad safe area.
+- Accessibility tests verify the application entry, heading, status regions, Back action and visible shell structure.
+- No new browser exclusions or production character fixtures are introduced.
+
+## DP-03.2.1 footer navigation coverage
+- Functional tests verify exactly one footer Back control and no header Back control.
+- Geometry tests verify header/content/footer containment, no overlap and 44 × 44-pixel Back bounds.
+- Scroll tests verify persistent header/footer positioning and reachable content.
+- Mobile and desktop evidence verify portrait, landscape, narrow, compact and increased-text layouts.
+- Product-owner visual acceptance remains separate from automated evidence.

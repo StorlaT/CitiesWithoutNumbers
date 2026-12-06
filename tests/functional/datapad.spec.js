@@ -106,7 +106,7 @@ test('DP-02-001 opens in standby and activation renders application home', async
   await expect(page.locator('.datapad__control')).toHaveAccessibleName('Return datapad to home');
   await expect(page.locator('.datapad-app')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Archive Information' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Personal Archives' })).toBeVisible();
 });
 
 test('DP-02-002 navigation, return home and repeated activation are deterministic', async ({ page }, testInfo) => {
@@ -114,9 +114,9 @@ test('DP-02-002 navigation, return home and repeated activation are deterministi
   await openDesktopDatapad(page);
 
   await page.locator('.datapad__control').press('Enter');
-  await page.getByRole('button', { name: 'Archive Information' }).click();
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Return to Home' })).toBeVisible();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
+  await expect(page.locator('.personal-archives__header')).toBeVisible();
 
   await page.locator('.datapad__control').press(' ');
   await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
@@ -130,7 +130,7 @@ test('DP-02-003 closing and reopening resets standby state', async ({ page }, te
   await openDesktopDatapad(page);
 
   await page.locator('.datapad__control').click();
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();
 
@@ -180,27 +180,22 @@ test('DP-02.1-002 portrait active screen has a stationary header and no horizont
   await page.locator('.mobile-header__menu-toggle').click();
   await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
   await page.locator('.datapad__control').press('Enter');
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
 
   const geometry = await page.locator('.datapad-app').evaluate((element) => {
-    const header = element.querySelector('.datapad-app__header').getBoundingClientRect();
-    const contentElement = element.querySelector('.datapad-app__content');
+    const header = element.querySelector('.personal-archives__header').getBoundingClientRect();
+    const contentElement = element.querySelector('.personal-archives__content');
     const content = contentElement.getBoundingClientRect();
-    const panel = element.querySelector('.datapad-app__panel').getBoundingClientRect();
-    const navigation = element.querySelector('.datapad-app__navigation').getBoundingClientRect();
     return {
       headerContained: header.left >= element.getBoundingClientRect().left && header.right <= element.getBoundingClientRect().right,
       horizontalOverflow: contentElement.scrollWidth <= contentElement.clientWidth,
-      leftMargin: panel.left - content.left,
-      rightMargin: content.right - panel.right,
-      panelNavigationGap: navigation.top - panel.bottom
+      contentContained: content.left >= element.getBoundingClientRect().left && content.right <= element.getBoundingClientRect().right
     };
   });
 
   expect(geometry.headerContained).toBe(true);
   expect(geometry.horizontalOverflow).toBe(true);
-  expect(Math.abs(geometry.leftMargin - geometry.rightMargin)).toBeLessThanOrEqual(2);
-  expect(geometry.panelNavigationGap).toBeGreaterThanOrEqual(8);
+  expect(geometry.contentContained).toBe(true);
 });
 
 test('DP-02.1-003 orientation transition preserves active destination', async ({ page }, testInfo) => {
@@ -210,14 +205,14 @@ test('DP-02.1-003 orientation transition preserves active destination', async ({
   await page.locator('.mobile-header__menu-toggle').click();
   await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
   await page.locator('.datapad__control').press('Enter');
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
 
   await page.setViewportSize({ width: 844, height: 390 });
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   await expect(page.locator('.datapad-app')).toHaveCount(1);
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   await expect(page.locator('.datapad-app')).toHaveCount(1);
 });
 
@@ -232,11 +227,11 @@ test('DP-02-004 active Journey Lite control shares application state', async ({ 
   await page.locator('.datapad__control').press('Enter');
   await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Archive Information' }).click();
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
 
   await page.setViewportSize({ width: 844, height: 390 });
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
 });
 
 test('DP-02.3-001 desktop layout has balanced margins and navigation separation', async ({ page }, testInfo) => {
@@ -270,20 +265,20 @@ test('DP-02.4-001 viewport resize preserves active datapad state and destination
   test.skip(testInfo.project.name.includes('Mobile'), 'Desktop to portrait datapad ownership scenario');
   await openDesktopDatapad(page);
   await page.locator('.datapad__control').click();
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.datapad')).toBeVisible();
   await expect(page.locator('.datapad__housing')).toHaveCount(1);
   await expect(page.locator('.datapad__control')).toHaveCount(1);
   await expect(page.locator('.scrapbook')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Datapad' })).toHaveClass(/viewer--datapad/);
 
   await page.setViewportSize({ width: 844, height: 390 });
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 720 });
-  await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
 });
 
 test('DP-02.4-002 hardware press is temporary and active semantics remain momentary', async ({ page }) => {
@@ -359,7 +354,7 @@ test('DP-02.5-002 datapad ownership survives scrapbook close and repeated breakp
 
   await page.locator('[data-hotspot-id="datapad"]').click();
   await page.locator('.datapad__control').click();
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
 
   for (const viewport of [
     { width: 390, height: 844 },
@@ -374,7 +369,7 @@ test('DP-02.5-002 datapad ownership survives scrapbook close and repeated breakp
     await expect(page.locator('.datapad')).toBeVisible();
     await expect(page.locator('.datapad-app')).toHaveCount(1);
     await expect(page.locator('.datapad__control')).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: 'ARCHIVE INFORMATION' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   }
 });
 
@@ -383,7 +378,7 @@ test('DP-02.5-003 datapad-to-scrapbook reverse ownership remains isolated', asyn
   await page.goto('/');
   await page.locator('[data-hotspot-id="datapad"]').click();
   await page.locator('.datapad__control').click();
-  await page.getByRole('button', { name: 'Archive Information' }).click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
   await page.keyboard.press('Escape');
 
   await page.locator('[data-hotspot-id="scrapbook"]').click();
@@ -428,4 +423,205 @@ test('DP-02.5-005 remaining apartment destinations isolate shared viewer ownersh
     await expect(page.locator('.scrapbook')).toHaveCount(0);
     await page.keyboard.press('Escape');
   }
+});
+
+test('DP-032-101 Personal Archives opens with the approved empty directory state', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives shell scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
+  await expect(page.getByText('CHARACTER DIRECTORY', { exact: true })).toBeVisible();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await expect(page.locator('.personal-archives__back')).toHaveAccessibleName('Back');
+});
+
+test('DP-032-102 Personal Archives loading state is accessible and hardware Home remains usable', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives loading scenario');
+  let release;
+  await page.route('**/data/characters.json', async (route) => {
+    await new Promise((resolve) => { release = resolve; });
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ schemaVersion: 1, characters: [] }) });
+  });
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('LOADING DIRECTORY')).toBeVisible();
+  await expect(page.locator('.personal-archives__status')).toHaveAttribute('role', 'status');
+
+  await page.locator('.datapad__control').click();
+  release?.();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+});
+
+test('DP-032-103 invalid and unsupported directory responses show technical errors', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives error scenario');
+
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ schemaVersion: 99, characters: [] })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('INVALID DIRECTORY')).toBeVisible();
+  await expect(page.locator('.personal-archives__status')).toHaveAttribute('role', 'alert');
+  await expect(page.locator('.personal-archives__back')).toBeVisible();
+});
+
+test('DP-032-104 fetch failure and invalid JSON show directory unavailable errors', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives fetch scenario');
+
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: '{ invalid json'
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('DIRECTORY UNAVAILABLE')).toBeVisible();
+});
+
+test('DP-032-105 Personal Archives resize preserves shell and empty state', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop to portrait Personal Archives scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await expect(page.locator('.personal-archives__header')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await expect(page.locator('.personal-archives__header')).toHaveCount(1);
+});
+
+test('DP-032-106 close, reopen and hardware Home reset Personal Archives lifecycle', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives lifecycle scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await openDesktopDatapad(page);
+  await expect(page.locator('.datapad-app')).toBeHidden();
+  await page.locator('.datapad__control').click();
+  await expect(page.locator('.personal-archives__header')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await page.locator('.datapad__control').click();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+  await expect(page.locator('.personal-archives__header')).toHaveCount(0);
+});
+
+test('DP-032-107 Personal Archives shell stays inside desktop and portrait safe areas', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop and portrait geometry scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    const geometry = await page.evaluate(() => {
+      const app = document.querySelector('.datapad-app').getBoundingClientRect();
+      const header = document.querySelector('.personal-archives__header').getBoundingClientRect();
+      const content = document.querySelector('.personal-archives__content').getBoundingClientRect();
+      return {
+        headerContained: header.left >= app.left - 1 && header.right <= app.right + 1 && header.top >= app.top - 1 && header.bottom <= app.bottom + 1,
+        contentContained: content.left >= app.left - 1 && content.right <= app.right + 1 && content.top >= app.top - 1 && content.bottom <= app.bottom + 1,
+        horizontalOverflow: document.querySelector('.personal-archives__content').scrollWidth <= document.querySelector('.personal-archives__content').clientWidth
+      };
+    });
+    expect(geometry.headerContained).toBe(true);
+    expect(geometry.contentContained).toBe(true);
+    expect(geometry.horizontalOverflow).toBe(true);
+  }
+});
+
+test('DP-032-108 Personal Archives shell has accessible heading, back action and status', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop Personal Archives accessibility scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Back' })).toBeVisible();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.personal-archives__header')).toBeVisible();
+});
+
+test('DP-0321-001 Back control uses a 44px footer target and header excludes navigation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop footer navigation scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  const back = page.getByRole('button', { name: 'Back', exact: true });
+  await expect(back).toBeVisible();
+  await expect(page.locator('.personal-archives__footer')).toHaveCount(1);
+  await expect(page.locator('.personal-archives__back')).toHaveCount(1);
+  await expect(back).toContainText('BACK');
+
+  const geometry = await page.evaluate(() => {
+    const app = document.querySelector('.datapad-app').getBoundingClientRect();
+    const header = document.querySelector('.personal-archives__header').getBoundingClientRect();
+    const content = document.querySelector('.personal-archives__content').getBoundingClientRect();
+    const footer = document.querySelector('.personal-archives__footer').getBoundingClientRect();
+    const back = document.querySelector('.personal-archives__back').getBoundingClientRect();
+    return {
+      headerPersistent: header.top >= app.top - 1 && header.bottom <= content.top + 1,
+      footerPersistent: footer.bottom <= app.bottom + 1 && footer.top >= content.bottom - 1,
+      backSize: { width: back.width, height: back.height },
+      noOverlap: header.bottom <= content.top + 1 && content.bottom <= footer.top + 1,
+      headerHasBack: document.querySelector('.personal-archives__header .personal-archives__back') !== null,
+      horizontalOverflow: content.right <= app.right + 1 && content.left >= app.left - 1
+    };
+  });
+
+  expect(geometry.headerPersistent).toBe(true);
+  expect(geometry.footerPersistent).toBe(true);
+  expect(geometry.backSize.width).toBeGreaterThanOrEqual(44);
+  expect(geometry.backSize.height).toBeGreaterThanOrEqual(44);
+  expect(geometry.noOverlap).toBe(true);
+  expect(geometry.headerHasBack).toBe(false);
+  expect(geometry.horizontalOverflow).toBe(true);
+
+  await back.click();
+  await expect(page.getByRole('heading', { name: 'PERSONAL DATAPAD' })).toBeVisible();
+});
+
+test('DP-0321-002 footer remains persistent while representative content scrolls', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop scrolling shell scenario');
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  await page.locator('.personal-archives__content').evaluate((content) => {
+    for (let index = 0; index < 24; index += 1) {
+      const status = document.createElement('p');
+      status.textContent = `Scroll verification line ${index + 1}`;
+      content.append(status);
+    }
+  });
+
+  const before = await page.locator('.personal-archives__footer').boundingBox();
+  await page.locator('.personal-archives__content').evaluate((content) => { content.scrollTop = content.scrollHeight; });
+  const after = await page.locator('.personal-archives__footer').boundingBox();
+
+  expect(after).not.toBeNull();
+  expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(1);
+  await expect(page.getByRole('button', { name: 'Back', exact: true })).toBeVisible();
 });

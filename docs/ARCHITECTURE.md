@@ -166,3 +166,18 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `data/characters.json` remains an empty, schema-versioned compatibility directory.
 - Synthetic fixtures and unit tests are isolated beneath `tests/fixtures/personal-archives/` and `tests/unit/personal-archives.test.js`.
 - No application shell, renderer, controller, populated character record or visible datapad behavior was introduced.
+
+## DP-03.2 Personal Archives application shell
+- `DatapadApp` owns the Personal Archives destination and one authoritative datapad application state.
+- `js/personal-archives.js` owns directory loading, empty/error state and request invalidation for the shell only.
+- `data/characters.json` remains an empty production directory and is loaded through `validateDirectory`.
+- The application header stays inside the existing datapad safe area and provides Back and directory location information.
+- Character Directory entries, Personal Files, identity headers and subsection navigation remain deferred.
+
+## DP-03.2.1 application navigation refinement
+- Personal Archives uses persistent header, independently scrollable content and persistent footer regions.
+- The `.personal-archives` application state uses `grid-template-rows: auto minmax(0, 1fr) auto`.
+- The application Back control is a single semantic button in `.personal-archives__footer` with visible `<`/BACK text.
+- Footer Back returns to the existing operating-system Home and remains independent of the hardware Home control.
+- The 44 × 44-pixel minimum target is presentation-specific and does not alter physical datapad controls.
+- Future datapad applications may adopt the header/content/footer convention without changing physical shell ownership.

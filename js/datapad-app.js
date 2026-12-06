@@ -1,6 +1,11 @@
+import { PersonalArchivesController, PERSONAL_ARCHIVES_LOADING_STATE } from './personal-archives.js';
+
 export function transitionDatapadState(state, destination = 'home', action = 'activate') {
   if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
-  if (action === 'navigate') return { state: 'active', destination: destination === 'info' ? 'info' : 'home' };
+  if (action === 'navigate') {
+    if (destination === 'personal-archives') return { state: 'active', destination: 'personal-archives' };
+    return { state: 'active', destination: destination === 'info' ? 'info' : 'home' };
+  }
 
   if (state !== 'active') return { state: 'active', destination: 'home' };
   return { state: 'active', destination: 'home' };
@@ -11,6 +16,7 @@ export class DatapadApp {
     this.state = 'standby';
     this.destination = 'home';
     this.elements = new Set();
+    this.personalArchives = new PersonalArchivesController();
   }
 
   createElement() {
@@ -35,13 +41,21 @@ export class DatapadApp {
     if (this.state !== 'active') return;
     const transition = transitionDatapadState(this.state, destination, 'navigate');
     this.destination = transition.destination;
-    this.render();
+
+    if (destination === 'personal-archives') {
+      this.render();
+      this.personalArchives.open(() => this.render());
+    } else {
+      this.personalArchives.invalidate();
+      this.render();
+    }
   }
 
   reset() {
     const transition = transitionDatapadState(this.state, 'home', 'reset');
     this.state = transition.state;
     this.destination = transition.destination;
+    this.personalArchives.reset();
     this.elements.clear();
   }
 
@@ -60,7 +74,9 @@ export class DatapadApp {
       return;
     }
 
-    if (this.destination === 'info') {
+    if (this.destination === 'personal-archives') {
+      this.renderPersonalArchives(element);
+    } else if (this.destination === 'info') {
       this.renderInfo(element);
     } else {
       this.renderHome(element);
@@ -95,7 +111,7 @@ export class DatapadApp {
     heading.textContent = 'APPLICATION OVERVIEW';
 
     const message = document.createElement('p');
-    message.textContent = 'The personal datapad is ready. Select Archive Information to review the current application scope.';
+    message.textContent = 'The personal datapad is ready. Select Personal Archives to open Vespor’s Character Directory.';
 
     panel.append(heading, message);
 
@@ -106,9 +122,9 @@ export class DatapadApp {
     const infoButton = document.createElement('button');
     infoButton.type = 'button';
     infoButton.className = 'datapad-app__nav-button';
-    infoButton.dataset.destination = 'info';
-    infoButton.textContent = 'Archive Information';
-    infoButton.addEventListener('click', () => this.navigate('info'));
+    infoButton.dataset.destination = 'personal-archives';
+    infoButton.textContent = 'Personal Archives';
+    infoButton.addEventListener('click', () => this.navigate('personal-archives'));
 
     navigation.append(infoButton);
     content.append(panel, navigation);
@@ -157,5 +173,81 @@ export class DatapadApp {
     navigation.append(homeButton);
     content.append(panel, navigation);
     element.replaceChildren(header, content);
+  }
+
+  renderPersonalArchives(element) {
+    const state = this.personalArchives.getState();
+
+    element.className = 'datapad-app personal-archives';
+
+    const header = document.createElement('header');
+    header.className = 'personal-archives__header';
+
+    const heading = document.createElement('h3');
+    heading.className = 'personal-archives__title';
+    heading.tabIndex = -1;
+    heading.textContent = 'PERSONAL ARCHIVES';
+
+    const location = document.createElement('p');
+    location.className = 'personal-archives__location';
+    location.textContent = 'CHARACTER DIRECTORY';
+
+    header.append(heading, location);
+
+    const content = document.createElement('div');
+    content.className = 'personal-archives__content';
+    content.setAttribute('role', 'region');
+    content.setAttribute('aria-label', 'Personal Archives Character Directory');
+
+    if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.loading) {
+      content.append(this.createArchivesStatus('LOADING DIRECTORY', 'Loading the character directory…', 'status'));
+    } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.error) {
+      content.append(this.createArchivesStatus(state.error.title, state.error.message, 'alert'));
+    } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.empty) {
+      content.append(this.createArchivesStatus('NO RECORDS FOUND', 'The Character Directory is empty.', 'status'));
+    } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.ready) {
+      content.append(this.createArchivesStatus('CHARACTER DIRECTORY', 'Published character records are available.', 'status'));
+    } else {
+      content.append(this.createArchivesStatus('CHARACTER DIRECTORY', 'Initializing Personal Archives…', 'status'));
+    }
+
+    const footer = document.createElement('footer');
+    footer.className = 'personal-archives__footer';
+
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'personal-archives__back';
+    back.setAttribute('aria-label', 'Back');
+
+    const chevron = document.createElement('span');
+    chevron.className = 'personal-archives__back-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+    chevron.textContent = '‹';
+
+    const label = document.createElement('span');
+    label.className = 'personal-archives__back-label';
+    label.textContent = 'BACK';
+
+    back.append(chevron, label);
+    back.addEventListener('click', () => this.navigate('home'));
+    footer.append(back);
+
+    element.replaceChildren(header, content, footer);
+  }
+
+  createArchivesStatus(title, message, role) {
+    const status = document.createElement('section');
+    status.className = 'personal-archives__status';
+
+    const heading = document.createElement('h4');
+    heading.textContent = title;
+    const text = document.createElement('p');
+    text.textContent = message;
+
+    if (role === 'alert') status.setAttribute('role', 'alert');
+    else status.setAttribute('role', 'status');
+
+    status.append(heading, text);
+    return status;
   }
 }
