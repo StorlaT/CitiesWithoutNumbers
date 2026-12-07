@@ -1,4 +1,5 @@
 import { PersonalArchivesController, PERSONAL_ARCHIVES_LOADING_STATE } from './personal-archives.js';
+import { SystemActivityController, SYSTEM_ACTIVITY_MESSAGES } from './system-activity-controller.js';
 
 export function transitionDatapadState(state, destination = 'home', action = 'activate') {
   if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
@@ -17,14 +18,46 @@ export class DatapadApp {
     this.destination = 'home';
     this.elements = new Set();
     this.personalArchives = new PersonalArchivesController();
+    this.systemActivity = new SystemActivityController({
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+    this.deviceOwner = Object.freeze({ id: 'vespor', displayName: 'Vespor' });
+    this.presentationReady = false;
+    this.archivesDataReady = null;
   }
 
   createElement() {
     const element = document.createElement('section');
     element.className = 'datapad-app';
     element.setAttribute('aria-label', 'Personal datapad application');
+
+    this.applicationHost = document.createElement('div');
+    this.applicationHost.className = 'datapad-app__host';
+
+    this.activityElement = document.createElement('p');
+    this.activityElement.className = 'datapad-system-status';
+    this.activityElement.setAttribute('aria-live', 'polite');
+    this.activityElement.setAttribute('aria-atomic', 'true');
+
+    const indicator = document.createElement('span');
+    indicator.className = 'datapad-system-status__bullet';
+    indicator.setAttribute('aria-hidden', 'true');
+
+    const message = document.createElement('span');
+    message.className = 'datapad-system-status__message';
+
+    this.activityElement.append(indicator, message);
+    element.append(this.applicationHost, this.activityElement);
+
     this.elements.add(element);
+    if (!this.activityUnsubscribe) {
+      this.activityUnsubscribe = this.systemActivity.subscribe((activity) => this.renderSystemStatus(activity));
+    }
+    this.renderSystemStatus(this.systemActivity.getState());
     this.renderElement(element);
+
+    requestAnimationFrame(() => this.syncPortraitStatusGeometry());
+    this.syncPortraitStatusGeometry();
     return element;
   }
 
@@ -33,6 +66,10 @@ export class DatapadApp {
     const transition = transitionDatapadState(this.state);
     this.state = transition.state;
     this.destination = transition.destination;
+    if (previousState === 'active') {
+      this.personalArchives.invalidate();
+      this.systemActivity.cancel();
+    }
     this.render();
     return previousState === 'active' ? 'home' : 'active';
   }
@@ -43,10 +80,28 @@ export class DatapadApp {
     this.destination = transition.destination;
 
     if (destination === 'personal-archives') {
+      this.systemActivity.cancel();
+      this.presentationReady = false;
+      this.archivesDataReady = null;
+      this.personalArchives.reset();
       this.render();
-      this.personalArchives.open(() => this.render());
+      this.systemActivity.start('openPersonalArchives', async () => {
+        await this.personalArchives.open((state) => {
+          this.archivesDataReady = state;
+        });
+        return this.personalArchives.getState();
+      }).then((result) => {
+        if (result.cancelled) return;
+        if (this.destination !== 'personal-archives') return;
+        this.archivesDataReady = this.personalArchives.getState();
+        this.presentationReady = true;
+        this.render();
+      });
     } else {
+      this.presentationReady = false;
+      this.archivesDataReady = null;
       this.personalArchives.invalidate();
+      this.systemActivity.cancel();
       this.render();
     }
   }
@@ -56,7 +111,11 @@ export class DatapadApp {
     this.state = transition.state;
     this.destination = transition.destination;
     this.personalArchives.reset();
-    this.elements.clear();
+    this.presentationReady = false;
+    this.archivesDataReady = null;
+    this.systemActivity.cancel();
+    if (this.applicationHost) this.applicationHost.replaceChildren();
+    if (this.activityElement) this.activityElement.hidden = true;
   }
 
   render() {
@@ -70,36 +129,26 @@ export class DatapadApp {
     element.hidden = this.state === 'standby';
 
     if (this.state === 'standby') {
-      element.replaceChildren();
+      if (this.applicationHost) this.applicationHost.replaceChildren();
+      if (this.activityElement) this.activityElement.hidden = true;
       return;
     }
 
+    if (this.activityElement) this.activityElement.hidden = false;
+
     if (this.destination === 'personal-archives') {
-      this.renderPersonalArchives(element);
+      this.renderPersonalArchives(this.applicationHost);
     } else if (this.destination === 'info') {
-      this.renderInfo(element);
+      this.renderInfo(this.applicationHost);
     } else {
-      this.renderHome(element);
+      this.renderHome(this.applicationHost);
     }
   }
 
   renderHome(element) {
-    const header = document.createElement('header');
-    header.className = 'datapad-app__header';
+    element.className = 'datapad-app__host';
 
-    const title = document.createElement('h3');
-    title.tabIndex = -1;
-    title.textContent = 'PERSONAL DATAPAD';
-
-    const status = document.createElement('p');
-    status.className = 'datapad-app__status';
-
-    const indicator = document.createElement('span');
-    indicator.setAttribute('aria-hidden', 'true');
-    indicator.textContent = '●';
-    status.append(indicator, document.createTextNode(' SYSTEM READY'));
-
-    header.append(title, status);
+    const header = this.createSharedHeader(`WELCOME, ${this.deviceOwner.displayName.toUpperCase()}`, 'HOME');
 
     const content = document.createElement('div');
     content.className = 'datapad-app__content';
@@ -128,7 +177,8 @@ export class DatapadApp {
 
     navigation.append(infoButton);
     content.append(panel, navigation);
-    element.replaceChildren(header, content);
+    const footer = this.createSharedFooter();
+    element.replaceChildren(header, content, footer);
   }
 
   renderInfo(element) {
@@ -139,11 +189,7 @@ export class DatapadApp {
     title.tabIndex = -1;
     title.textContent = 'ARCHIVE INFORMATION';
 
-    const status = document.createElement('p');
-    status.className = 'datapad-app__status';
-    status.textContent = 'SCOPE NOTICE';
-
-    header.append(title, status);
+    header.append(title);
 
     const content = document.createElement('div');
     content.className = 'datapad-app__content';
@@ -178,28 +224,18 @@ export class DatapadApp {
   renderPersonalArchives(element) {
     const state = this.personalArchives.getState();
 
-    element.className = 'datapad-app personal-archives';
+    element.className = 'datapad-app__host personal-archives';
 
-    const header = document.createElement('header');
-    header.className = 'personal-archives__header';
-
-    const heading = document.createElement('h3');
-    heading.className = 'personal-archives__title';
-    heading.tabIndex = -1;
-    heading.textContent = 'PERSONAL ARCHIVES';
-
-    const location = document.createElement('p');
-    location.className = 'personal-archives__location';
-    location.textContent = 'CHARACTER DIRECTORY';
-
-    header.append(heading, location);
+    const header = this.createSharedHeader('PERSONAL ARCHIVES', 'CHARACTER DIRECTORY');
 
     const content = document.createElement('div');
     content.className = 'personal-archives__content';
     content.setAttribute('role', 'region');
     content.setAttribute('aria-label', 'Personal Archives Character Directory');
 
-    if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.loading) {
+    if (!this.presentationReady) {
+      content.append(this.createArchivesStatus('LOADING DIRECTORY', 'Loading the character directory…', 'status'));
+    } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.loading) {
       content.append(this.createArchivesStatus('LOADING DIRECTORY', 'Loading the character directory…', 'status'));
     } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.error) {
       content.append(this.createArchivesStatus(state.error.title, state.error.message, 'alert'));
@@ -210,9 +246,6 @@ export class DatapadApp {
     } else {
       content.append(this.createArchivesStatus('CHARACTER DIRECTORY', 'Initializing Personal Archives…', 'status'));
     }
-
-    const footer = document.createElement('footer');
-    footer.className = 'personal-archives__footer';
 
     const back = document.createElement('button');
     back.type = 'button';
@@ -230,7 +263,8 @@ export class DatapadApp {
 
     back.append(chevron, label);
     back.addEventListener('click', () => this.navigate('home'));
-    footer.append(back);
+
+    const footer = this.createSharedFooter(back);
 
     element.replaceChildren(header, content, footer);
   }
@@ -249,5 +283,69 @@ export class DatapadApp {
 
     status.append(heading, text);
     return status;
+  }
+
+  renderSystemStatus(activity) {
+    if (!this.activityElement) return;
+
+    const presentation = this.systemActivity.getPresentation();
+    const bullet = this.activityElement.querySelector('.datapad-system-status__bullet');
+    const message = this.activityElement.querySelector('.datapad-system-status__message');
+    bullet.dataset.colour = presentation.colour;
+    bullet.dataset.animated = String(presentation.animated);
+    this.activityElement.dataset.activityState = activity.state;
+    message.textContent = presentation.label;
+  }
+
+  createSharedHeader(title, location) {
+    const header = document.createElement('header');
+    header.className = 'datapad-app__header personal-archives__header';
+
+    const titleElement = document.createElement('h3');
+    titleElement.className = 'personal-archives__title';
+    titleElement.tabIndex = -1;
+    titleElement.textContent = title;
+
+    const locationElement = document.createElement('p');
+    locationElement.className = 'personal-archives__location';
+    locationElement.textContent = location;
+
+    header.append(titleElement, locationElement);
+    return header;
+  }
+
+  createSharedFooter(button = null) {
+    const footer = document.createElement('footer');
+    footer.className = 'personal-archives__footer';
+    if (button) footer.append(button);
+    return footer;
+  }
+
+  syncPortraitStatusGeometry() {
+    const app = this.elements.values().next().value;
+    if (!app) return;
+
+    const header = app.querySelector('.datapad-app__header');
+    const location = app.querySelector('.personal-archives__location');
+    if (!header || !location || !this.activityElement) return;
+
+    const portrait = window.matchMedia('(max-width: 1023px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait)').matches;
+    if (!portrait) {
+      header.style.removeProperty('height');
+      this.activityElement.style.removeProperty('top');
+      return;
+    }
+
+    const appRect = app.getBoundingClientRect();
+    const locationRect = location.getBoundingClientRect();
+    const statusRect = this.activityElement.getBoundingClientRect();
+    const statusGap = 8;
+    const statusTop = locationRect.bottom - appRect.top + statusGap;
+
+    this.activityElement.style.top = `${statusTop}px`;
+
+    const updatedStatusRect = this.activityElement.getBoundingClientRect();
+    const requiredHeight = Math.max(80, updatedStatusRect.bottom - header.getBoundingClientRect().top + statusGap);
+    header.style.height = `${requiredHeight}px`;
   }
 }

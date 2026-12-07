@@ -102,3 +102,12 @@ No production Personal Archives component or character record is implemented by 
 - Back is a semantic control with a minimum 44 × 44-pixel interaction target.
 - Header and footer remain inside the datapad safe area and do not overlay physical hardware.
 - The layout convention is reusable by future datapad applications.
+
+## DP-03.2.3 persistent System Activity Layer
+- The datapad operating system owns exactly one persistent status indicator for the active session.
+- Application rendering may replace the application host but must not recreate or replace the status element.
+- Status messages use a reserved region with a stationary bullet and left-aligned, fixed text start position.
+- Status colours and pulse behaviour are centralized and follow ready, active and error presentation rules.
+- Desktop, landscape, portrait, narrow and increased-text presentations retain safe-area containment.
+- Reduced-motion preferences preserve status and functional feedback while disabling decorative pulse and minimizing transitions.
+- Product-owner visual acceptance remains pending; DP-03.2.2 outstanding acceptance is not implied to be complete.

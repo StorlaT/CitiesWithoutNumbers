@@ -44,12 +44,15 @@
   --datapad-landscape-body-size: 0.82rem;
 
   --datapad-portrait-header-x: 5%;
-  --datapad-portrait-header-y: 0.55rem;
-  --datapad-portrait-content-x: 3%;
-  --datapad-portrait-content-y: 0.85rem;
-  --datapad-portrait-panel-gap: 0.65rem;
-  --datapad-portrait-heading-size: clamp(0.82rem, 4.4vw, 1rem);
-  --datapad-portrait-body-size: 0.82rem;
+  --datapad-portrait-header-y: 0.75rem;
+  --datapad-portrait-header-min-height: 5rem;
+  --datapad-portrait-location-status-gap: 0.5rem;
+  --datapad-portrait-status-separator-gap: 0.5rem;
+  --datapad-portrait-content-padding: 0.75rem;
+  --datapad-portrait-panel-gap: 0.75rem;
+  --datapad-portrait-footer-padding: 0.375rem;
+
+  --datapad-portrait-archives-header-height: 5rem;
 
   --datapad-control-symbol-landscape: 68%;
   --datapad-control-symbol-portrait: 68%;
@@ -201,19 +204,87 @@
   }
 
   .datapad-app__header {
-    min-height: 4.25rem;
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
+    height: auto;
+    min-height: var(--datapad-portrait-header-min-height);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    align-items: start;
+    justify-content: start;
+    row-gap: var(--datapad-portrait-header-row-gap);
+    padding:
+      var(--datapad-portrait-header-y)
+      var(--datapad-portrait-content-padding)
+      var(--datapad-portrait-status-separator-gap);
   }
 
   .datapad-app__header h3 {
+    grid-row: 1;
     width: 100%;
-    font-size: clamp(0.82rem, 4.4vw, 1rem);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
   }
 
-  .datapad-app__status {
-    width: 100%;
+  .datapad-app__header > .personal-archives__title {
+    grid-row: 1;
+  }
+
+  .datapad-app__header > .personal-archives__location {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0.75rem;
+    font-size: 0.625rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
+
+  .datapad-app__header > .datapad-app__status {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    align-self: start;
+  }
+
+  .datapad-app__content {
+    padding: var(--datapad-portrait-content-padding);
+    gap: var(--datapad-portrait-panel-gap);
+  }
+
+  .datapad-app__panel {
+    min-height: 6.5rem;
+    padding: var(--datapad-portrait-content-padding);
+  }
+
+  .datapad-app__panel h4 {
+    font-size: 0.75rem;
+  }
+
+  .datapad-app__panel p {
+    font-size: 0.8125rem;
+  }
+
+  .datapad-app__nav-button {
+    min-height: 2.75rem;
+    min-width: 11rem;
+    font-size: 0.75rem;
+  }
+
+  .datapad__control {
+    left: 43.90%;
+    top: 87.45%;
+    width: 12.63%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    padding: 1.60%;
+  }
+
+  .datapad__control svg {
+    width: var(--datapad-control-symbol-portrait);
+    height: var(--datapad-control-symbol-portrait);
   }
 }
 
@@ -305,7 +376,7 @@
   z-index: 3;
   inset: 0;
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   min-width: 0;
   overflow: hidden;
   background:
@@ -320,14 +391,43 @@
 }
 
 .datapad-app__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--datapad-space-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 0.25rem;
   min-height: 3.75rem;
-  padding: var(--datapad-desktop-header-y) var(--datapad-desktop-header-x);
+  padding: 0.45rem 1.5%;
   border-bottom: 1px solid var(--datapad-panel-border);
   background: rgb(2 12 20 / 94%);
+}
+
+.datapad-app__header.personal-archives__header {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.datapad-app__header > .personal-archives__title {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.datapad-app__header > .personal-archives__location {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.datapad-app__header > .datapad-app__status {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  align-self: start;
+}
+
+.datapad-app__header > .datapad-app__status {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: start;
+  white-space: nowrap;
 }
 
 .datapad-app__header h3,
@@ -525,29 +625,70 @@
   }
 
   .datapad-app__header {
-    min-height: 4.25rem;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    padding: var(--datapad-portrait-header-y) var(--datapad-portrait-header-x);
+    height: auto;
+    min-height: var(--datapad-portrait-header-min-height);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    align-items: start;
+    justify-content: start;
+    row-gap: var(--datapad-portrait-header-row-gap);
+    padding:
+      var(--datapad-portrait-header-y)
+      var(--datapad-portrait-content-padding)
+      var(--datapad-portrait-status-separator-gap);
   }
 
   .datapad-app__header h3 {
+    grid-row: 1;
     width: 100%;
-    font-size: var(--datapad-portrait-heading-size);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    letter-spacing: 0.08em;
   }
 
-  .datapad-app__status {
-    width: 100%;
+  .datapad-app__header > .personal-archives__title {
+    grid-row: 1;
+  }
+
+  .datapad-app__header > .personal-archives__location {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0.75rem;
+    font-size: 0.625rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
+
+  .datapad-app__header > .datapad-app__status {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    align-self: start;
   }
 
   .datapad-app__content {
-    padding: var(--datapad-portrait-content-y) var(--datapad-portrait-content-x);
+    padding: var(--datapad-portrait-content-padding);
     gap: var(--datapad-portrait-panel-gap);
   }
 
+  .datapad-app__panel {
+    min-height: 6.5rem;
+    padding: var(--datapad-portrait-content-padding);
+  }
+
+  .datapad-app__panel h4 {
+    font-size: 0.75rem;
+  }
+
   .datapad-app__panel p {
-    font-size: var(--datapad-portrait-body-size);
+    font-size: 0.8125rem;
+  }
+
+  .datapad-app__nav-button {
+    min-height: 2.75rem;
+    min-width: 11rem;
+    font-size: 0.75rem;
   }
 
   .datapad__control {
@@ -566,6 +707,14 @@
     width: var(--datapad-control-symbol-portrait);
     height: var(--datapad-control-symbol-portrait);
   }
+
+  .personal-archives__content {
+    padding: var(--datapad-portrait-content-padding);
+  }
+
+  .personal-archives__status {
+    padding: var(--datapad-portrait-content-padding);
+  }
 }
 
 /* SECTION F — Personal Archives */
@@ -576,19 +725,15 @@
 .personal-archives__header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  gap: 0.25rem;
-  min-height: 3.75rem;
-  padding: 0.55rem 1.5%;
-  border-bottom: 1px solid var(--datapad-panel-border);
-  background: rgb(2 12 20 / 94%);
 }
 
 .personal-archives__footer {
   display: flex;
   align-items: center;
-  min-height: 3.75rem;
-  padding: 0.45rem 1.5%;
+  min-height: 3rem;
+  padding:
+    var(--datapad-portrait-footer-padding)
+    var(--datapad-portrait-content-padding);
   border-top: 1px solid var(--datapad-panel-border);
   background: rgb(2 12 20 / 96%);
 }
@@ -654,7 +799,7 @@
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 1.5%;
+  padding: var(--datapad-portrait-content-padding);
   overscroll-behavior: contain;
 }
 
@@ -680,4 +825,143 @@
   margin-top: 0.65rem;
   color: var(--datapad-secondary-text);
   line-height: 1.5;
+}
+
+.datapad-app__host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.datapad-app__host.personal-archives {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.datapad-system-status {
+  position: absolute;
+  z-index: 5;
+  top: var(--datapad-desktop-header-y);
+  right: var(--datapad-desktop-header-x);
+  bottom: auto;
+  left: auto;
+  display: grid;
+  grid-template-columns: 0.75rem 11.5rem;
+  column-gap: 0.45rem;
+  align-items: center;
+  width: 12.65rem;
+  min-height: 1.2rem;
+  margin: 0;
+  color: var(--datapad-secondary-text);
+  font: 700 0.72rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  text-align: left;
+}
+
+.datapad-system-status__bullet {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--datapad-cyan);
+  box-shadow: 0 0 0.45rem rgb(0 229 255 / 55%);
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+  grid-column: 1;
+  justify-self: start;
+}
+
+.datapad-system-status__bullet[data-colour="violet"] {
+  background: #b58cff;
+  box-shadow: 0 0 0.45rem rgb(181 140 255 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="blue"] {
+  background: var(--datapad-electric-blue);
+  box-shadow: 0 0 0.45rem rgb(0 140 255 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="amber"] {
+  background: #ffba66;
+  box-shadow: 0 0 0.45rem rgb(255 186 102 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="cyan"] {
+  background: var(--datapad-cyan);
+  box-shadow: 0 0 0.45rem rgb(0 229 255 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="red"] {
+  background: var(--datapad-error);
+  box-shadow: 0 0 0.45rem rgb(255 79 145 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="grey"] {
+  background: #8aa0a8;
+  box-shadow: none;
+}
+
+.datapad-system-status__bullet[data-colour="green"] {
+  background: var(--datapad-success);
+  box-shadow: 0 0 0.45rem rgb(0 255 157 / 55%);
+}
+
+.datapad-system-status__bullet[data-animated="true"] {
+  animation: datapad-status-pulse 1.4s ease-in-out infinite;
+}
+
+.datapad-system-status__message {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+
+@keyframes datapad-status-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 1023px) and (orientation: landscape),
+(max-height: 599px) and (orientation: landscape) {
+  .datapad-system-status {
+    top: var(--datapad-landscape-header-y);
+    right: var(--datapad-landscape-header-x);
+    grid-template-columns: 0.75rem 11.5rem;
+    width: 12.65rem;
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 1023px) and (orientation: portrait),
+(max-height: 599px) and (orientation: portrait) {
+  .datapad-system-status {
+    top: 3.25rem;
+    right: var(--datapad-portrait-content-padding);
+    bottom: auto;
+    left: var(--datapad-portrait-content-padding);
+    grid-template-columns: 0.5rem minmax(0, 11.5rem);
+    column-gap: 0.375rem;
+    width: calc(100% - (2 * var(--datapad-portrait-content-padding)));
+    max-width: 12.65rem;
+    min-height: 1.2rem;
+    margin: 0;
+    font-size: 0.6875rem;
+  }
+
+  .datapad-system-status__bullet {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datapad-system-status__bullet {
+    animation: none !important;
+    transition-duration: 0ms;
+  }
 }

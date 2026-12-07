@@ -181,3 +181,21 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Footer Back returns to the existing operating-system Home and remains independent of the hardware Home control.
 - The 44 × 44-pixel minimum target is presentation-specific and does not alter physical datapad controls.
 - Future datapad applications may adopt the header/content/footer convention without changing physical shell ownership.
+
+## DP-03.2.3 persistent System Activity Layer
+- `DatapadApp` owns one persistent `.datapad-system-status` operating-system element for the active datapad session.
+- The status element is a direct sibling of `.datapad-app__host`; application headers and replaceable application content cannot recreate or remove it.
+- `SystemActivityController` remains authoritative for state, messages, timing, cancellation and stale-run protection.
+- `SYSTEM_ACTIVITY_PRESENTATION` centrally maps status labels, functional colours and gentle-pulse behaviour.
+- The reserved status region uses a fixed bullet column and left-aligned message region across application navigation and responsive changes.
+- Desktop uses a header-right status region; portrait presentations use a reserved compact header row.
+- Reduced motion disables decorative pulse and colour transitions while preserving status content and cancellation behavior.
+- The persistent layer is independent of future application transition effects and does not implement Digital Reconstruction.
+
+## DP-03.2.3.1-R1 portrait and synchronization remediation
+- `.datapad-app__header` is the shared portrait header owner; application-specific Personal Archives CSS does not define a competing fixed header dimension.
+- Portrait header sizing uses a 5rem shared minimum, content-derived row sizing and no rigid maximum height.
+- Persistent System Activity remains a sibling of replaceable application content; it is not moved into an application header.
+- Personal Archives final content is presentation-gated by `SystemActivityController` completion, preserving loading state until the minimum presentation duration or actual completion.
+- Genuine directory failures enter `DATA ERROR` immediately; stale and cancelled runs cannot restore final content or status.
+- Future transition effects must consume the authoritative activity/presentation-ready state rather than introduce independent completion timers.

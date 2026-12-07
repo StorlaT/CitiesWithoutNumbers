@@ -205,3 +205,16 @@ Feature: Static project foundation
 - Scroll tests verify persistent header/footer positioning and reachable content.
 - Mobile and desktop evidence verify portrait, landscape, narrow, compact and increased-text layouts.
 - Product-owner visual acceptance remains separate from automated evidence.
+
+## DP-03.2.3 persistent status coverage
+- Unit tests cover centralized status labels, colours, animation mappings, ready/error states and future configuration.
+- Functional tests verify exactly one status element remains mounted and retains DOM identity through navigation and resize.
+- Rendered geometry tests verify bullet size, bullet position, text start, reserved region and header containment across all status-message lengths.
+- Representative portrait and landscape tests execute under Desktop Chromium, Mobile Chromium and Mobile WebKit where configured.
+- Reduced-motion behavior and accessible live-region behavior remain required in functional and accessibility suites.
+
+## DP-03.2.3.1 portrait refinement and synchronization coverage
+- `DP-03231-001` verifies title/location/status separation, 8px portrait bullet, positive separator clearance, 12px header-to-content spacing, narrow 320×568 portrait geometry, footer bounds and Back target geometry.
+- R1 synchronization coverage verifies slow loading, fast completion withholding, synchronized `SYSTEM READY`, and immediate `DATA ERROR` presentation.
+- Unit coverage verifies fast-operation minimum duration, slow actual completion, reduced motion, stale completion and cancellation protection.
+- Complete six-project regression, increased-text certification and product-owner visual acceptance remain required before R1 can be declared fully accepted.

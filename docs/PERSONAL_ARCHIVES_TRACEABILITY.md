@@ -21,6 +21,8 @@
 |---|---|---|
 | DP-03.1 | PA-REQ-006, PA-REQ-007, PA-REQ-009, PA-REQ-010, PA-REQ-011 | Unit schema/status/reference tests |
 | DP-03.2 | PA-REQ-002, PA-REQ-008, PA-REQ-010, PA-REQ-013 | Datapad lifecycle and integration tests |
+| DP-03.2.3 | PA-REQ-008, PA-REQ-010, PA-REQ-013 | Persistent status identity, stationary geometry and responsive browser tests |
+| DP-03.2.3.1-R1 | PA-REQ-008, PA-REQ-010, PA-REQ-013 | Shared portrait header geometry, positive status separator clearance and narrow portrait coverage map to PA-REQ-008 and PA-REQ-013. Loading withholding, presentation readiness, immediate errors and stale cancellation map to PA-REQ-010. Unit and functional coverage accompany implementation; complete visual acceptance remains external product-owner evidence. |
 | DP-03.3 | PA-REQ-001, PA-REQ-009, PA-REQ-013 | Directory functional and Axe tests |
 | DP-03.4 | PA-REQ-002, PA-REQ-003, PA-REQ-007, PA-REQ-008, PA-REQ-013 | Responsive, keyboard and overflow tests |
 | DP-03.5 | PA-REQ-004, PA-REQ-006, PA-REQ-009, PA-REQ-013 | Dossier renderer and status tests |

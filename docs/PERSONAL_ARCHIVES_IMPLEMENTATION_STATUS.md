@@ -59,3 +59,21 @@ Application shell, directory rendering, Personal File rendering, subsection navi
 - Existing software Back, hardware Home, close/reopen and stale-request behavior remain intact.
 - Unit coverage increased to 83 tests. Focused Desktop Chromium datapad coverage passed 29/29.
 - Seven dp0321 evidence images document desktop, landscape, portrait, narrow, compact, scroll and increased-text presentations.
+
+## DP-03.2.3 persistent System Activity Layer
+- Implemented in the current working tree: one persistent `.datapad-system-status` instance mounted outside replaceable application content.
+- `SystemActivityController` remains authoritative; centralized presentation mapping controls label, colour and pulse configuration.
+- Desktop identity and geometry tests pass, as do representative Mobile Chromium and Mobile WebKit portrait tests.
+- Complete engineering and product-owner visual acceptance remain pending.
+- DP-03.2.2 complete engineering certification was not supplied and is not declared complete by this phase.
+
+## DP-03.2.3.1 Journey Lite responsive remediation
+- Portrait title is 15px, location 10px and status 11px.
+- Portrait status bullet is 8 × 8 px; desktop bullet remains 12 × 12 px.
+- Portrait footer measured 57 px with a 44 × 44 px or larger Back target.
+- Shared portrait header ownership now reserves a 5rem minimum with content-driven growth and separate title/location/status rows.
+- `DP-03231-001` passes separator clearance, narrow portrait geometry and horizontal alignment in Desktop Chromium, Mobile Chromium and Mobile WebKit.
+- R1 synchronization tests cover slow loading, fast completion withholding, synchronized success, genuine validation failure and stale cancellation.
+- Unit suite: 96 passing tests.
+- Complete rerun: 274 Playwright scenarios passed, 248 skipped, 0 failures.
+- Increased-text visual verification and product-owner acceptance remain pending.

@@ -104,3 +104,23 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - The bottom-left semantic Back control displays `‹ BACK` and uses at least a 44 × 44-pixel target.
 - Existing hardware Home and datapad lifecycle behavior remain unchanged.
 - Desktop, landscape and portrait evidence is captured; product-owner navigation acceptance remains pending.
+
+## DP-03.2.3 persistent System Activity Layer
+- Persistent operating-system status ownership is separated from replaceable application rendering.
+- Centralized status labels, colours and animation mappings support current activity states and future configuration.
+- Stationary desktop and compact responsive geometry is implemented with reduced-motion support.
+- Identity, stationary-geometry and representative mobile browser tests accompany implementation.
+- Product-owner visual acceptance remains pending before DP-03.2.4 or DP-03.3 authorization.
+
+## DP-03.2.3.1-R1 responsive layout and activity synchronization remediation
+- Portrait and narrow-portrait geometry, shared header ownership and 12px portrait content spacing are implemented.
+- The shared portrait header uses a 5rem minimum height with content-driven growth and no rigid maximum height.
+- Deterministic unit and functional synchronization tests cover loading withholding, success, genuine failures and stale cancellation.
+- Targeted geometry passes in Desktop Chromium, Mobile Chromium and Mobile WebKit.
+- The complete rerun passed 274 Playwright scenarios with 248 intentional skips and no reported failures.
+- Increased-text, complete visual-evidence review and product-owner visual acceptance remain pending.
+
+## DP-03.2.4 application performance and visual polish
+- Comprehensive performance and visual quality review, optimization and documentation.
+- Committed to GitHub with a product-owner-approved version tag.
+- DP-03.2.4 is the final phase for existing Personal Archives implementation before DP-04 authorization.
