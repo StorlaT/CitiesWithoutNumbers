@@ -77,3 +77,11 @@ Application shell, directory rendering, Personal File rendering, subsection navi
 - Unit suite: 96 passing tests.
 - Complete rerun: 274 Playwright scenarios passed, 248 skipped, 0 failures.
 - Increased-text visual verification and product-owner acceptance remain pending.
+
+## DP-03.2.4 Digital Reconstruction Transition Engine
+- Implemented `DigitalReconstructionEngine` with deterministic lifecycle, operation identity, monotonic progress, cleanup and reduced-motion behavior.
+- Personal Archives uses reconstruction for Home-to-Archives navigation while preserving loading and presentation-readiness synchronization.
+- Unit suite: 104 passed.
+- Six-browser regression: 286 passed, 254 skipped, 0 failed/interrupted/unexecuted.
+- Evidence: `visual-candidates/dp0324-reconstruction/`.
+- Product-owner desktop, Journey Lite and physical-device visual/performance acceptance remain pending.

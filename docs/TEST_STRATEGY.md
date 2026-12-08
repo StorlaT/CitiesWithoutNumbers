@@ -218,3 +218,9 @@ Feature: Static project foundation
 - R1 synchronization coverage verifies slow loading, fast completion withholding, synchronized `SYSTEM READY`, and immediate `DATA ERROR` presentation.
 - Unit coverage verifies fast-operation minimum duration, slow actual completion, reduced motion, stale completion and cancellation protection.
 - Complete six-project regression, increased-text certification and product-owner visual acceptance remain required before R1 can be declared fully accepted.
+
+## DP-03.2.4 Digital Reconstruction coverage
+- Unit tests cover lifecycle, operation identity, monotonic progress, cancellation, error, obsolete updates and reduced motion.
+- Desktop functional tests cover success, immediate Back cancellation and immediate validation-error cleanup.
+- Visual evidence covers 25/50/75/complete, portrait, landscape, narrow, compact, reduced motion and error presentations.
+- Complete six-browser regression and accessibility coverage are required against the final source fingerprint.

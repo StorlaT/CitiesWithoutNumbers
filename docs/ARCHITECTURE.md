@@ -199,3 +199,10 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - Personal Archives final content is presentation-gated by `SystemActivityController` completion, preserving loading state until the minimum presentation duration or actual completion.
 - Genuine directory failures enter `DATA ERROR` immediately; stale and cancelled runs cannot restore final content or status.
 - Future transition effects must consume the authoritative activity/presentation-ready state rather than introduce independent completion timers.
+
+## DP-03.2.4 Digital Reconstruction Transition Engine
+- `js/digital-reconstruction.js` owns only transition lifecycle, reveal progress, the cyan scanning line, temporary focus treatment and cleanup.
+- `SystemActivityController` remains authoritative for activity state, nominal stages, presentation readiness, errors and cancellation.
+- `DatapadApp` connects Personal Archives navigation to a reconstruction operation and preserves `presentationReady` as the only successful final-content gate.
+- Reconstruction targets are replaceable application header/content regions; persistent status and physical shell regions remain outside the target.
+- Future applications may opt in by supplying an incoming target and consuming controller identity/readiness. They must not create independent timers or status/activity controllers.

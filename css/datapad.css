@@ -964,4 +964,33 @@
     animation: none !important;
     transition-duration: 0ms;
   }
+
+  .digital-reconstruction__line,
+  .digital-reconstruction__target,
+  .digital-reconstruction__resolving {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.digital-reconstruction__target {
+  will-change: clip-path, filter;
+  transition: clip-path 100ms linear, filter 150ms ease-out;
+}
+
+.digital-reconstruction__resolving {
+  clip-path: none !important;
+  filter: blur(0) !important;
+  will-change: auto;
+}
+
+.digital-reconstruction__line {
+  position: absolute;
+  z-index: 8;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: var(--datapad-cyan);
+  box-shadow: 0 0 0.25rem rgb(0 229 255 / 75%), 0 0 0.75rem rgb(0 229 255 / 35%);
+  pointer-events: none;
+  transition: left 100ms linear;
 }

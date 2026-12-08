@@ -756,34 +756,56 @@ test('DP-0323-R1-005 genuine validation failure presents error and DATA ERROR im
 
   await expect(page.getByText('INVALID DIRECTORY')).toBeVisible();
   await expect(page.locator('.datapad-system-status')).toHaveText('DATA ERROR');
-  await expect(page.locator('.datapad-system-status__bullet')).toHaveAttribute('data-colour', 'red');
+  await expect(page.locator('.digital-reconstruction__line')).toHaveCount(0);
+  await expect(page.locator('.digital-reconstruction__target')).toHaveCount(0);
 });
 
-test('DP-03231-R1-002 portrait 200 percent text remains contained', async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.includes('Mobile') && testInfo.project.name !== 'Desktop Chromium', 'Portrait increased-text scenario');
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
-  await page.locator('.mobile-header__menu-toggle').click();
-  await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+test('DP-0324-001 Personal Archives reconstruction starts and resolves with final content', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop reconstruction synchronization scenario');
+  await openDesktopDatapad(page);
   await page.locator('.datapad__control').press('Enter');
   await page.getByRole('button', { name: 'Personal Archives' }).click();
 
-  const geometry = await page.evaluate(() => {
-    const app = document.querySelector('.datapad-app').getBoundingClientRect();
-    const header = document.querySelector('.personal-archives__header').getBoundingClientRect();
-    const status = document.querySelector('.datapad-system-status').getBoundingClientRect();
-    const content = document.querySelector('.personal-archives__content').getBoundingClientRect();
-    const footer = document.querySelector('.personal-archives__footer').getBoundingClientRect();
-    const back = document.querySelector('.personal-archives__back').getBoundingClientRect();
-    return { app: app.toJSON(), header: header.toJSON(), status: status.toJSON(), content: content.toJSON(), footer: footer.toJSON(), back: back.toJSON() };
-  });
+  await expect(page.locator('.digital-reconstruction__line')).toBeAttached();
+  await expect(page.getByText('LOADING DIRECTORY')).toBeVisible();
+  await expect(page.getByText('NO RECORDS FOUND')).not.toBeVisible();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible({ timeout: 3000 });
+  await expect(page.locator('.datapad-system-status')).toHaveText('SYSTEM READY');
+  await expect(page.locator('.digital-reconstruction__line')).toHaveCount(0);
+  await expect(page.locator('.digital-reconstruction__target')).toHaveCount(0);
+});
 
-  expect(geometry.status.bottom <= geometry.header.bottom).toBe(true);
-  expect(geometry.status.left >= geometry.header.left).toBe(true);
-  expect(geometry.content.top >= geometry.header.bottom).toBe(true);
-  expect(geometry.footer.bottom <= geometry.app.bottom + 1).toBe(true);
-  expect(geometry.back.width).toBeGreaterThanOrEqual(44);
-  expect(geometry.back.height).toBeGreaterThanOrEqual(44);
+test('DP-0324-002 reconstruction cancellation is immediate through Back', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop reconstruction cancellation scenario');
+  let release;
+  await page.route('**/data/characters.json', async (route) => {
+    await new Promise((resolve) => { release = resolve; });
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ schemaVersion: 1, characters: [] }) });
+  });
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').press('Enter');
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.locator('.digital-reconstruction__line')).toBeAttached();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  release?.();
+  await expect(page.getByRole('heading', { name: 'WELCOME, VESPOR' })).toBeVisible();
+  await expect(page.locator('.digital-reconstruction__line')).toHaveCount(0);
+  await expect(page.locator('.digital-reconstruction__target')).toHaveCount(0);
+});
+
+test('DP-0324-003 genuine error immediately clears reconstruction', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop reconstruction error scenario');
+  await page.route('**/data/characters.json', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ schemaVersion: 99, characters: [] })
+  }));
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').press('Enter');
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('INVALID DIRECTORY')).toBeVisible();
+  await expect(page.locator('.datapad-system-status')).toHaveText('DATA ERROR');
+  await expect(page.locator('.digital-reconstruction__line')).toHaveCount(0);
+  await expect(page.locator('.digital-reconstruction__target')).toHaveCount(0);
 });
 

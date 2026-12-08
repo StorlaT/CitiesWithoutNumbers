@@ -120,7 +120,9 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - The complete rerun passed 274 Playwright scenarios with 248 intentional skips and no reported failures.
 - Increased-text, complete visual-evidence review and product-owner visual acceptance remain pending.
 
-## DP-03.2.4 application performance and visual polish
-- Comprehensive performance and visual quality review, optimization and documentation.
-- Committed to GitHub with a product-owner-approved version tag.
-- DP-03.2.4 is the final phase for existing Personal Archives implementation before DP-04 authorization.
+## DP-03.2.4 Digital Reconstruction Transition Engine
+- A reusable, application-agnostic reconstruction engine is implemented and integrated with Personal Archives.
+- The engine derives visual progress from System Activity lifecycle state and uses presentation readiness for final resolution.
+- Complete unit and six-browser engineering verification passed.
+- Product-owner desktop, Journey Lite and physical-device performance acceptance remain pending.
+- Next authorized implementation after acceptance: DP-03.3 Character Directory.

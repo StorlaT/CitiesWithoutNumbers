@@ -1,5 +1,6 @@
 import { PersonalArchivesController, PERSONAL_ARCHIVES_LOADING_STATE } from './personal-archives.js';
 import { SystemActivityController, SYSTEM_ACTIVITY_MESSAGES } from './system-activity-controller.js';
+import { DigitalReconstructionEngine } from './digital-reconstruction.js';
 
 export function transitionDatapadState(state, destination = 'home', action = 'activate') {
   if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
@@ -18,8 +19,12 @@ export class DatapadApp {
     this.destination = 'home';
     this.elements = new Set();
     this.personalArchives = new PersonalArchivesController();
+    this.reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.systemActivity = new SystemActivityController({
-      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      reducedMotion: this.reducedMotionMedia.matches
+    });
+    this.reconstruction = new DigitalReconstructionEngine({
+      reducedMotion: this.reducedMotionMedia.matches
     });
     this.deviceOwner = Object.freeze({ id: 'vespor', displayName: 'Vespor' });
     this.presentationReady = false;
@@ -81,10 +86,12 @@ export class DatapadApp {
 
     if (destination === 'personal-archives') {
       this.systemActivity.cancel();
+      this.reconstruction.cancel();
       this.presentationReady = false;
       this.archivesDataReady = null;
       this.personalArchives.reset();
       this.render();
+      this.reconstruction.begin(this.applicationHost, { reducedMotion: this.reducedMotionMedia.matches });
       this.systemActivity.start('openPersonalArchives', async () => {
         await this.personalArchives.open((state) => {
           this.archivesDataReady = state;
@@ -96,8 +103,14 @@ export class DatapadApp {
         this.archivesDataReady = this.personalArchives.getState();
         this.presentationReady = true;
         this.render();
+        if (result.error || result.result?.loadingState === 'error') {
+          this.reconstruction.error();
+        } else {
+          this.reconstruction.resolve();
+        }
       });
     } else {
+      this.reconstruction.cancel();
       this.presentationReady = false;
       this.archivesDataReady = null;
       this.personalArchives.invalidate();
@@ -111,6 +124,7 @@ export class DatapadApp {
     this.state = transition.state;
     this.destination = transition.destination;
     this.personalArchives.reset();
+    this.reconstruction.cancel();
     this.presentationReady = false;
     this.archivesDataReady = null;
     this.systemActivity.cancel();
@@ -287,6 +301,10 @@ export class DatapadApp {
 
   renderSystemStatus(activity) {
     if (!this.activityElement) return;
+
+    if (this.reconstruction && this.destination === 'personal-archives') {
+      this.reconstruction.updateActivity(activity);
+    }
 
     const presentation = this.systemActivity.getPresentation();
     const bullet = this.activityElement.querySelector('.datapad-system-status__bullet');
