@@ -55,12 +55,33 @@
       "description": "A photograph of Lil'Nikki with a priceless keepsake.",
       "enabled": true
     },
-    {
+        {
       "id": "crew-getaway",
       "title": "The Getaway",
       "image": "assets/scrapbook/scrapbook-crew-getaway.webp",
       "fullImage": "assets/scrapbook/photos/getaway-original.webp",
       "description": "Vespor and the crew take a getaway together.",
+      "enabled": true
+    },
+    {
+      "id": "graffiti-painted-tiffany",
+      "title": "Graffiti Painted Tiffany",
+      "image": "assets/scrapbook/scrapbook-graffiti-painted-tiffany.webp",
+      "description": "A scrapbook memory featuring graffiti-painted Tiffany.",
+      "enabled": true
+    },
+    {
+      "id": "maintenance-crew",
+      "title": "The Maintenance Crew",
+      "image": "assets/scrapbook/scrapbook-maintenance-crew.webp",
+      "description": "A photograph of the maintenance crew.",
+      "enabled": true
+    },
+    {
+      "id": "surprise-meet-and-greet",
+      "title": "Surprise Meet and Greet",
+      "image": "assets/scrapbook/scrapbook-surprise-meet-and-greet.webp",
+      "description": "A scrapbook memory of a surprise meet and greet.",
       "enabled": true
     }
   ]
