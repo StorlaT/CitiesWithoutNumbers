@@ -64,16 +64,10 @@
       "enabled": true
     },
     {
-      "id": "graffiti-painted-tiffany",
-      "title": "Graffiti Painted Tiffany",
-      "image": "assets/scrapbook/scrapbook-graffiti-painted-tiffany.webp",
-      "description": "A scrapbook memory featuring graffiti-painted Tiffany.",
-      "enabled": true
-    },
-    {
       "id": "maintenance-crew",
       "title": "The Maintenance Crew",
       "image": "assets/scrapbook/scrapbook-maintenance-crew.webp",
+      "fullImage": "assets/scrapbook/photos/maintenance-crew-original.webp",
       "description": "A photograph of the maintenance crew.",
       "enabled": true
     },
@@ -81,7 +75,16 @@
       "id": "surprise-meet-and-greet",
       "title": "Surprise Meet and Greet",
       "image": "assets/scrapbook/scrapbook-surprise-meet-and-greet.webp",
+      "fullImage": "assets/scrapbook/photos/meet-and-greet-original.webp",
       "description": "A scrapbook memory of a surprise meet and greet.",
+      "enabled": true
+    },
+    {
+      "id": "graffiti-painted-tiffany",
+      "title": "Graffiti Painted Tiffany",
+      "image": "assets/scrapbook/scrapbook-graffiti-painted-tiffany.webp",
+      "fullImage": "assets/scrapbook/photos/graffiti-tiffany-original.webp",
+      "description": "A scrapbook memory featuring graffiti-painted Tiffany.",
       "enabled": true
     }
   ]
