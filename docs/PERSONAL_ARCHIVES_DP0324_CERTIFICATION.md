@@ -86,6 +86,10 @@ Configuration:
 - Exact unit tests: 110 passed, 0 failed, 0 skipped, 0 cancelled, 0 interrupted, 0 unexecuted.
 - The 301/251 totals above were established by a fresh complete Playwright run on the final worktree.
 - The earlier 300-pass aggregate was an arithmetic/reporting discrepancy; the fresh sum is 301 passed.
+- Hosted Workflow 48620745270 had a functional-suite failure: 255 passed, 157 skipped, 2 failed. The history is not reported as passing.
+- Both failures were Desktop WebKit scrapbook-next-corner actionability stability timeouts.
+- Eight targeted local Desktop WebKit executions passed: two initial executions and six repeated executions.
+- These hosted failures are registered as CWN-KI-001, non-blocking, pending native Safari verification or stronger reproducible evidence.
 
 ## Accessibility
 Configured Axe scenarios in the accessibility suite are treated as passing only where the browser logs contain no violation and the scenario executed.

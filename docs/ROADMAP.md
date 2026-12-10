@@ -126,3 +126,9 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Complete unit and six-browser engineering verification passed.
 - Product-owner desktop, Journey Lite and physical-device performance acceptance is complete.
 - The next authorized implementation is DP-03.3 Character Directory.
+
+## Known hosted WebKit risk
+- `CWN-KI-001` records two isolated GitHub Actions Desktop WebKit Scrapbook navigation stability failures.
+- Local targeted certification is 8/8 passing; no production defect or hosted recurrence is confirmed.
+- Native Safari manual verification or additional reproducible diagnostic evidence is required to reopen investigation.
+- The issue is non-blocking for continued feature development subject to product-owner acceptance.

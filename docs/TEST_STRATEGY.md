@@ -240,3 +240,9 @@ Feature: Static project foundation
 - Unit tests verify Journey 1800ms, Journey Lite 1200ms and derived one-third/two-thirds stage offsets.
 - DatapadApp integration tests verify profile selection at operation start and profile preservation during resize.
 - Browser totals reconcile to 301 passed from the sum of individual browser logs, not the earlier incorrect monolithic 300 passed aggregate.
+
+## Hosted functional artifact preservation
+- GitHub Actions preserves the Playwright report and `test-results/` immediately after `npm run test:functional`.
+- The dedicated functional artifact step uses `if: always()` so traces, error-context files and failure diagnostics survive functional-suite failure.
+- The existing combined visual/test artifact upload remains unchanged.
+- This is diagnostic artifact collection only; Playwright browser projects, worker count, retries, assertions, exclusions and timeouts remain unchanged.

@@ -118,3 +118,9 @@ Application shell, directory rendering, Personal File rendering, subsection navi
 - The standalone unit process now exits naturally with code 0.
 - Product-owner timing and manual regression acceptance are complete and recorded.
 - The final certification is complete and ready to commit; no commit or push was performed.
+
+## CWN-KI-001 hosted Desktop WebKit risk deferral
+- GitHub Actions Workflow 48620745270 failed only the functional suite: 255 passed, 157 skipped, 2 Desktop WebKit scrapbook navigation failures.
+- The earlier local certification result remains 301 passed, 251 skipped, 0 failed.
+- Eight targeted local Desktop WebKit executions passed.
+- No production defect is confirmed; native Safari verification remains pending.
