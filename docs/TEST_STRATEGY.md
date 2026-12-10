@@ -224,3 +224,19 @@ Feature: Static project foundation
 - Desktop functional tests cover success, immediate Back cancellation and immediate validation-error cleanup.
 - Visual evidence covers 25/50/75/complete, portrait, landscape, narrow, compact, reduced motion and error presentations.
 - Complete six-browser regression and accessibility coverage are required against the final source fingerprint.
+
+## DP-03.2.4.1 fluid reconstruction and scrapbook regression
+- Unit tests verify elapsed-time progress, continuous advancement, 95% slow-operation holding and stale callback cancellation.
+- Functional tests run reconstruction success, Back cancellation and DATA ERROR cleanup in Desktop Chromium, Mobile Chromium and Mobile WebKit.
+- `DP-03231-R1-002` restores 200% text containment coverage and the red DATA ERROR bullet assertion is restored.
+- Scrapbook unit and functional fixtures derive expected counts/navigation from the authoritative ten-memory configuration.
+
+## DP-03.2.4.2 timing and presentation coverage
+- Unit tests verify 0/400/800ms stage offsets, orange/green presentation mappings and retained VERIFYING DATA capability.
+- Functional tests verify reconstruction success/cancellation/error, red DATA ERROR, mobile coverage and 200% text containment.
+- Full browser projects verify protected datapad, scrapbook and viewer behavior against the exact final implementation.
+
+## DP-03.2.4.3 presentation profile coverage
+- Unit tests verify Journey 1800ms, Journey Lite 1200ms and derived one-third/two-thirds stage offsets.
+- DatapadApp integration tests verify profile selection at operation start and profile preservation during resize.
+- Browser totals reconcile to 301 passed from the sum of individual browser logs, not the earlier incorrect monolithic 300 passed aggregate.

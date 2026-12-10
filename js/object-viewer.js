@@ -18,14 +18,9 @@ export class ObjectViewer {
     this.scrapbook = null;
     this.datapad = null;
     this.activeOwner = null;
-    this.openRequestId = 0;
     this.handleResize = () => {
-      if (!this.dialog.open) return;
-      if (this.activeOwner === 'scrapbook' && this.scrapbook) {
-        this.scrapbook.handleResize();
-      } else if (this.activeOwner === 'datapad' && this.datapad) {
-        this.datapad.handleResize();
-      }
+      if (this.activeOwner === 'scrapbook') this.scrapbook?.handleResize();
+      if (this.activeOwner === 'datapad') this.datapad?.handleResize();
     };
     window.addEventListener('resize', this.handleResize);
 
@@ -43,7 +38,6 @@ export class ObjectViewer {
   }
 
   async open(hotspot, activator) {
-    const requestId = ++this.openRequestId;
     this.previousFocus = activator instanceof HTMLElement ? activator : document.activeElement;
     const config = placeholders[hotspot.contentView] || {
       title: hotspot.label,
@@ -82,28 +76,22 @@ export class ObjectViewer {
 
       if (!this.scrapbook) {
         const content = this.dialog.querySelector('[data-viewer-content]');
-        this.scrapbook = new ScrapbookEngine(content, () => this.activeOwner === 'scrapbook' && this.dialog.open);
+        this.scrapbook = new ScrapbookEngine(content);
       }
       await this.scrapbook.open();
-      if (requestId === this.openRequestId && this.activeOwner === 'scrapbook' && this.dialog.open) {
-        this.activeOwner = 'scrapbook';
-      }
+      this.activeOwner = 'scrapbook';
       return;
     }
 
     if (!config.source) {
-      if (requestId !== this.openRequestId) return;
-      this.activeOwner = 'placeholder';
-      this.dialog.classList.remove('viewer--scrapbook', 'viewer--datapad');
       this.renderEmpty('Placeholder content is not configured yet.');
       return;
     }
 
-    this.activeOwner = 'placeholder';
-    await this.loadData(config, requestId);
+    await this.loadData(config);
   }
 
-  async loadData(config, requestId) {
+  async loadData(config) {
     this.loading = true;
 
     try {
@@ -111,13 +99,14 @@ export class ObjectViewer {
       if (!response.ok) throw new Error(`Data unavailable (${response.status}).`);
 
       const payload = await response.json();
-      if (requestId !== this.openRequestId || this.activeOwner !== 'placeholder') return;
-
       const items = Array.isArray(payload[config.key]) ? payload[config.key] : null;
-      if (!Array.isArray(items)) throw new Error('The campaign data format was not recognized.');
+
+      if (!Array.isArray(items)) {
+        throw new Error('The campaign data format was not recognized.');
+      }
 
       if (items.length === 0) {
-        this.renderEmpty('No campaign records have been added yet. This is an intentionally empty placeholder.', requestId);
+        this.renderEmpty('No campaign records have been added yet. This is an intentionally empty placeholder.');
       } else {
         const list = document.createElement('ul');
         items.forEach((item) => {
@@ -128,13 +117,12 @@ export class ObjectViewer {
         this.dialog.querySelector('[data-viewer-content]').replaceChildren(list);
       }
     } catch (error) {
-      if (requestId !== this.openRequestId || this.activeOwner !== 'placeholder') return;
       const state = document.createElement('p');
       state.className = 'viewer__state viewer__state--error';
       state.textContent = `Could not load placeholder data. ${error instanceof Error ? error.message : 'Unknown error.'}`;
       this.dialog.querySelector('[data-viewer-content]').replaceChildren(state);
     } finally {
-      if (requestId === this.openRequestId) this.loading = false;
+      this.loading = false;
     }
   }
 
@@ -146,7 +134,6 @@ export class ObjectViewer {
   }
 
   close() {
-    ++this.openRequestId;
     this.activeOwner = null;
     if (this.datapad) {
       this.datapad.reset();

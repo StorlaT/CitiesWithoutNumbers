@@ -1,6 +1,6 @@
 # Personal Archives DP-03.2.4 Digital Reconstruction Acceptance Matrix
 
-Status: **ENGINEERING COMPLETE — PRODUCT-OWNER VISUAL AND PHYSICAL-DEVICE ACCEPTANCE PENDING**
+Status: **DP-03.2.4-CERT COMPLETE — PRODUCT-OWNER ACCEPTANCE ACCEPTED**
 
 ## Starting baseline
 - Branch: `main`
@@ -75,20 +75,38 @@ Status: **ENGINEERING COMPLETE — PRODUCT-OWNER VISUAL AND PHYSICAL-DEVICE ACCE
 | AC-60 | Intermediate states verified | PASS — Automated verification | Evidence and stages captured |
 | AC-61 | Mobile Chromium coverage | PASS — Automated verification | Complete Mobile Chromium project passes |
 | AC-62 | Mobile WebKit coverage | PASS — Automated verification | Complete Mobile WebKit project passes |
-| AC-63 | Complete unit regression | PASS — Automated verification | 104 unit tests passed |
-| AC-64 | Complete six-browser regression | PASS — Automated verification | 286 passed, 254 skipped, 0 failures |
+| AC-63 | Complete unit regression | PASS — Automated verification | 110 unit tests passed on the final worktree |
+| AC-64 | Complete six-browser regression | PASS — Automated verification | 301 passed, 251 skipped, 0 failures |
 | AC-65 | Accessibility regression | PASS — Automated verification | Complete configured Axe/project coverage |
 | AC-66 | Browser skips reconciled | PASS — Documentation or inspection | Existing applicability exclusions documented |
-| AC-67 | Final-source integrity is established | PASS — Documentation or inspection | `ci-artifacts/dp0324-final-source-manifest.txt`, fingerprint `1b9d841d8feb73eb76df117583c8e702b83544a6efd00e6aac713529014d3066` |
+| AC-67 | Final-source integrity is established | PASS — Documentation or inspection | `ci-artifacts/cert-current-source-manifest.txt`, test-adjusted fingerprint `e65efe71733855c6a4a8c09049ea96095c5d8ba2abf2671c4dc1b7dd11dbee66` |
 | AC-68 | Required visual evidence supplied | PASS — Documentation or inspection | `visual-candidates/dp0324-reconstruction/` |
 | AC-69 | Apartment/scrapbook unaffected | PASS — Automated verification | Complete project regressions |
 | AC-70 | Character Directory remains empty | PASS — Documentation or inspection | `data/characters.json` unchanged |
 | AC-71 | Future application integration is documented | PASS — Documentation or inspection | `docs/ARCHITECTURE.md` documents the integration contract |
 | AC-72 | No unauthorized future functionality | PASS — Documentation or inspection | No new application or character functionality |
 | AC-73 | Decisions/limitations disclosed | PASS — Documentation or inspection | Engineering report identifies remaining browser/product review |
-| AC-74 | Product-owner desktop acceptance | PENDING PRODUCT-OWNER ACCEPTANCE | Visual acceptance explicitly outstanding |
-| AC-75 | Product-owner Journey Lite acceptance | PENDING PRODUCT-OWNER ACCEPTANCE | Visual acceptance explicitly outstanding |
-| AC-76 | Product-owner physical-device performance acceptance | PENDING PRODUCT-OWNER ACCEPTANCE | Physical review explicitly outstanding |
+| AC-74 | Product-owner desktop acceptance | PASS — Product-owner acceptance | "timing is fixed" and manual regression accepted |
+| AC-75 | Product-owner Journey Lite acceptance | PASS — Product-owner acceptance | Manual pacing and regression accepted |
+| AC-76 | Product-owner physical-device performance acceptance | PASS — Product-owner acceptance | "everything is good from a manual regression we can move on" |
 
-## Technical limitation
-The current implementation introduces a browser DOM line and applies CSS filters/clipping to header/content targets. Final-source fingerprinting and future-integration documentation must be completed before full phase certification.
+## DP-03.2.4-CERT-R1 unit timing remediation
+
+| ID | Criterion | Result | Evidence |
+|---|---|---|---|
+| R1-AC-01 | Stalled-test root cause confirmed | PASS | `DP-0322-002` remained unresolved after fake time advanced only 300ms against a 1200ms presentation minimum |
+| R1-AC-02 | `DP-0322-002` completes successfully | PASS | Isolated and complete suites pass |
+| R1-AC-03 | Equivalent obsolete assumptions reviewed | PASS | Journey Lite duration replaced hard-coded timing in `DP-0322-003` and `DP-0323-R1-001` |
+| R1-AC-04 | Original test intent preserved | PASS | Staged loading, no premature completion and READY completion remain asserted |
+| R1-AC-05 | No regression assertions weakened | PASS | Assertions preserved and strengthened with a pre-completion unsettled check |
+| R1-AC-06 | Authoritative timing used appropriately | PASS | `getPresentationTiming('journeyLite')` supplies duration and stage offsets |
+| R1-AC-07 | Approved defaults independently verified | PASS | `presentation-timing.test.js` independently asserts 1800/1200 and one-third/two-thirds boundaries |
+| R1-AC-08 | All declared unit tests executed | PASS | 110 tests discovered and executed |
+| R1-AC-09 | All unit tests pass | PASS | 110 passed, 0 failed |
+| R1-AC-10 | Runner terminates naturally | PASS | Standalone `node --test` completed without forced exit |
+| R1-AC-11 | Runner exit code 0 | PASS | Exit code 0 |
+| R1-AC-12 | Production source unchanged | PASS | Only `tests/unit/system-activity-controller.test.js` changed |
+| R1-AC-13 | Browser certification remains valid | PASS | Production source and Playwright/test configuration unchanged |
+| R1-AC-14 | Final-source integrity established | PASS | Updated manifest fingerprint `e65efe71733855c6a4a8c09049ea96095c5d8ba2abf2671c4dc1b7dd11dbee66` |
+| R1-AC-15 | Certification documentation updated | PASS | Certification, acceptance and implementation-status records updated |
+| R1-AC-16 | Commit readiness established | PASS | Awaiting authorization to commit/push |

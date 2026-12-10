@@ -2,14 +2,9 @@ import { DatapadApp } from './datapad-app.js';
 
 export const DATAPAD_GEOMETRY = Object.freeze({
   canvas: Object.freeze({ width: 1586, height: 992 }),
-  landscapeScreen: Object.freeze({ x: 0.1400, y: 0.1109, width: 0.8032, height: 0.7660 }),
-  portraitScreen: Object.freeze({ x: 0.1109, y: 0.0568, width: 0.7660, height: 0.8032 }),
-  landscapeSafeArea: Object.freeze({ top: 0.02493, right: 0.01855, bottom: 0.01305, left: 0.01407 }),
-  portraitSafeArea: Object.freeze({ top: 0.01855, right: 0.01305, bottom: 0.01407, left: 0.02493 }),
-  landscapeControl: Object.freeze({ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 }),
-  portraitControl: Object.freeze({ x: 0.4390, y: 0.8745, width: 0.1263, height: 0.1263 }),
-  screen: Object.freeze({ x: 0.1400, y: 0.1109, width: 0.8032, height: 0.7660 }),
-  control: Object.freeze({ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 })
+  screen: Object.freeze({ x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 }),
+  control: Object.freeze({ x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 }),
+  screenChamfer: Object.freeze({ x: 0.032, y: 0.053 })
 });
 
 export function transformLandscapeRect(rect) {
@@ -96,13 +91,6 @@ export class DatapadShell {
         control.addEventListener('pointerup', () => control.classList.remove('datapad__control--pressing'));
         control.addEventListener('pointercancel', () => control.classList.remove('datapad__control--pressing'));
         control.addEventListener('pointerleave', () => control.classList.remove('datapad__control--pressing'));
-        control.addEventListener('lostpointercapture', () => control.classList.remove('datapad__control--pressing'));
-        control.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') control.classList.add('datapad__control--pressing');
-        });
-        control.addEventListener('keyup', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') control.classList.remove('datapad__control--pressing');
-        });
 
         control.addEventListener('click', () => {
             control.classList.remove('datapad__control--pressing');
@@ -159,16 +147,11 @@ export class DatapadShell {
     }
 
     handleResize() {
-        // State and DOM remain intact; CSS media rules handle presentation changes.
+        this.app.reconstruction?.refreshGeometry?.();
     }
 
     reset() {
         this.app.reset();
-        if (this.orientationMedia && this.handleOrientationChange) {
-            this.orientationMedia.removeEventListener('change', this.handleOrientationChange);
-            this.orientationMedia = null;
-            this.handleOrientationChange = null;
-        }
         const screen = this.container.querySelector('.datapad__screen');
         if (screen) {
             screen.setAttribute('role', 'img');

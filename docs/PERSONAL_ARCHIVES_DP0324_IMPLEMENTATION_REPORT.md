@@ -1,7 +1,7 @@
 # DP-03.2.4 Digital Reconstruction Implementation Report
 
 ## Executive summary
-DP-03.2.4 technical implementation is complete for the Personal Archives consumer. A reusable reconstruction engine, synchronized cyan reveal line, temporary blur, final focus cleanup, error cleanup and cancellation cleanup are implemented. Product-owner desktop, Journey Lite and physical-device acceptance remain pending.
+DP-03.2.4 technical implementation is complete for the Personal Archives consumer. A reusable reconstruction engine, synchronized cyan reveal line, temporary blur, final focus cleanup, error cleanup and cancellation cleanup are implemented. Product-owner desktop, Journey Lite and physical-device acceptance is complete.
 
 ## Implementation
 - Added `js/digital-reconstruction.js`.
@@ -23,10 +23,11 @@ DP-03.2.4 technical implementation is complete for the Personal Archives consume
 ## Visual evidence
 Evidence is in `visual-candidates/dp0324-reconstruction/`.
 
-## Remaining acceptance
-- AC-74: product-owner desktop visual acceptance remains pending.
-- AC-75: product-owner Journey Lite visual acceptance remains pending.
-- AC-76: product-owner physical-device performance acceptance remains pending.
+## Final acceptance
+- AC-74: product-owner desktop visual acceptance is accepted.
+- AC-75: product-owner Journey Lite visual acceptance is accepted.
+- AC-76: product-owner physical-device performance acceptance is accepted.
+- Product-owner manual regression: "everything is good from a manual regression we can move on".
 
 ## Repository
 - Starting branch: `main`

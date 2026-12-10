@@ -28,23 +28,24 @@ test('REQ-SCRAPBOOK-102 desktop memory navigation and odd final blank page', asy
   await openScrapbook(page);
 
   const next = page.getByRole('button', { name: 'Turn to next scrapbook spread or page' });
-  const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4'];
+  const memorySpreadCount = 5;
 
-  for (const status of statuses) {
+  for (let index = 1; index <= memorySpreadCount; index += 1) {
+    const status = `Memory spread ${index}`;
     await next.click();
     await expect(page.locator('.scrapbook__book')).toHaveAttribute('data-page-turn-state', 'idle', { timeout: 10_000 });
     await expect(page.locator('.scrapbook__turn-layer')).toHaveCount(0, { timeout: 10_000 });
     await expect(page.locator('.scrapbook__status')).toHaveText(status, { timeout: 10_000 });
   }
 
-  await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapbook-crew-getaway\.webp$/);
-  await expect(page.locator('.scrapbook__image').nth(1)).toHaveAttribute('src', /scrapbook-blank-page\.webp$/);
+  await expect(page.locator('.scrapbook__image').nth(0)).toHaveAttribute('src', /scrapbook-surprise-meet-and-greet\.webp$/);
+  await expect(page.locator('.scrapbook__image').nth(1)).toHaveAttribute('src', /scrapbook-graffiti-painted-tiffany\.webp$/);
 });
 
 test('REQ-SCRAPBOOK-103 desktop closing spread and Escape dismissal', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes('Mobile'), 'Desktop scrapbook scenario');
   await openScrapbook(page);
-  const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4', 'Closing spread'];
+  const statuses = ['Memory spread 1', 'Memory spread 2', 'Memory spread 3', 'Memory spread 4', 'Memory spread 5', 'Closing spread'];
   for (const status of statuses) {
     await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
     await expect(page.locator('.scrapbook__book')).toHaveAttribute('data-page-turn-state', 'idle', { timeout: 10_000 });
@@ -70,7 +71,7 @@ test('REQ-SCRAPBOOK-104 mobile title and memory navigation', async ({ page }) =>
   await expect(page.locator('.scrapbook__spread--mobile .scrapbook__page')).toHaveCount(1);
 
   await page.getByRole('button', { name: 'Turn to next scrapbook spread or page' }).click();
-  await expect(page.locator('.scrapbook__status')).toHaveText('Memory page 1 of 7');
+  await expect(page.locator('.scrapbook__status')).toHaveText('Memory page 1 of 10');
   await expect(page.locator('.scrapbook__image')).toHaveAttribute('src', /scrapbook-aura-quiet-moment\.webp$/);
 });
 

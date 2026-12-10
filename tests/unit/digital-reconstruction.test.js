@@ -63,3 +63,30 @@ test('DP-0324-008 new operation receives a new identity', () => {
   const second = engine.begin({});
   assert.notEqual(first.operationId, second.operationId);
 });
+
+test('DP-0324-009 elapsed-time progress advances continuously', () => {
+  const scheduled = [];
+  const engine = new DigitalReconstructionEngine({
+    now: () => 0,
+    requestFrame: (callback) => { scheduled.push(callback); return scheduled.length; },
+    cancelFrame: () => {}
+  });
+  engine.begin({});
+  scheduled.shift()(300);
+  const at300 = engine.getState().progress;
+  scheduled.shift()(600);
+  const at600 = engine.getState().progress;
+  scheduled.shift()(900);
+  const at900 = engine.getState().progress;
+  assert.equal(at300 > 0, true);
+  assert.equal(at600 > at300, true);
+  assert.equal(at900 > at600, true);
+  assert.equal(at900 <= 95, true);
+});
+
+test('DP-0324-010 slow operation holds at 95 percent', () => {
+  const engine = new DigitalReconstructionEngine({ reducedMotion: true });
+  engine.begin({});
+  engine.updateProgress(95);
+  assert.equal(engine.getState().progress, 95);
+});

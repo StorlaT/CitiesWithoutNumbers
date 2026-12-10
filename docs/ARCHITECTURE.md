@@ -206,3 +206,23 @@ No authentication or secrets are implemented. All data deployed to GitHub Pages 
 - `DatapadApp` connects Personal Archives navigation to a reconstruction operation and preserves `presentationReady` as the only successful final-content gate.
 - Reconstruction targets are replaceable application header/content regions; persistent status and physical shell regions remain outside the target.
 - Future applications may opt in by supplying an incoming target and consuming controller identity/readiness. They must not create independent timers or status/activity controllers.
+
+## DP-03.2.4.1 fluid reconstruction remediation
+- Reconstruction visual progress derives from elapsed requestAnimationFrame time, not System Activity stage keyframes.
+- Nominal progress reaches a 95% holding boundary over 1200ms and resolves only from authoritative presentation readiness.
+- One normalized progress value controls the line position and content reveal.
+- Stable target geometry is cached and recalculated on initialization or viewport refresh instead of every frame.
+- Mobile projects execute success, cancellation and error reconstruction tests; no mobile-only reconstruction implementation is introduced.
+
+## DP-03.2.4.2 reconstruction synchronization
+- Personal Archives normal loading stages are INITIALIZING at 0ms, RETRIEVING DATA at 400ms and PROCESSING at 800ms.
+- VERIFYING DATA remains retained in shared System Activity vocabulary but is not part of the normal Personal Archives sequence.
+- RETRIEVING DATA uses orange and PROCESSING uses green; SYSTEM READY remains cyan and DATA ERROR remains red.
+- Reconstruction progress remains elapsed-time based and is resolved only by authoritative presentation readiness.
+- Independent success cleanup delay and reconstruction CSS interpolation are not used to synchronize final presentation.
+
+## DP-03.2.4.3 presentation timing profiles
+- `js/presentation-timing.js` is authoritative for 1800ms Journey and 1200ms Journey Lite durations.
+- DatapadApp selects the profile once per operation from the existing desktop/mobile viewport threshold.
+- Retrieving and processing offsets derive from one-third and two-thirds of the selected duration.
+- Both controllers consume the selected profile and orientation changes do not replace it within an active operation.

@@ -1,0 +1,27 @@
+DP-03.2.4.2-R1 Final Engineering Report
+
+HEAD before remediation: db864a88225abcd06823c89e2c106019fd790703
+Unit: 106 passed, 0 failed
+Browser totals:
+- Desktop Chromium: 87 passed, 5 skipped
+- Desktop Firefox: 58 passed, 34 skipped
+- Desktop WebKit: 58 passed, 34 skipped
+- Mobile Chromium: 24 passed, 68 skipped
+- Mobile WebKit: 16 passed, 76 skipped
+- Microsoft Edge: 58 passed, 34 skipped
+- Total: 300 passed, 251 skipped, 0 failed, 0 interrupted, 0 unexecuted
+
+Close root cause:
+- The Datapad Close pseudo-element contained mojibake `├×` instead of `×`.
+- The shared viewer CSS hid text with font-size 0, making the pseudo-element the visible icon.
+
+Mobile timing remediation:
+- Reconstruction now receives a shared operation start timestamp.
+- RAF is stopped at presentation readiness.
+- 95% remains a slow-operation hold only.
+- Independent 150ms success cleanup was removed.
+
+Final source fingerprint:
+641d7e0d61c9b010928e506a2ce8beffed8b47b728cb63e89e398eb5eb1f8a5b
+
+Product-owner acceptance remains pending for Close visual, desktop, Journey Lite and physical-device review.

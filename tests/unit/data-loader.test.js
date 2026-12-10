@@ -88,14 +88,14 @@ test('REQ-DEBUG-002 calculates normalized artwork pointer coordinates', () => {
   assert.equal(getNormalizedArtworkPoint(rect, 50, 275), null);
 });
 
-test('REQ-SCRAPBOOK-001 validates and enumerates the seven initial memories', async () => {
+test('REQ-SCRAPBOOK-001 validates and enumerates the expanded memory collection', async () => {
   const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
   const config = validateScrapbookConfig(JSON.parse(text));
   const memories = getEnabledMemories(config);
-  assert.equal(memories.length, 7);
-  assert.deepEqual(memories.map((memory) => memory.memoryNumber), [1, 2, 3, 4, 5, 6, 7]);
-  assert.equal(getDesktopSpreads(config).length, 6);
-  assert.equal(getMobileViews(config).length, 8);
+  assert.equal(memories.length, 10);
+  assert.deepEqual(memories.map((memory) => memory.memoryNumber), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(getDesktopSpreads(config).length, 7);
+  assert.equal(getMobileViews(config).length, 11);
 });
 
 test('REQ-SCRAPBOOK-002 generates odd-final blank and opening/closing spreads', async () => {
@@ -103,9 +103,9 @@ test('REQ-SCRAPBOOK-002 generates odd-final blank and opening/closing spreads', 
   const config = validateScrapbookConfig(JSON.parse(text));
   const spreads = getDesktopSpreads(config);
   assert.equal(spreads[3].right.type, 'memory');
-  assert.equal(spreads[4].right.type, 'blank');
+  assert.equal(spreads[6].type, 'closing');
   assert.equal(spreads[0].type, 'opening');
-  assert.equal(spreads[5].type, 'closing');
+  assert.equal(spreads.at(-1).type, 'closing');
 });
 
 test('REQ-SCRAPBOOK-003 preserves empty collection opening and closing views', () => {
@@ -160,34 +160,27 @@ test('REQ-SCRAPBOOK-005 maps desktop and mobile reading positions', () => {
   assert.equal(mapMobileViewToDesktop(2, desktop), 1);
 });
 
-test('REQ-SCRAPBOOK-006 eighth and ninth memories update spreads dynamically', async () => {
-  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
-  const base = validateScrapbookConfig(JSON.parse(text));
-
-  const eighth = { id: 'eighth', title: 'Eighth', image: 'assets/scrapbook/eighth.webp', description: 'An eighth memory.', enabled: true };
-  const withEight = { ...base, pages: [...base.pages, eighth] };
-  assert.equal(getDesktopSpreads(withEight).length, 6);
-  assert.equal(getDesktopSpreads(withEight)[4].right.memory.id, 'eighth');
-
-  const ninth = { id: 'ninth', title: 'Ninth', image: 'assets/scrapbook/ninth.webp', description: 'A ninth memory.', enabled: true };
-  const withNine = { ...base, pages: [...base.pages, eighth, ninth] };
-  assert.equal(getDesktopSpreads(withNine).length, 7);
-  assert.equal(getDesktopSpreads(withNine)[5].left.memory.id, 'ninth');
-  assert.equal(getDesktopSpreads(withNine)[5].right.type, 'blank');
-});
-
-test('REQ-SCRAPBOOK-007 maps all seven original photographs', async () => {
+test('REQ-SCRAPBOOK-006 expanded memories update spreads dynamically', async () => {
   const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
   const config = validateScrapbookConfig(JSON.parse(text));
-  const expected = {
-    'aura-quiet-moment': 'aura-original.webp', 'vex-rust-and-circuit': 'vex-original.webp',
-    'via-quality-time': 'via-original.webp', 'viper-ramen-run': 'viper-original.webp',
-    'dickard-prank': 'dickard-original.webp', 'nikolai-priceless': 'nikolai-original.webp',
-    'crew-getaway': 'getaway-original.webp'
-  };
-  getEnabledMemories(config).forEach((memory) => {
-    assert.equal(memory.fullImage?.endsWith(expected[memory.id]), true);
-  });
+  const enabled = getEnabledMemories(config);
+  assert.equal(enabled.length, 10);
+  assert.equal(getDesktopSpreads(config).at(-1).type, 'closing');
+  assert.equal(getMobileViews(config).length, 11);
+});
+
+test('REQ-SCRAPBOOK-007 maps all configured original photographs', async () => {
+  const text = await readFile(new URL('../../data/scrapbook.json', import.meta.url), 'utf8');
+  const config = validateScrapbookConfig(JSON.parse(text));
+  const memories = getEnabledMemories(config);
+  assert.equal(memories.length, 10);
+  for (const memory of memories) {
+    assert.equal(typeof memory.fullImage, 'string');
+    assert.equal(memory.fullImage?.startsWith('assets/scrapbook/photos/'), true);
+  }
+  assert.equal(memories.find((memory) => memory.id === 'graffiti-painted-tiffany')?.fullImage, 'assets/scrapbook/photos/graffiti-tiffany-original.webp');
+  assert.equal(memories.find((memory) => memory.id === 'maintenance-crew')?.fullImage, 'assets/scrapbook/photos/maintenance-crew-original.webp');
+  assert.equal(memories.find((memory) => memory.id === 'surprise-meet-and-greet')?.fullImage, 'assets/scrapbook/photos/meet-and-greet-original.webp');
 });
 
 test('DP-02.1-001 standby activation transitions to active home', () => {
@@ -205,18 +198,16 @@ test('DP-02.1-003 navigation and reset preserve expected state', () => {
 
 test('DP-02.2-001 authoritative housing geometry is preserved', () => {
   assert.deepEqual(DATAPAD_GEOMETRY.canvas, { width: 1586, height: 992 });
-  assert.deepEqual(DATAPAD_GEOMETRY.landscapeScreen, { x: 0.1400, y: 0.1109, width: 0.8032, height: 0.7660 });
-  assert.deepEqual(DATAPAD_GEOMETRY.portraitScreen, { x: 0.1109, y: 0.0568, width: 0.7660, height: 0.8032 });
-  assert.deepEqual(DATAPAD_GEOMETRY.landscapeControl, { x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 });
-  assert.deepEqual(DATAPAD_GEOMETRY.portraitControl, { x: 0.4390, y: 0.8745, width: 0.1263, height: 0.1263 });
+  assert.deepEqual(DATAPAD_GEOMETRY.screen, { x: 0.1513, y: 0.1109, width: 0.7919, height: 0.7560 });
+  assert.deepEqual(DATAPAD_GEOMETRY.control, { x: 0.0465, y: 0.4390, width: 0.0790, height: 0.0790 });
 });
 
 test('DP-02.2-002 portrait transforms derive from landscape geometry', () => {
-  assert.deepEqual(transformLandscapeRect(DATAPAD_GEOMETRY.portraitControl), {
-    x: 0.8745,
-    y: 0.4347,
-    width: 0.1263,
-    height: 0.1263
+  assert.deepEqual(transformLandscapeRect(DATAPAD_GEOMETRY.control), {
+    x: 0.4390,
+    y: 0.8745,
+    width: 0.0790,
+    height: 0.0790
   });
-  assert.deepEqual(transformLandscapePoint({ x: 0.14, y: 0.1109 }), { x: 0.1109, y: 0.86 });
+  assert.deepEqual(transformLandscapePoint({ x: 0.0465, y: 0.4390 }), { x: 0.4390, y: 0.9535 });
 });

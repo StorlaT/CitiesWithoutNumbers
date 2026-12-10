@@ -14,6 +14,9 @@ export class DigitalReconstructionEngine {
     this.reducedMotion = Boolean(options.reducedMotion);
     this.setTimer = options.setTimer || ((callback, delay) => setTimeout(callback, delay));
     this.clearTimer = options.clearTimer || ((timer) => clearTimeout(timer));
+    this.requestFrame = options.requestFrame || ((callback) => requestAnimationFrame(callback));
+    this.cancelFrame = options.cancelFrame || ((frame) => cancelAnimationFrame(frame));
+    this.now = options.now || (() => performance.now());
     this.operationId = 0;
     this.state = DIGITAL_RECONSTRUCTION_STATE.idle;
     this.progress = 0;
@@ -21,6 +24,11 @@ export class DigitalReconstructionEngine {
     this.line = null;
     this.targets = [];
     this.cleanupTimer = null;
+    this.animationFrame = null;
+    this.startedAt = 0;
+    this.holdBoundary = 95;
+    this.durationMs = 1200;
+    this.cachedGeometry = null;
   }
 
   getState() {
@@ -37,6 +45,8 @@ export class DigitalReconstructionEngine {
     this.target = target;
     this.reducedMotion = options.reducedMotion === undefined ? this.reducedMotion : Boolean(options.reducedMotion);
     this.progress = 0;
+    this.startedAt = options.startedAt === undefined ? this.now() : options.startedAt;
+    this.durationMs = options.durationMs || this.durationMs;
 
     if (this.reducedMotion) {
       this.state = DIGITAL_RECONSTRUCTION_STATE.awaitingReadiness;
@@ -55,6 +65,7 @@ export class DigitalReconstructionEngine {
 
     this.applyVisual(0);
     this.state = DIGITAL_RECONSTRUCTION_STATE.reconstructing;
+    this.startAnimation(operationId);
     return Object.freeze({ operationId, state: this.state });
   }
 
@@ -95,14 +106,7 @@ export class DigitalReconstructionEngine {
       this.resolve();
       return;
     }
-
-    const progressByMessage = {
-      INITIALIZING: 12,
-      'RETRIEVING DATA': 37,
-      'VERIFYING DATA': 62,
-      PROCESSING: 87
-    };
-    this.updateProgress(progressByMessage[activity.message] || this.progress);
+    if (activity.state === 'active' && this.state === DIGITAL_RECONSTRUCTION_STATE.reconstructing) return;
   }
 
   applyVisual(progress) {
@@ -118,25 +122,20 @@ export class DigitalReconstructionEngine {
     }
 
     if (this.line) {
-      const targetRect = this.target.getBoundingClientRect();
-      const header = this.target.querySelector('.datapad-app__header');
-      const content = this.target.querySelector('.datapad-app__content, .personal-archives__content');
-      const firstRect = header?.getBoundingClientRect();
-      const lastRect = content?.getBoundingClientRect();
-
-      if (firstRect && lastRect) {
-        const top = firstRect.top - targetRect.top;
-        const bottom = lastRect.bottom - targetRect.top;
+      if (!this.cachedGeometry) this.cacheGeometry();
+      const width = this.cachedGeometry?.width || 0;
+      if (this.cachedGeometry) {
+        const top = this.cachedGeometry.headerTop - this.cachedGeometry.top;
+        const bottom = this.cachedGeometry.contentBottom - this.cachedGeometry.top;
         this.line.style.top = `${top}px`;
         this.line.style.height = `${Math.max(0, bottom - top)}px`;
-        this.line.style.left = `${targetRect.width * (progress / 100)}px`;
-      } else {
-        this.line.style.left = `${targetRect.width * (progress / 100)}px`;
       }
+      this.line.style.left = `${width * (progress / 100)}px`;
     }
   }
 
   resolve() {
+    this.stopAnimation();
     if (this.state === DIGITAL_RECONSTRUCTION_STATE.cancelled ||
         this.state === DIGITAL_RECONSTRUCTION_STATE.error ||
         this.state === DIGITAL_RECONSTRUCTION_STATE.complete ||
@@ -163,11 +162,12 @@ export class DigitalReconstructionEngine {
     }
 
     this.clearCleanupTimer();
-    this.cleanupTimer = this.setTimer(() => this.cleanup(), 150);
+    this.cleanup(DIGITAL_RECONSTRUCTION_STATE.complete);
     return true;
   }
 
   error() {
+    this.stopAnimation();
     if (this.state === DIGITAL_RECONSTRUCTION_STATE.idle) return false;
     this.state = DIGITAL_RECONSTRUCTION_STATE.error;
     this.cleanup(DIGITAL_RECONSTRUCTION_STATE.error);
@@ -175,6 +175,7 @@ export class DigitalReconstructionEngine {
   }
 
   cancel() {
+    this.stopAnimation();
     if (this.cleanupTimer) this.clearCleanupTimer();
     ++this.operationId;
     this.progress = 0;
@@ -227,5 +228,55 @@ export class DigitalReconstructionEngine {
     this.targets = [];
     this.progress = 100;
     this.state = finalState;
+  }
+
+  startAnimation(operationId) {
+    const tick = (timestamp) => {
+      if (operationId !== this.operationId || this.state !== DIGITAL_RECONSTRUCTION_STATE.reconstructing) return;
+
+      const elapsed = Math.max(0, timestamp - this.startedAt);
+      const nominalProgress = elapsed >= this.durationMs
+        ? this.holdBoundary
+        : (elapsed / this.durationMs) * 100;
+      const progress = Math.max(this.progress, nominalProgress);
+      this.progress = progress;
+      this.applyVisual(progress);
+
+      if (this.state === DIGITAL_RECONSTRUCTION_STATE.reconstructing) {
+        this.animationFrame = this.requestFrame(tick);
+      }
+    };
+
+    this.animationFrame = this.requestFrame(tick);
+  }
+
+  stopAnimation() {
+    if (this.animationFrame !== null) {
+      this.cancelFrame(this.animationFrame);
+      this.animationFrame = null;
+    }
+  }
+
+  cacheGeometry() {
+    if (!this.target || typeof this.target.getBoundingClientRect !== 'function') return;
+    const targetRect = this.target.getBoundingClientRect();
+    const header = typeof this.target.querySelector === 'function'
+      ? this.target.querySelector('.datapad-app__header')
+      : null;
+    const content = typeof this.target.querySelector === 'function'
+      ? this.target.querySelector('.datapad-app__content, .personal-archives__content')
+      : null;
+
+    this.cachedGeometry = {
+      width: targetRect.width,
+      top: targetRect.top,
+      headerTop: header?.getBoundingClientRect?.().top ?? targetRect.top,
+      contentBottom: content?.getBoundingClientRect?.().bottom ?? targetRect.bottom
+    };
+  }
+
+  refreshGeometry() {
+    this.cacheGeometry();
+    this.applyVisual(this.progress);
   }
 }

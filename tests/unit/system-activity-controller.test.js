@@ -6,6 +6,7 @@ import {
   SYSTEM_ACTIVITY_MESSAGES,
   SYSTEM_ACTIVITY_PRESENTATION
 } from '../../js/system-activity-controller.js';
+import { getPresentationTiming } from '../../js/presentation-timing.js';
 
 function createFakeScheduler() {
   let now = 0;
@@ -45,41 +46,49 @@ test('DP-0322-001 initial activity state is system ready', () => {
   });
 });
 
-test('DP-0322-002 staged opening sequence presents stages in order', async () => {
+test('DP-0322-002 staged opening sequence presents Journey Lite stages deterministically', async () => {
   const scheduler = createFakeScheduler();
+  const timing = getPresentationTiming('journeyLite');
   const controller = new SystemActivityController({
     now: scheduler.now,
     setTimer: scheduler.setTimer,
-    clearTimer: scheduler.clearTimer
+    clearTimer: scheduler.clearTimer,
+    presentationTiming: timing
   });
   let resolveOperation;
   const operation = new Promise((resolve) => { resolveOperation = resolve; });
   const run = controller.start('openPersonalArchives', () => operation);
 
   assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.INITIALIZING);
-  scheduler.advance(300);
+  scheduler.advance(timing.retrievingOffsetMs);
   assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.RETRIEVING);
-  scheduler.advance(300);
-  assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.VERIFYING);
-  scheduler.advance(300);
+  scheduler.advance(timing.processingOffsetMs - timing.retrievingOffsetMs);
   assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.PROCESSING);
+  assert.notEqual(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.VERIFYING);
 
   resolveOperation({ loadingState: 'empty' });
   await Promise.resolve();
-  scheduler.advance(300);
+  let settled = false;
+  run.then(() => { settled = true; });
+  scheduler.advance(timing.durationMs - timing.processingOffsetMs - 1);
+  await Promise.resolve();
+  assert.equal(settled, false);
+  scheduler.advance(1);
   await run;
   assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.READY);
 });
 
 test('DP-0322-003 fast operation waits for minimum 1200 ms presentation', async () => {
   const scheduler = createFakeScheduler();
+  const timing = getPresentationTiming('journeyLite');
   const controller = new SystemActivityController({
     now: scheduler.now,
     setTimer: scheduler.setTimer,
-    clearTimer: scheduler.clearTimer
+    clearTimer: scheduler.clearTimer,
+    presentationTiming: timing
   });
   const run = controller.start('openPersonalArchives', async () => ({ loadingState: 'empty' }));
-  scheduler.advance(1199);
+  scheduler.advance(timing.durationMs - 1);
   let settled = false;
   run.then(() => { settled = true; });
   await Promise.resolve();
@@ -141,7 +150,7 @@ test('DP-0323-009 centralized active presentations map label, colour and pulse',
   const controller = new SystemActivityController({ reducedMotion: true });
   controller.setActivity('active', SYSTEM_ACTIVITY_MESSAGES.RETRIEVING);
   assert.deepEqual(controller.getPresentation(), {
-    label: 'RETRIEVING DATA', colour: 'blue', animated: true
+    label: 'RETRIEVING DATA', colour: 'orange', animated: true
   });
   controller.setActivity('active', SYSTEM_ACTIVITY_MESSAGES.VERIFYING);
   assert.deepEqual(controller.getPresentation(), {
@@ -149,7 +158,7 @@ test('DP-0323-009 centralized active presentations map label, colour and pulse',
   });
   controller.setActivity('active', SYSTEM_ACTIVITY_MESSAGES.PROCESSING);
   assert.deepEqual(controller.getPresentation(), {
-    label: 'PROCESSING', colour: 'cyan', animated: true
+    label: 'PROCESSING', colour: 'green', animated: true
   });
 });
 
@@ -170,11 +179,12 @@ test('DP-0323-011 future statuses remain centralized but inactive', () => {
 
 test('DP-0323-R1-001 validated empty result is held until minimum completion', async () => {
   const scheduler = createFakeScheduler();
-  const controller = new SystemActivityController({ now: scheduler.now, setTimer: scheduler.setTimer, clearTimer: scheduler.clearTimer });
+  const timing = getPresentationTiming('journeyLite');
+  const controller = new SystemActivityController({ now: scheduler.now, setTimer: scheduler.setTimer, clearTimer: scheduler.clearTimer, presentationTiming: timing });
   const run = controller.start('openPersonalArchives', async () => ({ loadingState: 'empty' }));
 
   assert.equal(controller.getState().message, SYSTEM_ACTIVITY_MESSAGES.INITIALIZING);
-  scheduler.advance(1199);
+  scheduler.advance(timing.durationMs - 1);
   let settled = false;
   run.then(() => { settled = true; });
   await Promise.resolve();

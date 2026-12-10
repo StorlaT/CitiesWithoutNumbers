@@ -1,5 +1,5 @@
-/* DP-02.3 — Consolidated datapad stylesheet */
-/* SECTION A — Shared design system */
+﻿/* DP-02.3 ΓÇö Consolidated datapad stylesheet */
+/* SECTION A ΓÇö Shared design system */
 
 /* DP-01.1 / DP-02 physical and digital datapad presentation. */
 :root {
@@ -15,6 +15,8 @@
   --datapad-muted-text: #718c99;
   --datapad-error: #ff4f91;
   --datapad-success: #00ff9d;
+  --system-activity-orange: #f97316;
+  --system-activity-green: #22c55e;
   --datapad-focus: #b8f7ff;
   --datapad-space-1: 0.25rem;
   --datapad-space-2: 0.5rem;
@@ -137,7 +139,7 @@
   user-select: none;
 }
 
-/* Screen coordinates are normalized to native housing canvas 1586×992. */
+/* Screen coordinates are normalized to native housing canvas 1586├ù992. */
 .datapad__screen {
   position: absolute;
   z-index: 2;
@@ -537,7 +539,7 @@
   color: var(--datapad-cyan-highlight);
 }
 
-/* SECTION C — Desktop Journey */
+/* SECTION C ΓÇö Desktop Journey */
 @media (min-width: 1024px) and (min-height: 600px) {
 
   .datapad__screen {
@@ -564,7 +566,7 @@
   }
 }
 
-/* SECTION D — Landscape Journey Lite */
+/* SECTION D ΓÇö Landscape Journey Lite */
 @media (max-width: 1023px) and (orientation: landscape),
 (max-height: 599px) and (orientation: landscape) {
   .datapad__screen {
@@ -609,7 +611,7 @@
   }
 }
 
-/* SECTION E — Portrait Journey Lite */
+/* SECTION E ΓÇö Portrait Journey Lite */
 @media (max-width: 1023px) and (orientation: portrait),
 (max-height: 599px) and (orientation: portrait) {
   .datapad__screen {
@@ -717,7 +719,7 @@
   }
 }
 
-/* SECTION F — Personal Archives */
+/* SECTION F ΓÇö Personal Archives */
 .personal-archives.datapad-app {
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
@@ -908,6 +910,11 @@
 .datapad-system-status__bullet[data-colour="green"] {
   background: var(--datapad-success);
   box-shadow: 0 0 0.45rem rgb(0 255 157 / 55%);
+}
+
+.datapad-system-status__bullet[data-colour="orange"] {
+  background: var(--system-activity-orange);
+  box-shadow: 0 0 0.45rem rgb(249 115 22 / 55%);
 }
 
 .datapad-system-status__bullet[data-animated="true"] {

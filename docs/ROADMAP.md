@@ -124,5 +124,5 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - A reusable, application-agnostic reconstruction engine is implemented and integrated with Personal Archives.
 - The engine derives visual progress from System Activity lifecycle state and uses presentation readiness for final resolution.
 - Complete unit and six-browser engineering verification passed.
-- Product-owner desktop, Journey Lite and physical-device performance acceptance remain pending.
-- Next authorized implementation after acceptance: DP-03.3 Character Directory.
+- Product-owner desktop, Journey Lite and physical-device performance acceptance is complete.
+- The next authorized implementation is DP-03.3 Character Directory.

@@ -1,6 +1,7 @@
 import { PersonalArchivesController, PERSONAL_ARCHIVES_LOADING_STATE } from './personal-archives.js';
 import { SystemActivityController, SYSTEM_ACTIVITY_MESSAGES } from './system-activity-controller.js';
 import { DigitalReconstructionEngine } from './digital-reconstruction.js';
+import { getPresentationTiming, selectPresentationProfile } from './presentation-timing.js';
 
 export function transitionDatapadState(state, destination = 'home', action = 'activate') {
   if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
@@ -91,7 +92,14 @@ export class DatapadApp {
       this.archivesDataReady = null;
       this.personalArchives.reset();
       this.render();
-      this.reconstruction.begin(this.applicationHost, { reducedMotion: this.reducedMotionMedia.matches });
+      const operationStartedAt = performance.now();
+      const presentationTiming = getPresentationTiming(selectPresentationProfile(window.innerWidth, window.innerHeight));
+      this.systemActivity.presentationTiming = presentationTiming;
+      this.reconstruction.begin(this.applicationHost, {
+        reducedMotion: this.reducedMotionMedia.matches,
+        startedAt: operationStartedAt,
+        durationMs: presentationTiming.durationMs
+      });
       this.systemActivity.start('openPersonalArchives', async () => {
         await this.personalArchives.open((state) => {
           this.archivesDataReady = state;
@@ -135,6 +143,7 @@ export class DatapadApp {
   render() {
     for (const element of this.elements) {
       this.renderElement(element);
+      requestAnimationFrame(() => this.syncPortraitStatusGeometry());
     }
   }
 
@@ -344,26 +353,11 @@ export class DatapadApp {
     if (!app) return;
 
     const header = app.querySelector('.datapad-app__header');
-    const location = app.querySelector('.personal-archives__location');
-    if (!header || !location || !this.activityElement) return;
+    if (!header || !this.activityElement) return;
 
     const portrait = window.matchMedia('(max-width: 1023px) and (orientation: portrait), (max-height: 599px) and (orientation: portrait)').matches;
-    if (!portrait) {
-      header.style.removeProperty('height');
-      this.activityElement.style.removeProperty('top');
-      return;
-    }
-
-    const appRect = app.getBoundingClientRect();
-    const locationRect = location.getBoundingClientRect();
-    const statusRect = this.activityElement.getBoundingClientRect();
-    const statusGap = 8;
-    const statusTop = locationRect.bottom - appRect.top + statusGap;
-
-    this.activityElement.style.top = `${statusTop}px`;
-
-    const updatedStatusRect = this.activityElement.getBoundingClientRect();
-    const requiredHeight = Math.max(80, updatedStatusRect.bottom - header.getBoundingClientRect().top + statusGap);
-    header.style.height = `${requiredHeight}px`;
+    header.style.removeProperty('height');
+    this.activityElement.style.removeProperty('top');
+    if (!portrait) return;
   }
 }

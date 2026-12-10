@@ -85,3 +85,36 @@ Application shell, directory rendering, Personal File rendering, subsection navi
 - Six-browser regression: 286 passed, 254 skipped, 0 failed/interrupted/unexecuted.
 - Evidence: `visual-candidates/dp0324-reconstruction/`.
 - Product-owner desktop, Journey Lite and physical-device visual/performance acceptance remain pending.
+
+## DP-03.2.4.1 fluid reconstruction remediation
+- Digital Reconstruction now uses elapsed-time `requestAnimationFrame` progress with one shared normalized line/reveal value.
+- Stage-driven 12/37/62/87 jumps are removed; slow operation readiness holds at 95%.
+- Geometry is cached outside the frame loop and refreshed only for relevant layout changes.
+- Mobile Chromium and Mobile WebKit reconstruction success/cancellation/error tests are restored.
+- `DP-03231-R1-002` and the red DATA ERROR bullet assertion are restored.
+- Ten scrapbook memories are unit/functionally reconciled; no scrapbook content or artwork was modified.
+- Unit: 106 passing. Six-browser: 295 passed, 247 skipped, zero failed/interrupted/unexecuted.
+
+## DP-03.2.4.2 reconstruction synchronization
+- Normal Personal Archives loading is reduced to INITIALIZING, RETRIEVING DATA and PROCESSING.
+- Stage offsets are 0/400/800ms and nominal presentation remains 1200ms.
+- RETRIEVING DATA uses orange and PROCESSING uses green.
+- Reconstruction resolution is coordinated with presentation readiness and no independent success cleanup delay remains.
+- Certified unit/browser totals: 106 unit passed; 295 Playwright passed, 247 skipped, zero failures.
+
+## DP-03.2.4.3 Journey and Journey Lite timing profiles
+- Centralized profile config is in `js/presentation-timing.js`: Journey 1800ms and Journey Lite 1200ms.
+- RETRIEVING DATA and PROCESSING offsets derive at one-third and two-thirds of the selected duration.
+- System Activity and reconstruction consume the same selected profile for each operation.
+- Unit and complete six-browser regressions pass against the final profile implementation.
+
+## DP-03.2.4-CERT consolidated certification
+- Consolidated record: `docs/PERSONAL_ARCHIVES_DP0324_CERTIFICATION.md`.
+- Final certification source manifest: `ci-artifacts/cert-current-source-manifest.txt`.
+- Final certification source fingerprint: `e65efe71733855c6a4a8c09049ea96095c5d8ba2abf2671c4dc1b7dd11dbee66`.
+- Exact unit result: 110 passed, 0 failed, 0 skipped, 0 cancelled, 0 interrupted, 0 unexecuted.
+- Final reconciled browser baseline: 301 passed, 251 skipped, 0 failed/interrupted/unexecuted.
+- Post-crash unit remediation: `DP-0322-002` now advances authoritative Journey Lite stage and completion offsets deterministically. Equivalent `DP-0322-003` and `DP-0323-R1-001` timing assumptions use the centralized profile.
+- The standalone unit process now exits naturally with code 0.
+- Product-owner timing and manual regression acceptance are complete and recorded.
+- The final certification is complete and ready to commit; no commit or push was performed.

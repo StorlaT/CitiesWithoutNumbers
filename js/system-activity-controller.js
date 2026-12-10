@@ -1,9 +1,9 @@
 export const SYSTEM_ACTIVITY_PRESENTATION = Object.freeze({
   ready: Object.freeze({ label: 'SYSTEM READY', colour: 'cyan', animated: false }),
   initializing: Object.freeze({ label: 'INITIALIZING', colour: 'violet', animated: true }),
-  retrieving: Object.freeze({ label: 'RETRIEVING DATA', colour: 'blue', animated: true }),
+  retrieving: Object.freeze({ label: 'RETRIEVING DATA', colour: 'orange', animated: true }),
   verifying: Object.freeze({ label: 'VERIFYING DATA', colour: 'amber', animated: true }),
-  processing: Object.freeze({ label: 'PROCESSING', colour: 'cyan', animated: true }),
+  processing: Object.freeze({ label: 'PROCESSING', colour: 'green', animated: true }),
   accessingRecord: Object.freeze({ label: 'ACCESSING RECORD', colour: 'blue', animated: true }),
   dataError: Object.freeze({ label: 'DATA ERROR', colour: 'red', animated: false }),
   synchronizing: Object.freeze({ label: 'SYNCHRONIZING', colour: 'blue', animated: true }),
@@ -30,9 +30,8 @@ export const SYSTEM_ACTIVITY_SEQUENCES = Object.freeze({
     minimumDuration: 1200,
     stages: Object.freeze([
       { offset: 0, message: SYSTEM_ACTIVITY_MESSAGES.INITIALIZING },
-      { offset: 300, message: SYSTEM_ACTIVITY_MESSAGES.RETRIEVING },
-      { offset: 600, message: SYSTEM_ACTIVITY_MESSAGES.VERIFYING },
-      { offset: 900, message: SYSTEM_ACTIVITY_MESSAGES.PROCESSING }
+      { offset: 400, message: SYSTEM_ACTIVITY_MESSAGES.RETRIEVING },
+      { offset: 800, message: SYSTEM_ACTIVITY_MESSAGES.PROCESSING }
     ])
   })
 });
@@ -40,6 +39,7 @@ export const SYSTEM_ACTIVITY_SEQUENCES = Object.freeze({
 export class SystemActivityController {
   constructor(options = {}) {
     this.reducedMotion = Boolean(options.reducedMotion);
+    this.presentationTiming = options.presentationTiming || null;
     this.now = options.now || (() => Date.now());
     this.setTimer = options.setTimer || ((callback, delay) => setTimeout(callback, delay));
     this.clearTimer = options.clearTimer || ((timer) => clearTimeout(timer));
@@ -103,16 +103,22 @@ export class SystemActivityController {
     const runId = ++this.runId;
     this.clearTimers();
 
-    const minimumDuration = this.reducedMotion ? 0 : sequence.minimumDuration;
+    const minimumDuration = this.reducedMotion
+      ? 0
+      : (this.presentationTiming?.durationMs || sequence.minimumDuration);
     const startedAt = this.now();
 
     if (!this.reducedMotion) {
       this.setActivity('active', SYSTEM_ACTIVITY_MESSAGES.INITIALIZING);
-      for (const stage of sequence.stages.slice(1)) {
+      const stageOffsets = this.presentationTiming
+        ? [this.presentationTiming.retrievingOffsetMs, this.presentationTiming.processingOffsetMs]
+        : [400, 800];
+      const stageMessages = [SYSTEM_ACTIVITY_MESSAGES.RETRIEVING, SYSTEM_ACTIVITY_MESSAGES.PROCESSING];
+      for (let index = 0; index < stageOffsets.length; index += 1) {
         const timer = this.setTimer(() => {
           if (runId !== this.runId) return;
-          this.setActivity('active', stage.message);
-        }, stage.offset);
+          this.setActivity('active', stageMessages[index]);
+        }, stageOffsets[index]);
         this.timers.add(timer);
       }
     } else {
