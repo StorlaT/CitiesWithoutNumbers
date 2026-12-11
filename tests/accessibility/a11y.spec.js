@@ -67,3 +67,23 @@ test('DP-01-A11Y open physical datapad has no Axe violations', async ({ page }, 
   await expect(page.getByRole('dialog')).not.toBeVisible();
   await expect(page.locator('[data-hotspot-id="datapad"]')).toBeFocused();
 });
+
+test('DP-033-A11Y populated Character Directory has no Axe violations', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name.includes('Mobile');
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    path: 'tests/fixtures/personal-archives/directory-dp033-multiple.json',
+    contentType: 'application/json'
+  }));
+  await page.goto('/');
+  if (mobile) {
+    await page.locator('.mobile-header__menu-toggle').click();
+    await page.locator('#mobile-navigation').getByRole('button', { name: 'Datapad' }).click();
+  } else {
+    await page.locator('[data-hotspot-id="datapad"]').click();
+  }
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.locator('.personal-archives__directory-row')).toHaveCount(2);
+  const results = await runAxe(page);
+  expect(results.violations).toEqual([]);
+});

@@ -119,8 +119,35 @@ Application shell, directory rendering, Personal File rendering, subsection navi
 - Product-owner timing and manual regression acceptance are complete and recorded.
 - The final certification is complete and ready to commit; no commit or push was performed.
 
-## CWN-KI-001 hosted Desktop WebKit risk deferral
+## CWN-KI-001 hosted Desktop WebKit resolution
 - GitHub Actions Workflow 48620745270 failed only the functional suite: 255 passed, 157 skipped, 2 Desktop WebKit scrapbook navigation failures.
 - The earlier local certification result remains 301 passed, 251 skipped, 0 failed.
 - Eight targeted local Desktop WebKit executions passed.
-- No production defect is confirmed; native Safari verification remains pending.
+- The subsequent standard hosted workflow passed.
+- Product-owner native Safari manual verification on MacBook was successful and accepted.
+- CWN-KI-001 is resolved as non-reproducible; no production defect was confirmed and the original root cause remains undetermined.
+
+## DP-03.3 Character Directory engineering implementation
+- Character directory rows render from the existing validated character index.
+- Published-state filtering and displayOrder ordering are centralized in `getPublishedCharacters`.
+- Complete-row semantic controls establish character selection intent without retrieving or rendering Personal Files.
+- Missing and broken Identity Marks use the neutral fallback.
+- Synthetic fixtures and functional/unit evidence are under tests; visual review candidates remain local and are excluded from the checkpoint.
+- Final complete unit/browser regression: 115 unit passed; 321 Playwright passed, 261 skipped, 0 failed/interrupted/unexecuted.
+- Final source fingerprint: `26994dac28874ee928a9200de550b55593f0be97ede53fae126ad6c01a7f1af1`.
+- Product-owner visual and physical-device acceptance remain pending.
+
+## DP-03.3-R1 visual refinement
+- The approved empty-state description was removed.
+- `NO RECORDS FOUND` remains and SYSTEM READY remains successful.
+- Populated directory styling was not changed.
+- The review gallery and synthetic physical-device server were available locally; they are excluded from the checkpoint.
+- Final regression: 115 unit passed; 321 Playwright passed, 261 skipped, zero failures.
+- Product-owner review remains pending for populated desktop/mobile, marks/fallback, row geometry and physical-device presentation.
+
+## DP-03.3 certification reconciliation
+- The product owner approved VR-001 through VR-009 on December 11, 2026; the pending statements in the preceding historical sections describe the earlier engineering reports.
+- Authorized focus remediation records selection without replacing the unchanged directory. Enter, Space, subsequent Tab navigation and scroll preservation pass targeted testing.
+- The standalone unit suite passed 115 tests with exit code 0; a focused six-project directory and populated-directory Axe run passed 26 tests with 10 configured skips.
+- The Pages artifact is now designed to exclude fixtures and review tools using an explicit production-path allowlist. Hosted deployment verification is pending.
+- Production Identity Mark artwork verification is deferred to DP-03.7 and DP-03.8; Personal Files remain out of scope.

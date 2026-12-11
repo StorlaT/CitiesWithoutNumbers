@@ -449,7 +449,170 @@ test('DP-032-101 Personal Archives opens with the approved empty directory state
   await expect(page.getByRole('heading', { name: 'PERSONAL ARCHIVES' })).toBeVisible();
   await expect(page.getByText('CHARACTER DIRECTORY', { exact: true })).toBeVisible();
   await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await expect(page.getByText('The Character Directory is empty.', { exact: true })).not.toBeVisible();
+  await expect(page.locator('.personal-archives__status--empty')).toHaveCount(1);
+  await expect(page.locator('.personal-archives__status--empty p')).toHaveCount(0);
   await expect(page.locator('.personal-archives__back')).toHaveAccessibleName('Back');
+});
+
+test('DP-033-101 published directory rows preserve configured order and exclude unpublished entries', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop directory scenario');
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      characters: [
+        { id: 'ember-test', displayName: 'Ember Test', identityMark: 'assets/datapad/characters/ember-test/emblem.webp', personalFile: 'data/characters/ember-test.json', published: true, displayOrder: 2 },
+        { id: 'archive-alpha', displayName: 'A Very Long Unicode Archive Character Ω', personalFile: 'data/characters/archive-alpha.json', published: true, displayOrder: 1 },
+        { id: 'hidden-test', displayName: 'Hidden Test', personalFile: 'data/characters/hidden-test.json', published: false, displayOrder: 3 }
+      ]
+    })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+
+  const rows = page.locator('.personal-archives__directory-row');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText('A Very Long Unicode Archive Character Ω');
+  await expect(rows.nth(1)).toContainText('Ember Test');
+  await expect(page.getByRole('button', { name: 'Hidden Test' })).toHaveCount(0);
+  await expect(page.locator('.personal-archives__directory-chevron')).toHaveCount(2);
+});
+
+test('DP-033-102 all-unpublished directory resolves to the approved empty state', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop directory scenario');
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      characters: [
+        { id: 'hidden-test', displayName: 'Hidden Test', personalFile: 'data/characters/hidden-test.json', published: false, displayOrder: 1 }
+      ]
+    })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.getByText('NO RECORDS FOUND')).toBeVisible();
+  await expect(page.locator('.personal-archives__directory-row')).toHaveCount(0);
+});
+
+test('DP-033-103 complete directory row supports keyboard selection without opening a Personal File', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop directory scenario');
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      characters: [
+        { id: 'archive-alpha', displayName: 'Archive Alpha Ω', personalFile: 'data/characters/archive-alpha.json', published: true, displayOrder: 1 },
+        ...Array.from({ length: 11 }, (_, index) => ({
+          id: `archive-${index + 2}`,
+          displayName: `Archive ${index + 2}`,
+          personalFile: `data/characters/archive-${index + 2}.json`,
+          published: true,
+          displayOrder: index + 2
+        }))
+      ]
+    })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  const row = page.getByRole('button', { name: 'Archive Alpha Ω' });
+  await expect(row).toBeVisible();
+  await row.focus();
+  await expect(row).toBeFocused();
+  await row.press('Enter');
+  await expect(row).toBeVisible();
+  await expect(row).toBeFocused();
+  await page.keyboard.press('Tab');
+  const nextRow = page.getByRole('button', { name: 'Archive 2', exact: true });
+  await expect(nextRow).toBeFocused();
+  await nextRow.press('Space');
+  await expect(nextRow).toBeFocused();
+
+  const lastRow = page.getByRole('button', { name: 'Archive 12', exact: true });
+  await lastRow.focus();
+  const content = page.locator('.personal-archives__content');
+  const scrollBefore = await content.evaluate((element) => element.scrollTop);
+  expect(scrollBefore).toBeGreaterThan(0);
+  await lastRow.press('Enter');
+  await expect(lastRow).toBeFocused();
+  await expect.poll(() => content.evaluate((element) => element.scrollTop)).toBe(scrollBefore);
+  await expect(page.getByText('CHARACTER DIRECTORY', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-character-id="archive-alpha"]')).toHaveCount(1);
+});
+
+test('DP-033-104 missing and broken Identity Marks use a neutral fallback without blocking selection', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop directory scenario');
+  await page.route('**/assets/datapad/characters/broken-test/emblem.webp', (route) => route.abort());
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      characters: [
+        { id: 'missing-test', displayName: 'Missing Mark', personalFile: 'data/characters/missing-test.json', published: true, displayOrder: 1 },
+        { id: 'broken-test', displayName: 'Broken Mark', identityMark: 'assets/datapad/characters/broken-test/emblem.webp', personalFile: 'data/characters/broken-test.json', published: true, displayOrder: 2 }
+      ]
+    })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.locator('.personal-archives__identity-fallback')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Broken Mark' })).toBeEnabled();
+});
+
+test('DP-033-105 directory remains contained at portrait, narrow and 200 percent text sizes', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes('Mobile'), 'Desktop directory geometry scenario');
+  await page.route('**/data/characters.json', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      characters: [
+        { id: 'alpha', displayName: 'A Very Long Synthetic Character Name Ω', personalFile: 'data/characters/alpha.json', published: true, displayOrder: 1 },
+        { id: 'beta', displayName: 'Beta Character', personalFile: 'data/characters/beta.json', published: true, displayOrder: 2 }
+      ]
+    })
+  }));
+
+  await openDesktopDatapad(page);
+  await page.locator('.datapad__control').click();
+  await page.getByRole('button', { name: 'Personal Archives' }).click();
+  await expect(page.locator('.personal-archives__directory-row').first()).toBeVisible();
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    const geometry = await page.evaluate(() => {
+      const content = document.querySelector('.personal-archives__content');
+      const row = document.querySelector('.personal-archives__directory-row');
+      const rect = row?.getBoundingClientRect();
+      return {
+        noHorizontalOverflow: content.scrollWidth <= content.clientWidth,
+        rowWidthContained: rect ? rect.left >= content.getBoundingClientRect().left - 1 && rect.right <= content.getBoundingClientRect().right + 1 : true,
+        rowTargetSize: rect ? { width: rect.width, height: rect.height } : null
+      };
+    });
+    expect(geometry.noHorizontalOverflow).toBe(true);
+    expect(geometry.rowWidthContained).toBe(true);
+    expect(geometry.rowTargetSize.height).toBeGreaterThanOrEqual(viewport.width <= 1023 ? 56 : 64);
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expect(page.getByRole('button', { name: 'A Very Long Synthetic Character Name Ω' })).toBeVisible();
+  const overflow = await page.locator('.personal-archives__content').evaluate((element) => element.scrollWidth <= element.clientWidth);
+  expect(overflow).toBe(true);
 });
 
 test('DP-032-102 Personal Archives loading state is accessible and hardware Home remains usable', async ({ page }, testInfo) => {

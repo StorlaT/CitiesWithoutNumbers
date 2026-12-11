@@ -16,7 +16,7 @@ Vespor uses they/them pronouns. This repository contains public campaign documen
 ## Project structure
 
 ```text
-.github/                 Persistent development instructions
+.github/                 Development instructions and GitHub Actions workflows
 assets/backgrounds/      Preserved room artwork
 assets/characters/       Future character media
 assets/scrapbook/        Future scrapbook media
@@ -28,7 +28,7 @@ docs/                    Design, requirements, architecture, roadmap, and testin
 js/                      ES module entry and feature modules
 tests/                   Future automated and manual test assets
 index.html               Static foundation entry point
-.nojekyll                Prevent Jekyll processing on GitHub Pages
+.nojekyll                Legacy branch-publishing marker
 ```
 
 ## Local development
@@ -43,7 +43,7 @@ Open `http://localhost:8000/`. ES modules should not be expected to work reliabl
 
 ## GitHub Pages
 
-The project is intended for GitHub Pages project-level hosting at a repository path such as `/CitiesWithoutNumbers/`. Links and asset references are relative. `.nojekyll` keeps static files available without Jekyll processing.
+The project is intended for GitHub Pages project-level hosting at a repository path such as `/CitiesWithoutNumbers/`. Links and asset references are relative. The Pages workflow packages only `index.html`, `assets/`, `css/`, `data/` and `js/` without Jekyll processing. Tests, fixtures and review tooling are not included in that deployment artifact.
 
 Do not assume absolute filesystem or repository URLs. The owner must explicitly approve any deployment, commit, or push.
 
@@ -100,4 +100,4 @@ npm test
 npx playwright install --with-deps chromium firefox webkit
 ```
 
-Visual regression baselines require human approval. Testing dependencies are development-only; GitHub Pages remains directly deployable without a build step.
+Visual regression baselines require human approval. Testing dependencies are development-only; the Pages workflow copies static production files without compiling the application.

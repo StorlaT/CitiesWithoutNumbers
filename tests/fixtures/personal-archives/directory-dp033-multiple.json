@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "ember-test",
+      "displayName": "Ember Test",
+      "identityMark": "assets/datapad/characters/ember-test/emblem.webp",
+      "personalFile": "data/characters/ember-test.json",
+      "published": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "archive-alpha",
+      "displayName": "A Very Long Unicode Archive Character Ω",
+      "personalFile": "data/characters/archive-alpha.json",
+      "published": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "hidden-test",
+      "displayName": "Hidden Test",
+      "identityMark": "assets/datapad/characters/hidden-test/emblem.webp",
+      "personalFile": "data/characters/hidden-test.json",
+      "published": false,
+      "displayOrder": 3
+    }
+  ]
+}

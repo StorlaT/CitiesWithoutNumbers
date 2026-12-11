@@ -90,3 +90,9 @@
 
 ## Acceptance coverage
 This matrix supports future implementation test naming. It does not implement those tests or claim that future acceptance has passed.
+
+## DP-03.3 certification reconciliation
+- PA-REQ-001 and PA-REQ-013: `DP-033-103` verifies keyboard focus, subsequent Tab navigation and scroll preservation after selection.
+- PA-REQ-013: `DP-033-A11Y` checks a populated directory with Axe across the six configured projects; automated checks do not prove complete WCAG conformance.
+- PA-REQ-011: the Pages workflow packages production paths only. Fixtures and review tools are excluded from the deployment artifact; repository contents are not private.
+- Product-owner approval of VR-001 through VR-009 was supplied on December 11, 2026. Production Identity Mark artwork verification remains deferred to DP-03.7 and DP-03.8.

@@ -2,6 +2,7 @@ import { PersonalArchivesController, PERSONAL_ARCHIVES_LOADING_STATE } from './p
 import { SystemActivityController, SYSTEM_ACTIVITY_MESSAGES } from './system-activity-controller.js';
 import { DigitalReconstructionEngine } from './digital-reconstruction.js';
 import { getPresentationTiming, selectPresentationProfile } from './presentation-timing.js';
+import { getPublishedCharacters } from './personal-archives.js';
 
 export function transitionDatapadState(state, destination = 'home', action = 'activate') {
   if (action === 'close' || action === 'reset') return { state: 'standby', destination: 'home' };
@@ -263,9 +264,9 @@ export class DatapadApp {
     } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.error) {
       content.append(this.createArchivesStatus(state.error.title, state.error.message, 'alert'));
     } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.empty) {
-      content.append(this.createArchivesStatus('NO RECORDS FOUND', 'The Character Directory is empty.', 'status'));
+      content.append(this.createArchivesStatus('NO RECORDS FOUND', null, 'status', 'empty'));
     } else if (state.loadingState === PERSONAL_ARCHIVES_LOADING_STATE.ready) {
-      content.append(this.createArchivesStatus('CHARACTER DIRECTORY', 'Published character records are available.', 'status'));
+      content.append(this.createCharacterDirectory(state.directory));
     } else {
       content.append(this.createArchivesStatus('CHARACTER DIRECTORY', 'Initializing Personal Archives…', 'status'));
     }
@@ -292,20 +293,80 @@ export class DatapadApp {
     element.replaceChildren(header, content, footer);
   }
 
-  createArchivesStatus(title, message, role) {
+  createArchivesStatus(title, message, role, variant = null) {
     const status = document.createElement('section');
     status.className = 'personal-archives__status';
+    if (variant) status.classList.add(`personal-archives__status--${variant}`);
 
     const heading = document.createElement('h4');
     heading.textContent = title;
-    const text = document.createElement('p');
-    text.textContent = message;
+    if (message) {
+      const text = document.createElement('p');
+      text.textContent = message;
+      status.append(heading, text);
+    } else {
+      status.append(heading);
+    }
 
     if (role === 'alert') status.setAttribute('role', 'alert');
     else status.setAttribute('role', 'status');
 
-    status.append(heading, text);
     return status;
+  }
+
+  createCharacterDirectory(directory) {
+    const list = document.createElement('div');
+    list.className = 'personal-archives__directory';
+    list.setAttribute('aria-label', 'Published characters');
+
+    for (const character of getPublishedCharacters(directory)) {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'personal-archives__directory-row';
+      row.setAttribute('aria-label', character.displayName);
+      row.dataset.characterId = character.id;
+
+      const mark = document.createElement('span');
+      mark.className = 'personal-archives__identity-mark';
+      mark.setAttribute('aria-hidden', 'true');
+
+      if (character.identityMark) {
+        const image = document.createElement('img');
+        image.src = character.identityMark;
+        image.alt = '';
+        image.loading = 'eager';
+        image.addEventListener('error', () => {
+          mark.replaceChildren(this.createNeutralIdentityMark());
+        }, { once: true });
+        mark.append(image);
+      } else {
+        mark.append(this.createNeutralIdentityMark());
+      }
+
+      const name = document.createElement('span');
+      name.className = 'personal-archives__directory-name';
+      name.textContent = character.displayName;
+
+      const chevron = document.createElement('span');
+      chevron.className = 'personal-archives__directory-chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      chevron.textContent = '›';
+
+      row.append(mark, name, chevron);
+      row.addEventListener('click', () => {
+        this.personalArchives.selectCharacter(character.id);
+      });
+      list.append(row);
+    }
+    return list;
+  }
+
+  createNeutralIdentityMark() {
+    const fallback = document.createElement('span');
+    fallback.className = 'personal-archives__identity-fallback';
+    fallback.setAttribute('aria-hidden', 'true');
+    fallback.textContent = '◇';
+    return fallback;
   }
 
   renderSystemStatus(activity) {

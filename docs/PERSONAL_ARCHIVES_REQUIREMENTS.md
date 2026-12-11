@@ -130,3 +130,12 @@ Excluded: live inventory, ammunition tracking, encumbrance, dice, combat mechani
 
 ## PA-REQ-013 Accessibility
 All directory entries, back navigation, subsection navigation, dropdown controls, loading states, status messages, portraits and photographs require semantic labels and keyboard support. Headers and content must remain reachable, scrollable and readable at zoom and increased text size. Reuse existing dialog containment and hardware semantics.
+
+## DP-03.3 Character Directory requirements
+- Consume only the existing character index and do not retrieve individual Personal Files for directory rendering.
+- Filter published entries and preserve displayOrder; resolve equivalent ordering deterministically.
+- Render each entry as one complete semantic row with a data-driven Identity Mark and display name.
+- Missing or broken Identity Marks use a neutral fallback that preserves row geometry.
+- Directory selection establishes character selection intent only; Personal File navigation is deferred.
+- While selection leaves the directory in place, preserve the activated row's keyboard focus and the content scroll position.
+- Desktop, landscape and portrait remain within the existing shared shell and independently scrollable content area.

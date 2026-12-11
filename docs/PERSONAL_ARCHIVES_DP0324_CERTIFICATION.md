@@ -89,7 +89,10 @@ Configuration:
 - Hosted Workflow 48620745270 had a functional-suite failure: 255 passed, 157 skipped, 2 failed. The history is not reported as passing.
 - Both failures were Desktop WebKit scrapbook-next-corner actionability stability timeouts.
 - Eight targeted local Desktop WebKit executions passed: two initial executions and six repeated executions.
-- These hosted failures are registered as CWN-KI-001, non-blocking, pending native Safari verification or stronger reproducible evidence.
+- The subsequent standard hosted workflow passed, including functional Playwright.
+- The product owner successfully completed native Safari manual verification on MacBook and accepted the Scrapbook navigation behavior.
+- Hosted failures remain registered historically as CWN-KI-001 and are now resolved as non-reproducible; the original hosted root cause remains undetermined.
+- The reopening criteria remain active.
 
 ## Accessibility
 Configured Axe scenarios in the accessibility suite are treated as passing only where the browser logs contain no violation and the scenario executed.

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "hidden-test",
+      "displayName": "Hidden Test",
+      "personalFile": "data/characters/hidden-test.json",
+      "published": false,
+      "displayOrder": 1
+    }
+  ]
+}

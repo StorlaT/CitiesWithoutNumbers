@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 
 import {
   PersonalArchivesController,
-  PERSONAL_ARCHIVES_LOADING_STATE
+  PERSONAL_ARCHIVES_LOADING_STATE,
+  getPublishedCharacters
 } from '../../js/personal-archives.js';
 import { transitionDatapadState } from '../../js/datapad-app.js';
 
@@ -145,5 +146,73 @@ test('DP-0321-002 hardware and footer navigation remain independent', () => {
 test('DP-032-012 reset returns to standby transition contract', () => {
   assert.deepEqual(transitionDatapadState('active', 'personal-archives', 'reset'), {
     state: 'standby', destination: 'home'
+  });
+
+  test('DP-033-001 published characters are filtered and configured in display order', () => {
+    const directory = {
+      schemaVersion: 1,
+      characters: [
+        { id: 'third', displayName: 'Third', published: true, displayOrder: 3 },
+        { id: 'hidden', displayName: 'Hidden', published: false, displayOrder: 1 },
+        { id: 'first', displayName: 'First', published: true, displayOrder: 1 },
+        { id: 'second', displayName: 'Second', published: true, displayOrder: 2 }
+      ]
+    };
+
+    assert.deepEqual(getPublishedCharacters(directory).map((character) => character.id), ['first', 'second', 'third']);
+  });
+
+  test('DP-033-002 all-unpublished directory is a successful empty state', async () => {
+    const controller = new PersonalArchivesController({
+      fetchDirectory: async () => ({
+        schemaVersion: 1,
+        characters: [
+          { id: 'hidden', displayName: 'Hidden', personalFile: 'data/characters/hidden.json', published: false, displayOrder: 1 }
+        ]
+      })
+    });
+
+    await controller.open(() => {});
+    assert.equal(controller.getState().loadingState, PERSONAL_ARCHIVES_LOADING_STATE.empty);
+  });
+
+  test('DP-033-003 character selection stores a deterministic published identifier', () => {
+    const controller = new PersonalArchivesController();
+    controller.directory = {
+      schemaVersion: 1,
+      characters: [
+        { id: 'ember-test', displayName: 'Ember Test', personalFile: 'data/characters/ember-test.json', published: true, displayOrder: 1 }
+      ]
+    };
+
+    assert.equal(controller.selectCharacter('ember-test'), true);
+    assert.equal(controller.getState().selectedCharacterId, 'ember-test');
+    assert.equal(controller.selectCharacter('missing'), false);
+  });
+
+  test('DP-033-004 unpublished character selection is rejected', () => {
+    const controller = new PersonalArchivesController();
+    controller.directory = {
+      schemaVersion: 1,
+      characters: [
+        { id: 'hidden', displayName: 'Hidden', personalFile: 'data/characters/hidden.json', published: false, displayOrder: 1 }
+      ]
+    };
+
+    assert.equal(controller.selectCharacter('hidden'), false);
+    assert.equal(controller.getState().selectedCharacterId, null);
+  });
+
+  test('DP-033-005 reset clears character selection', () => {
+    const controller = new PersonalArchivesController();
+    controller.directory = {
+      schemaVersion: 1,
+      characters: [
+        { id: 'ember-test', displayName: 'Ember Test', personalFile: 'data/characters/ember-test.json', published: true, displayOrder: 1 }
+      ]
+    };
+    controller.selectCharacter('ember-test');
+    controller.reset();
+    assert.equal(controller.getState().selectedCharacterId, null);
   });
 });

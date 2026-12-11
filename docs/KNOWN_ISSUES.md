@@ -2,7 +2,7 @@
 
 ## CWN-KI-001 — Hosted Desktop WebKit Scrapbook Navigation Stability
 
-**Status:** Open, non-blocking risk deferral
+**Status:** Resolved — Non-reproducible
 
 - **Affected environment:** GitHub Actions Ubuntu Desktop WebKit.
 - **Affected tests:** `REQ-SCRAPBOOK-102` and `REQ-SCRAPBOOK-103`.
@@ -17,8 +17,10 @@
   - Turn completion synchronizes idle state.
   - Functional tests verify idle state and turn-layer cleanup.
 - **Confirmed production defect:** None.
-- **Root cause:** Undetermined.
-- **Pending verification:** Native Safari manual testing.
+- **Native Safari manual verification:** Product-owner manual verification was completed successfully on MacBook.
+- **Native Safari acceptance:** The Scrapbook navigation behavior was accepted by the product owner in native Safari.
+- **Root cause:** Remains undetermined. Resolution is based on successful native Safari acceptance, local targeted repetition and the subsequent passing hosted standard workflow.
+- **Resolution classification:** Resolved — non-reproducible. The original hosted failure is preserved as historical evidence, but no production defect or reproducible root cause was established.
 - **Reopening criteria:**
   - Native Safari reproduces the issue.
   - The failure spreads to additional browsers.

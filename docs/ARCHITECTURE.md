@@ -23,8 +23,8 @@ Assets are grouped by purpose. Original artwork remains untouched. Relative URLs
 
 ## GitHub Pages constraints
 - Use relative or base-aware paths, not absolute repository paths.
-- No build step is required in the foundation.
-- `.nojekyll` prevents Jekyll processing.
+- The application has no compilation step. The Pages workflow packages an allowlist of `index.html`, `assets/`, `css/`, `data/` and `js/` for deployment without Jekyll processing.
+- Tests, fixtures, documentation and development review tools are excluded from the Pages artifact, but repository content itself must still be treated as potentially public.
 - ES modules require normal static MIME handling and HTTP serving; `file://` serving is not supported for module loading.
 
 ## Extensibility

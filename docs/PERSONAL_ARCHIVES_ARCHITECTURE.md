@@ -123,6 +123,15 @@ Validating rules:
 
 These paths are recommended implementation conventions, not existing schema contracts. Vespor currently has all three assets. No Aura Personal Archives artwork is currently established.
 
+## DP-03.3 Character Directory
+- `PersonalArchivesController` owns directory loading, validation, published filtering, display ordering, stale-request protection and character selection intent.
+- `getPublishedCharacters` is the only DP-03.3 publication/order transformation. It preserves displayOrder and resolves any equivalent-order tie by identifier deterministically.
+- `DatapadApp` renders the directory through the existing Personal Archives destination, shared header/footer, persistent System Activity and Digital Reconstruction lifecycle.
+- Directory rows are semantic complete-row buttons. They do not retrieve a Personal File or navigate away from the directory in DP-03.3.
+- Selecting a row records selection intent without re-rendering the unchanged directory, preserving keyboard focus and the content scroll position.
+- Identity Mark image failures are replaced locally with a neutral archive mark; missing and broken marks retain the same 48px/36px layout footprint.
+- Directory content remains independently scrollable. CSS changes only layout and interaction presentation.
+
 The scrapbook photograph viewer is a reusable implementation pattern but not necessarily the same DOM implementation. Reuse requires integration through the existing datapad ownership and modal lifecycle. A dedicated Personal Archives photograph view should not create a competing global viewer unless its lifecycle is explicitly subordinate to `ObjectViewer`.
 
 ## Privacy

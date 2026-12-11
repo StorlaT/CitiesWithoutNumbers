@@ -246,3 +246,20 @@ Feature: Static project foundation
 - The dedicated functional artifact step uses `if: always()` so traces, error-context files and failure diagnostics survive functional-suite failure.
 - The existing combined visual/test artifact upload remains unchanged.
 - This is diagnostic artifact collection only; Playwright browser projects, worker count, retries, assertions, exclusions and timeouts remain unchanged.
+- CWN-KI-001 is resolved as non-reproducible after successful product-owner native Safari manual verification. Historical hosted failure evidence remains preserved and the reopening criteria remain active.
+
+## DP-03.3 Character Directory coverage
+- Unit coverage verifies published filtering, configured ordering, all-unpublished empty state, selection intent and reset behavior.
+- Functional coverage verifies populated and empty directories, keyboard selection, fallback marks and responsive containment.
+- Synthetic fixtures remain outside production content.
+- Local visual candidates include desktop, mobile, empty, fallback, focus, increased-text and error cases, but the gallery has labeling and before-image limitations documented in the R1 report.
+
+## DP-03.3-R1 empty-state refinement coverage
+- Automated assertions verify `NO RECORDS FOUND`, absence of the redundant paragraph and an empty-only status panel variant.
+- Existing loading, error, SYSTEM READY and responsive containment coverage remains unchanged.
+- The complete suite result is 115 unit passed and 321 Playwright passed, 261 skipped, zero failures.
+
+## DP-03.3 certification reconciliation
+- Following product-owner authorization, `DP-033-103` verifies Enter and Space keep focus, Tab reaches the next row and selection preserves directory scroll position. Before the fix, the focused row was replaced and focus moved to the document body.
+- `DP-033-A11Y` runs Axe against a populated directory in all six projects. The focused run produced 26 passes and 10 configured mobile skips; this is separate from the historical complete R1 run.
+- The Pages workflow deploys an allowlisted static artifact; verify its production files, relative subpath serving and absence of test fixtures and development review tools. The repository itself is not a private data store.

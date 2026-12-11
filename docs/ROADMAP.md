@@ -127,8 +127,20 @@ Automated testing accompanies every development phase. Phase 9 does not defer te
 - Product-owner desktop, Journey Lite and physical-device performance acceptance is complete.
 - The next authorized implementation is DP-03.3 Character Directory.
 
-## Known hosted WebKit risk
+## Known hosted WebKit issue resolution
 - `CWN-KI-001` records two isolated GitHub Actions Desktop WebKit Scrapbook navigation stability failures.
-- Local targeted certification is 8/8 passing; no production defect or hosted recurrence is confirmed.
-- Native Safari manual verification or additional reproducible diagnostic evidence is required to reopen investigation.
-- The issue is non-blocking for continued feature development subject to product-owner acceptance.
+- Local targeted certification is 8/8 passing, the subsequent standard hosted workflow passed, and the product owner's native Safari MacBook verification was successful.
+- The issue is resolved as non-reproducible; no production defect or original root cause was confirmed.
+- The documented reopening criteria remain active.
+
+## DP-03.3 Character Directory
+- The Character Directory implementation consumes the existing empty production character index.
+- Publication filtering, display order, row rendering, Identity Mark fallback and selection intent are implemented.
+- Personal File rendering remains deferred to DP-03.4.
+- Engineering certification passed: 115 unit; 321 Playwright passes, 261 skips, zero failures.
+- Product-owner desktop, mobile and physical-device visual acceptance was pending at the engineering checkpoint.
+
+### DP-03.3 certification update
+- On December 11, 2026, the product owner accepted VR-001 through VR-009, including desktop, mobile and physical-device review.
+- Keyboard focus and scroll preservation were corrected after explicit authorization and verified in the targeted directory regression. Production Identity Mark artwork verification is deferred to DP-03.7 and DP-03.8.
+- Final certification remains conditional on the repository checkpoint and hosted regression and deployment verification. DP-03.4 requires separate authorization.
