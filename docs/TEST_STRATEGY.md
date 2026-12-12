@@ -246,7 +246,7 @@ Feature: Static project foundation
 - The dedicated functional artifact step uses `if: always()` so traces, error-context files and failure diagnostics survive functional-suite failure.
 - The existing combined visual/test artifact upload remains unchanged.
 - This is diagnostic artifact collection only; Playwright browser projects, worker count, retries, assertions, exclusions and timeouts remain unchanged.
-- CWN-KI-001 is resolved as non-reproducible after successful product-owner native Safari manual verification. Historical hosted failure evidence remains preserved and the reopening criteria remain active.
+- CWN-KI-001 was previously resolved as non-reproducible after successful product-owner native Safari manual verification; it is now reopened for the recurrent hosted failure. Historical evidence and reopening criteria remain preserved.
 
 ## DP-03.3 Character Directory coverage
 - Unit coverage verifies published filtering, configured ordering, all-unpublished empty state, selection intent and reset behavior.
@@ -263,3 +263,8 @@ Feature: Static project foundation
 - Following product-owner authorization, `DP-033-103` verifies Enter and Space keep focus, Tab reaches the next row and selection preserves directory scroll position. Before the fix, the focused row was replaced and focus moved to the document body.
 - `DP-033-A11Y` runs Axe against a populated directory in all six projects. The focused run produced 26 passes and 10 configured mobile skips; this is separate from the historical complete R1 run.
 - The Pages workflow deploys an allowlisted static artifact; verify its production files, relative subpath serving and absence of test fixtures and development review tools. The repository itself is not a private data store.
+
+## DP-03.3-CERT-R3 Scrapbook lifecycle coverage
+- `DP-033-R3-001` through `DP-033-R3-007` use controlled decode and animation promises with the actual viewer and DOM to verify immediate turning state, pending decode, animation, navigation and cleanup, cancellation, closure, replacement, stale completion, errors and reduced motion.
+- Individual image decode rejection retains the existing settled-and-continue behavior; animation rejection verifies logged recovery. Controlled animation completion is supplemented by the existing unmodified real-animation `REQ-SCRAPBOOK-102` and `REQ-SCRAPBOOK-103` tests.
+- No timeout, retry, browser project, worker, assertion or exclusion was changed. The historical hosted failure remains unresolved until independently verified or accepted; passing local tests do not establish its cause.

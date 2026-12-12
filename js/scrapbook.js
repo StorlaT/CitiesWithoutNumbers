@@ -176,15 +176,15 @@ export class ScrapbookEngine {
     cancelPageTurn() {
         this.turnId += 1;
 
-        this.container.querySelectorAll('.scrapbook__turn-layer').forEach(layer => layer.remove());
-        const activeBook = this.container.closest('.scrapbook__book');
-        activeBook?.classList.remove('scrapbook__book--turning');
-        activeBook?.setAttribute('data-page-turn-state', 'idle');
-
         if (this.turnAnimation) {
             this.turnAnimation.cancel();
             this.turnAnimation = null;
         }
+
+        this.container.querySelectorAll('.scrapbook__turn-layer').forEach(layer => layer.remove());
+        const activeBook = this.container.querySelector('.scrapbook__book');
+        activeBook?.classList.remove('scrapbook__book--turning');
+        activeBook?.setAttribute('data-page-turn-state', 'idle');
 
         if (this.isTurning) {
             this.isTurning = false;
@@ -220,10 +220,12 @@ export class ScrapbookEngine {
         const targetIndex = currentIndex + offset;
 
         if (targetIndex < 0 || targetIndex > maximumIndex) return;
-
         const turnId = ++this.turnId;
+        const book = this.container.querySelector('.scrapbook__book');
+        if (!book) return;
+
         this.isTurning = true;
-        this.container.closest('.scrapbook__book')?.setAttribute('data-page-turn-state', 'turning');
+        book.setAttribute('data-page-turn-state', 'turning');
 
         try {
             const reducedMotion = window.matchMedia(
@@ -231,10 +233,10 @@ export class ScrapbookEngine {
             ).matches;
 
             if (this.mode === 'desktop' && !reducedMotion) {
-                await this.animateDesktopTurn(direction, targetIndex);
+                await this.animateDesktopTurn(direction, targetIndex, book, turnId);
             }
 
-            if (turnId !== this.turnId) return;
+            if (turnId !== this.turnId || this.container.querySelector('.scrapbook__book') !== book) return;
 
             if (direction === 'previous') {
                 this.navigatePrevious();
@@ -245,13 +247,16 @@ export class ScrapbookEngine {
         } catch (error) {
             if (turnId === this.turnId) {
                 console.error('Scrapbook page turn failed:', error);
-                this.render();
+                if (this.container.querySelector('.scrapbook__book') === book) this.render();
             }
 
         } finally {
             if (turnId === this.turnId) {
                 this.turnAnimation?.cancel();
                 this.turnAnimation = null;
+                book.querySelectorAll('.scrapbook__turn-layer').forEach(layer => layer.remove());
+                book.classList.remove('scrapbook__book--turning');
+                book.setAttribute('data-page-turn-state', 'idle');
                 this.isTurning = false;
             }
         }
@@ -461,14 +466,13 @@ export class ScrapbookEngine {
         }
     }
 
-    async animateDesktopTurn(direction, targetIndex) {
+    async animateDesktopTurn(direction, targetIndex, book, turnId) {
         const forward = direction === 'next';
 
         const sourcePosition = forward ? 'right' : 'left';
         const destinationPosition = forward ? 'left' : 'right';
 
-        const book = this.container.querySelector('.scrapbook__book');
-        const spread = book?.querySelector('.scrapbook__spread--desktop');
+        const spread = book.querySelector('.scrapbook__spread--desktop');
 
         const sourcePage = spread?.querySelector(
             `.scrapbook__page--${sourcePosition}`
@@ -478,7 +482,7 @@ export class ScrapbookEngine {
             `.scrapbook__page--${destinationPosition}`
         );
 
-        if (!book || !spread || !sourcePage || !destinationPage) return;
+        if (!spread || !sourcePage || !destinationPage) return;
 
         const current = this.desktopSpreads[this.desktopIndex];
         const target = this.desktopSpreads[targetIndex];
@@ -601,20 +605,17 @@ export class ScrapbookEngine {
             ...revealedPage.querySelectorAll('img')
         ];
 
-        const turnId = this.turnId;
-
         await Promise.allSettled(
             images.map(image => image.decode())
         );
 
-        if (turnId !== this.turnId) return;
+        if (turnId !== this.turnId || this.container.querySelector('.scrapbook__book') !== book) return;
 
         this.updateBindingHoles(book, current, target, 0);
 
         sourcePage.replaceWith(revealedPage);
 
         book.classList.add('scrapbook__book--turning');
-        book.setAttribute('data-page-turn-state', 'turning');
         book.append(layer);
 
         const rotation = forward ? -180 : 180;
@@ -673,10 +674,6 @@ export class ScrapbookEngine {
         requestAnimationFrame(updateCurvature);
 
         await animation.finished;
-
-        layer.remove();
-        book.classList.remove('scrapbook__book--turning');
-        book.setAttribute('data-page-turn-state', 'idle');
     }
 
     navigatePrevious() {
